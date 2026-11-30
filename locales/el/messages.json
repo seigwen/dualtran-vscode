@@ -18,10 +18,10 @@
     "message": "DualTran: Ορισμός κλειδιού API AI"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Επιλογή παρόχου AI (ενσωματωμένος + models.dev)"
+    "message": "DualTran: Επιλογή παρόχου AI"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Ανανέωση καταλόγου παρόχων (models.dev)"
+    "message": "DualTran: Ανανέωση καταλόγου παρόχων"
   },
   "cfgEngine": {
     "message": "Μηχανή μετάφρασης."
@@ -30,7 +30,7 @@
     "message": "Google Translate (χωρίς λογαριασμό)"
   },
   "cfgEngineAi": {
-    "message": "Οποιοδήποτε endpoint συμβατό με OpenAI με το κλειδί σας"
+    "message": "AI — οποιοσδήποτε υποστηριζόμενος πάροχος (BYOK)"
   },
   "cfgSource": {
     "message": "Κωδικός γλώσσας πηγής ή 'auto'."
@@ -45,7 +45,7 @@
     "message": "Όνομα μοντέλου για τη μηχανή AI."
   },
   "cfgProvider": {
-    "message": "Αναγνωριστικό παρόχου AI. Χρησιμοποιήστε **DualTran: Choose AI Provider** για επιλογή από την ενσωματωμένη λίστα και τους 200+ παρόχους στο models.dev· η εντολή συμπληρώνει το αντίστοιχο endpoint και μοντέλο."
+    "message": "Αναγνωριστικό παρόχου AI. Χρησιμοποιήστε **DualTran: Επιλογή παρόχου AI** για να επιλέξετε πάροχο· η εντολή συμπληρώνει το αντίστοιχο endpoint και μοντέλο."
   },
   "cfgReasoning": {
     "message": "Πόση προσπάθεια συλλογισμού να ζητηθεί. Άγνωστα ή μη υποστηριζόμενα επίπεδα παραλείπονται αυτόματα."
@@ -108,12 +108,24 @@
     "message": "DualTran — πάροχος AI"
   },
   "pickProviderPlaceholder": {
-    "message": "Ενσωματωμένος πρώτα, μετά κάθε πάροχος που γνωρίζει το models.dev"
+    "message": "Επιλέξτε πάροχο"
   },
-  "providerPlaceholder": { "message": "Επιλέξτε πάροχο", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Επιλέξτε πρώτα πάροχο", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Επιλέξτε πάροχο AI στις ρυθμίσεις πριν από τη μετάφραση.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Μετάφραση", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Επιλέξτε πάροχο",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Επιλέξτε πρώτα πάροχο",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Επιλέξτε πάροχο AI στις ρυθμίσεις πριν από τη μετάφραση.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Μετάφραση",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Μοντέλο AI",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Περισσότερα (models.dev)"
+    "message": "Περισσότεροι πάροχοι"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — ορίστε ένα μοντέλο"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: φορτώθηκαν {0} πάροχοι από το models.dev."
+    "message": "DualTran: φορτώθηκαν {0} πάροχοι."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: η ανανέωση του καταλόγου απέτυχε — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: δεν ήταν δυνατή η φόρτωση του models.dev — {0}"
+    "message": "DualTran: αδυναμία φόρτωσης του καταλόγου παρόχων — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: το κλειδί API αποθηκεύτηκε."
   },
   "statusTranslating": {
     "message": "μετάφραση…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Ρυθμίσεις"
+  },
+  "settingsTitle": {
+    "message": "Ρυθμίσεις DualTran"
+  },
+  "settingsEngine": {
+    "message": "Μηχανή μετάφρασης"
+  },
+  "settingsLanguage": {
+    "message": "Γλώσσα προορισμού"
+  },
+  "settingsProvider": {
+    "message": "Πάροχος AI"
+  },
+  "settingsModel": {
+    "message": "Μοντέλο"
+  },
+  "settingsEndpoint": {
+    "message": "Τερματικό API"
+  },
+  "settingsReasoning": {
+    "message": "Βάθος συλλογισμού"
+  },
+  "settingsApiKey": {
+    "message": "Κλειδί API"
+  },
+  "settingsApiKeySet": {
+    "message": "Αποθηκευμένο στο keychain του λειτουργικού"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Δεν έχει οριστεί"
+  },
+  "settingsSetApiKey": {
+    "message": "Ορισμός κλειδιού API…"
+  },
+  "settingsCustomModel": {
+    "message": "Προσαρμοσμένο μοντέλο…"
+  },
+  "settingsCustomModelId": {
+    "message": "Αναγνωριστικό μοντέλου"
+  },
+  "settingsLoading": {
+    "message": "Φόρτωση καταλόγου παρόχων…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} πάροχοι διαθέσιμοι"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Ο κατάλογος δεν είναι διαθέσιμος — χρήση ενσωματωμένων παρόχων"
+  },
+  "settingsSaveFailed": {
+    "message": "Αποτυχία αποθήκευσης — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Χαμηλότερο (προεπιλογή)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Προεπιλογή παρόχου"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} πάροχοι · ενσωματωμένο {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Ρυθμίστε πρώτα τον πάροχο AI, το μοντέλο και το κλειδί API στις Ρυθμίσεις του DualTran."
+  },
+  "actionOpenSettings": {
+    "message": "Άνοιγμα Ρυθμίσεων"
+  },
+  "errorGoogleNetwork": {
+    "message": "Το Google Translate δεν είναι προσβάσιμο — ελέγξτε το δίκτυο αυτού του μηχανήματος ή τον διακομιστή μεσολάβησης του VS Code (http.proxy), ή αλλάξτε στη μηχανή AI."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Το Google Translate περιορίζει τον ρυθμό σε αυτό το δίκτυο (HTTP 429). Δοκιμάστε ξανά αργότερα ή αλλάξτε στη μηχανή AI."
   }
 }

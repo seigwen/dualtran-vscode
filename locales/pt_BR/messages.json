@@ -18,10 +18,10 @@
     "message": "DualTran: Definir Chave de API de IA"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Escolher Provedor de IA (integrado + models.dev)"
+    "message": "DualTran: Escolher Provedor de IA"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Atualizar Catálogo de Provedores (models.dev)"
+    "message": "DualTran: Atualizar Catálogo de Provedores"
   },
   "cfgEngine": {
     "message": "Mecanismo de tradução."
@@ -30,7 +30,7 @@
     "message": "Google Translate (sem conta)"
   },
   "cfgEngineAi": {
-    "message": "Qualquer endpoint compatível com OpenAI usando sua chave"
+    "message": "AI — qualquer provedor compatível (BYOK)"
   },
   "cfgSource": {
     "message": "Código do idioma de origem, ou 'auto'."
@@ -45,7 +45,7 @@
     "message": "Nome do modelo para o mecanismo de IA."
   },
   "cfgProvider": {
-    "message": "ID do provedor de IA. Use **DualTran: Choose AI Provider** para escolher na lista integrada e nos mais de 200 provedores do models.dev; o comando preenche o endpoint e o modelo correspondentes."
+    "message": "ID do provedor de IA. Use **DualTran: Escolher Provedor de IA** para escolher um provedor; o comando preenche o endpoint e o modelo correspondentes."
   },
   "cfgReasoning": {
     "message": "Quanto esforço de raciocínio solicitar. Níveis desconhecidos ou não suportados são descartados automaticamente."
@@ -108,12 +108,24 @@
     "message": "DualTran — provedor de IA"
   },
   "pickProviderPlaceholder": {
-    "message": "Integrado primeiro, depois todos os provedores que o models.dev conhece"
+    "message": "Escolha um provedor"
   },
-  "providerPlaceholder": { "message": "Selecione um provedor", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Selecione um provedor primeiro", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Selecione um provedor de IA nas configurações antes de traduzir.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Traduzir", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Selecione um provedor",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Selecione um provedor primeiro",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Selecione um provedor de IA nas configurações antes de traduzir.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Traduzir",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Modelo de IA",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Mais (models.dev)"
+    "message": "Mais provedores"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — defina um modelo"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} provedores carregados do models.dev."
+    "message": "DualTran: {0} provedores carregados."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: falha ao atualizar o catálogo — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: não foi possível carregar o models.dev — {0}"
+    "message": "DualTran: não foi possível carregar o catálogo de provedores — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: chave de API salva."
   },
   "statusTranslating": {
     "message": "traduzindo…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Configurações"
+  },
+  "settingsTitle": {
+    "message": "Configurações do DualTran"
+  },
+  "settingsEngine": {
+    "message": "Mecanismo de tradução"
+  },
+  "settingsLanguage": {
+    "message": "Idioma de destino"
+  },
+  "settingsProvider": {
+    "message": "Provedor de IA"
+  },
+  "settingsModel": {
+    "message": "Modelo"
+  },
+  "settingsEndpoint": {
+    "message": "Endpoint da API"
+  },
+  "settingsReasoning": {
+    "message": "Esforço de raciocínio"
+  },
+  "settingsApiKey": {
+    "message": "Chave de API"
+  },
+  "settingsApiKeySet": {
+    "message": "Salva no chaveiro do sistema operacional"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Não definida"
+  },
+  "settingsSetApiKey": {
+    "message": "Definir chave de API…"
+  },
+  "settingsCustomModel": {
+    "message": "Modelo personalizado…"
+  },
+  "settingsCustomModelId": {
+    "message": "ID do modelo"
+  },
+  "settingsLoading": {
+    "message": "Carregando catálogo de provedores…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} provedores disponíveis"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Catálogo indisponível — usando provedores integrados"
+  },
+  "settingsSaveFailed": {
+    "message": "Não foi possível salvar — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Mais baixo (padrão)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Padrão do provedor"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} provedores · integrado {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Configure seu provedor de AI, modelo e chave de API nas Configurações do DualTran primeiro."
+  },
+  "actionOpenSettings": {
+    "message": "Abrir Configurações"
+  },
+  "errorGoogleNetwork": {
+    "message": "O Google Translate está inacessível — verifique a rede desta máquina ou o proxy do VS Code (http.proxy), ou mude para o mecanismo de AI."
+  },
+  "errorGoogleRateLimited": {
+    "message": "O Google Translate está limitando a taxa desta rede (HTTP 429). Tente novamente mais tarde ou mude para o mecanismo de AI."
   }
 }

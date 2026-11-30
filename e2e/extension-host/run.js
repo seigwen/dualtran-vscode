@@ -58,9 +58,15 @@ async function runChecks() {
   // settles when the notification is dismissed; resolve it immediately so the
   // unconfigured-provider assertion does not hang the suite.
   const warnings = [];
+  const prompts = [];
   const originalWarning = vscode.window.showWarningMessage;
+  const originalInput = vscode.window.showInputBox;
   vscode.window.showWarningMessage = async (message) => {
     warnings.push(String(message));
+    return undefined;
+  };
+  vscode.window.showInputBox = async (options) => {
+    prompts.push(options);
     return undefined;
   };
 
@@ -70,6 +76,7 @@ async function runChecks() {
     "dualtran.translatePanel",
     "dualtran.pickProvider",
     "dualtran.refreshProviders",
+    "dualtran.openSettings",
   ]) {
     assert.ok(commands.includes(id), `command ${id} is not registered`);
   }
@@ -83,30 +90,48 @@ async function runChecks() {
   const editor = await vscode.window.showTextDocument(document);
   editor.selection = new vscode.Selection(0, 0, 0, 12);
 
-  // 0) SPEC 2.1: a fresh install has no provider, and an AI translation sends nothing.
-  assert.strictEqual(config.inspect("ai.provider").defaultValue, "", "ai.provider must default to empty");
-  assert.strictEqual(config.inspect("ai.endpoint").defaultValue, "", "ai.endpoint must default to empty");
+  // 0) SPEC 2.1: the AI settings left the static schema; the panel owns them and a
+  //    fresh install has no provider, so an AI translation sends nothing.
+  const legacyProvider = config.inspect("ai.provider");
+  assert.ok(!legacyProvider || legacyProvider.defaultValue === undefined, "ai.provider must not be contributed any more");
+  const legacyModel = config.inspect("ai.model");
+  assert.ok(!legacyModel || legacyModel.defaultValue === undefined, "ai.model must not be contributed any more");
   await config.update("engine", "ai", vscode.ConfigurationTarget.Global);
-  await config.update("ai.provider", "", vscode.ConfigurationTarget.Global);
-  await config.update("ai.endpoint", "", vscode.ConfigurationTarget.Global);
-  await config.update("ai.model", "", vscode.ConfigurationTarget.Global);
+  await vscode.commands.executeCommand("dualtran.__e2e.setAi", { provider: "", endpoint: "", model: "", reasoning: "lowest" });
   await mockRequest("/reset", { method: "POST" });
   await vscode.commands.executeCommand("dualtran.translateInline");
   await new Promise((resolve) => setTimeout(resolve, 750));
   const unconfigured = JSON.parse((await mockRequest("/requests")).text);
   assert.strictEqual(unconfigured.length, 0, "an unconfigured provider must send no request");
+  // Compare against the host's own translation: this suite also runs inside a
+  // German host, where the warning is German.
+  const expectedWarning = vscode.l10n.t("Set up your AI provider, model and API key in DualTran Settings first.");
   assert.ok(
-    warnings.some((message) => message.includes("AI provider") || message.includes("提供")),
-    `expected a provider-required warning, got ${JSON.stringify(warnings)}`
+    warnings.some((message) => message === expectedWarning),
+    `expected ${JSON.stringify(expectedWarning)}, got ${JSON.stringify(warnings)}`
+  );
+  // The translate path must route to the panel, never to a key prompt.
+  assert.deepStrictEqual(prompts, [], "the unconfigured translate must not ask for an API key");
+  await waitFor(
+    async () => vscode.window.tabGroups.all.some((group) => group.tabs.some((tab) => tab.label === vscode.l10n.t("DualTran Settings"))),
+    5000,
+    "the settings panel opened by the unconfigured translate"
   );
   vscode.window.showWarningMessage = originalWarning;
+  vscode.window.showInputBox = originalInput;
 
-  await config.update("ai.provider", "openai", vscode.ConfigurationTarget.Global);
-  await config.update("ai.endpoint", `${MOCK}/v1`, vscode.ConfigurationTarget.Global);
-  await config.update("ai.model", "gpt-5", vscode.ConfigurationTarget.Global);
-  await config.update("ai.reasoning", "high", vscode.ConfigurationTarget.Global);
+  await vscode.commands.executeCommand("dualtran.__e2e.setAi", {
+    provider: "openai",
+    endpoint: `${MOCK}/v1`,
+    model: "gpt-5",
+    reasoning: "high",
+  });
   await vscode.commands.executeCommand("dualtran.__e2e.setApiKey", "e2e-key");
 
+  // The settings panel took the editor area; bring the document back before
+  // translating again.
+  const editorAgain = await vscode.window.showTextDocument(document);
+  editorAgain.selection = new vscode.Selection(0, 0, 0, 12);
   // 1) one real request, with the configured model, key and reasoning level
   await vscode.commands.executeCommand("dualtran.translateInline");
   const first = await mockRequest("/requests");
@@ -146,10 +171,36 @@ async function runChecks() {
     "the DualTran webview tab"
   );
 
-  // 4) settings are global and survive a re-read (the QuickPick writes the same keys)
-  const reread = vscode.workspace.getConfiguration("dualtran");
-  assert.strictEqual(reread.get("ai.provider"), "openai");
-  assert.strictEqual(reread.get("ai.reasoning"), "high");
+  // 4) the AI settings survive a re-read through the same store the panel writes
+  const reread = await vscode.commands.executeCommand("dualtran.__e2e.aiState");
+  assert.strictEqual(reread.provider, "openai");
+  assert.strictEqual(reread.reasoning, "high");
+  assert.strictEqual(reread.model, "gpt-5");
+
+  // 4b) the settings panel opens as a webview tab (the provider/model dropdowns live there)
+  await vscode.commands.executeCommand("dualtran.openSettings");
+  const settingsTitle = vscode.l10n.t("DualTran Settings");
+  await waitFor(
+    async () =>
+      vscode.window.tabGroups.all.some((group) => group.tabs.some((tab) => tab.label === settingsTitle)),
+    5000,
+    `the ${settingsTitle} tab`
+  );
+
+  // 4c) the panel refreshed from the mocked catalogue through the extension host's
+  // own fetch. This is the assertion 0.2.1 lacked: the tab opened, but the provider
+  // list behind it never left the built-ins.
+  await waitFor(
+    async () => {
+      const state = await vscode.commands.executeCommand("dualtran.__e2e.settingsState");
+      return Boolean(state && state.hasSentinel);
+    },
+    10000,
+    "the mocked models.dev catalogue to reach the panel"
+  );
+  const catalogueState = await vscode.commands.executeCommand("dualtran.__e2e.settingsState");
+  assert.strictEqual(catalogueState.source, "network", `the catalogue came from "${catalogueState.source}"`);
+  assert.ok(catalogueState.providers >= 1, "the panel has no provider");
 
   // 5) localisation: the host's display language selects our bundles
   const expectedLocale = process.env.DT_EXPECT_LOCALE || "";

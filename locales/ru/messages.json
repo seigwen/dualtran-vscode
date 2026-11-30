@@ -18,10 +18,10 @@
     "message": "DualTran: Задать API-ключ ИИ"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Выбрать поставщика ИИ (встроенный + models.dev)"
+    "message": "DualTran: Выбор AI-провайдера"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Обновить каталог поставщиков (models.dev)"
+    "message": "DualTran: Обновить каталог провайдеров"
   },
   "cfgEngine": {
     "message": "Движок перевода."
@@ -30,7 +30,7 @@
     "message": "Google Translate (без аккаунта)"
   },
   "cfgEngineAi": {
-    "message": "Любая конечная точка, совместимая с OpenAI, с вашим ключом"
+    "message": "AI — любой поддерживаемый провайдер (BYOK)"
   },
   "cfgSource": {
     "message": "Код исходного языка или 'auto'."
@@ -45,7 +45,7 @@
     "message": "Имя модели для AI-движка."
   },
   "cfgProvider": {
-    "message": "Идентификатор AI-провайдера. Используйте **DualTran: Choose AI Provider**, чтобы выбрать из встроенного списка и более 200 провайдеров в models.dev; команда подставит соответствующие конечную точку и модель."
+    "message": "ID AI-провайдера. Используйте **DualTran: Выбор AI-провайдера**, чтобы выбрать провайдера; команда заполнит соответствующие endpoint и модель."
   },
   "cfgReasoning": {
     "message": "Сколько усилий на рассуждение запрашивать. Неизвестные или неподдерживаемые уровни отбрасываются автоматически."
@@ -108,12 +108,24 @@
     "message": "DualTran — провайдер ИИ"
   },
   "pickProviderPlaceholder": {
-    "message": "Сначала встроенные, затем все провайдеры, известные models.dev"
+    "message": "Выберите провайдера"
   },
-  "providerPlaceholder": { "message": "Выберите провайдера", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Сначала выберите провайдера", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Перед переводом выберите провайдера ИИ в настройках.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Перевести", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Выберите провайдера",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Сначала выберите провайдера",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Перед переводом выберите провайдера ИИ в настройках.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Перевести",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Модель ИИ",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Ещё (models.dev)"
+    "message": "Другие провайдеры"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — задайте модель"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: загружено провайдеров из models.dev: {0}"
+    "message": "DualTran: загружено провайдеров: {0}."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: не удалось обновить каталог — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: не удалось загрузить models.dev — {0}"
+    "message": "DualTran: не удалось загрузить каталог провайдеров — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API-ключ сохранён"
   },
   "statusTranslating": {
     "message": "перевод…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Настройки"
+  },
+  "settingsTitle": {
+    "message": "Настройки DualTran"
+  },
+  "settingsEngine": {
+    "message": "Движок перевода"
+  },
+  "settingsLanguage": {
+    "message": "Целевой язык"
+  },
+  "settingsProvider": {
+    "message": "AI-провайдер"
+  },
+  "settingsModel": {
+    "message": "Модель"
+  },
+  "settingsEndpoint": {
+    "message": "API-эндпоинт"
+  },
+  "settingsReasoning": {
+    "message": "Уровень рассуждений"
+  },
+  "settingsApiKey": {
+    "message": "API-ключ"
+  },
+  "settingsApiKeySet": {
+    "message": "Сохранён в связке ключей ОС"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Не задан"
+  },
+  "settingsSetApiKey": {
+    "message": "Задать API-ключ…"
+  },
+  "settingsCustomModel": {
+    "message": "Своя модель…"
+  },
+  "settingsCustomModelId": {
+    "message": "ID модели"
+  },
+  "settingsLoading": {
+    "message": "Загрузка каталога провайдеров…"
+  },
+  "settingsCatalogueReady": {
+    "message": "Доступно провайдеров: {0}"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Каталог недоступен — используются встроенные провайдеры"
+  },
+  "settingsSaveFailed": {
+    "message": "Не удалось сохранить — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Самый низкий (по умолчанию)"
+  },
+  "settingsReasoningDefault": {
+    "message": "По умолчанию провайдера"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} провайдеров · встроенный {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Сначала настройте провайдера AI, модель и ключ API в настройках DualTran."
+  },
+  "actionOpenSettings": {
+    "message": "Открыть настройки"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate недоступен — проверьте сеть на этом компьютере или прокси VS Code (http.proxy), либо переключитесь на движок AI."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate ограничивает частоту запросов из этой сети (HTTP 429). Повторите попытку позже или переключитесь на движок AI."
   }
 }

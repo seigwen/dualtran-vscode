@@ -18,10 +18,10 @@
     "message": "DualTran: AI APIキーを設定"
   },
   "cmdPickProvider": {
-    "message": "DualTran: AIプロバイダーを選択（組み込み + models.dev）"
+    "message": "DualTran: AIプロバイダーを選択"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: プロバイダーカタログを更新（models.dev）"
+    "message": "DualTran: プロバイダーカタログを更新"
   },
   "cfgEngine": {
     "message": "翻訳エンジン"
@@ -30,7 +30,7 @@
     "message": "Google Translate（アカウント不要）"
   },
   "cfgEngineAi": {
-    "message": "APIキーを設定したOpenAI互換の任意のエンドポイント"
+    "message": "AI — 対応プロバイダー任意 (BYOK)"
   },
   "cfgSource": {
     "message": "ソース言語コード、または「auto」"
@@ -45,7 +45,7 @@
     "message": "AIエンジンのモデル名"
   },
   "cfgProvider": {
-    "message": "AIプロバイダーID。**DualTran: Choose AI Provider** で組み込みリストとmodels.devの200以上のプロバイダーから選択できます。コマンドが対応するエンドポイントとモデルを自動入力します"
+    "message": "AIプロバイダーID。プロバイダーを選択するには**DualTran: AIプロバイダーを選択**を使用してください。コマンドが対応するエンドポイントとモデルを入力します。"
   },
   "cfgReasoning": {
     "message": "要求する推論の強度。不明または未対応のレベルは自動的に除外されます"
@@ -108,12 +108,24 @@
     "message": "DualTran — AI プロバイダー"
   },
   "pickProviderPlaceholder": {
-    "message": "組み込みを先に、続いて models.dev が認識するすべてのプロバイダー"
+    "message": "プロバイダーを選択"
   },
-  "providerPlaceholder": { "message": "プロバイダーを選択", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "先にプロバイダーを選択してください", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "翻訳する前に設定で AI プロバイダーを選択してください。", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "翻訳", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "プロバイダーを選択",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "先にプロバイダーを選択してください",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "翻訳する前に設定で AI プロバイダーを選択してください。",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "翻訳",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — AIモデル",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "その他（models.dev）"
+    "message": "その他のプロバイダー"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — モデルを設定してください"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: models.dev から {0} 件のプロバイダーを読み込みました"
+    "message": "DualTran: {0}件のプロバイダーを読み込みました。"
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: カタログの更新に失敗しました — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: models.dev を読み込めませんでした — {0}"
+    "message": "DualTran: プロバイダーカタログを読み込めませんでした — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API キーを保存しました"
   },
   "statusTranslating": {
     "message": "翻訳中…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: 設定"
+  },
+  "settingsTitle": {
+    "message": "DualTran 設定"
+  },
+  "settingsEngine": {
+    "message": "翻訳エンジン"
+  },
+  "settingsLanguage": {
+    "message": "翻訳先の言語"
+  },
+  "settingsProvider": {
+    "message": "AI プロバイダー"
+  },
+  "settingsModel": {
+    "message": "モデル"
+  },
+  "settingsEndpoint": {
+    "message": "API エンドポイント"
+  },
+  "settingsReasoning": {
+    "message": "推論の強度"
+  },
+  "settingsApiKey": {
+    "message": "API キー"
+  },
+  "settingsApiKeySet": {
+    "message": "OS のキーチェーンに保存済み"
+  },
+  "settingsApiKeyMissing": {
+    "message": "未設定"
+  },
+  "settingsSetApiKey": {
+    "message": "API キーを設定…"
+  },
+  "settingsCustomModel": {
+    "message": "カスタムモデル…"
+  },
+  "settingsCustomModelId": {
+    "message": "モデル ID"
+  },
+  "settingsLoading": {
+    "message": "プロバイダーカタログを読み込み中…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0}件のプロバイダーが利用可能"
+  },
+  "settingsCatalogueFailed": {
+    "message": "カタログ利用不可 — 同梱のプロバイダーを使用中"
+  },
+  "settingsSaveFailed": {
+    "message": "保存できませんでした — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "最低（デフォルト）"
+  },
+  "settingsReasoningDefault": {
+    "message": "プロバイダーのデフォルト"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} プロバイダー · 同梱 {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "先にDualTran設定でAIプロバイダー、モデル、APIキーを設定してください。"
+  },
+  "actionOpenSettings": {
+    "message": "設定を開く"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translateに接続できません — このマシンのネットワークまたはVS Codeのプロキシ（http.proxy）を確認するか、AIエンジンに切り替えてください。"
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translateがこのネットワークをレート制限しています（HTTP 429）。後で再試行するか、AIエンジンに切り替えてください。"
   }
 }

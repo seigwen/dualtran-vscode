@@ -18,10 +18,10 @@
     "message": "DualTran: הגדר מפתח API של AI"
   },
   "cmdPickProvider": {
-    "message": "DualTran: בחר ספק AI (מובנה + models.dev)"
+    "message": "DualTran: בחירת ספק AI"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: רענן קטלוג ספקים (models.dev)"
+    "message": "DualTran: רענון קטלוג הספקים"
   },
   "cfgEngine": {
     "message": "מנוע תרגום."
@@ -30,7 +30,7 @@
     "message": "Google Translate (ללא חשבון)"
   },
   "cfgEngineAi": {
-    "message": "כל נקודת קצה תואמת OpenAI עם המפתח שלך"
+    "message": "AI — כל ספק נתמך (BYOK)"
   },
   "cfgSource": {
     "message": "קוד שפת מקור, או 'auto'."
@@ -45,7 +45,7 @@
     "message": "שם המודל עבור מנוע ה-AI."
   },
   "cfgProvider": {
-    "message": "מזהה ספק AI. השתמש ב-**DualTran: Choose AI Provider** כדי לבחור מהרשימה המובנית וממעל 200 הספקים ב-models.dev; הפקודה ממלאת את נקודת הקצה והמודל המתאימים."
+    "message": "מזהה ספק AI. השתמש ב-**DualTran: בחירת ספק AI** כדי לבחור ספק; הפקודה ממלאת את נקודת הקצה והמודל המתאימים."
   },
   "cfgReasoning": {
     "message": "כמה מאמץ חשיבה לבקש. רמות לא ידועות או לא נתמכות מוסרות אוטומטית."
@@ -108,12 +108,24 @@
     "message": "DualTran — ספק AI"
   },
   "pickProviderPlaceholder": {
-    "message": "מובנה תחילה, ואז כל ספק ש-models.dev מכיר"
+    "message": "בחר ספק"
   },
-  "providerPlaceholder": { "message": "בחרו ספק", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "תחילה בחרו ספק", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "יש לבחור ספק בינה מלאכותית בהגדרות לפני התרגום.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "תרגם", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "בחרו ספק",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "תחילה בחרו ספק",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "יש לבחור ספק בינה מלאכותית בהגדרות לפני התרגום.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "תרגם",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — מודל AI",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "עוד (models.dev)"
+    "message": "ספקים נוספים"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — הגדר מודל"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} ספקים נטענו מ-models.dev."
+    "message": "DualTran: {0} ספקים נטענו."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: רענון הקטלוג נכשל — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: לא ניתן לטעון את models.dev — {0}"
+    "message": "DualTran: לא ניתן היה לטעון את קטלוג הספקים — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: מפתח ה-API נשמר."
   },
   "statusTranslating": {
     "message": "מתרגם…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: הגדרות"
+  },
+  "settingsTitle": {
+    "message": "הגדרות DualTran"
+  },
+  "settingsEngine": {
+    "message": "מנוע תרגום"
+  },
+  "settingsLanguage": {
+    "message": "שפת יעד"
+  },
+  "settingsProvider": {
+    "message": "ספק AI"
+  },
+  "settingsModel": {
+    "message": "מודל"
+  },
+  "settingsEndpoint": {
+    "message": "נקודת קצה של API"
+  },
+  "settingsReasoning": {
+    "message": "מאמץ חשיבה"
+  },
+  "settingsApiKey": {
+    "message": "מפתח API"
+  },
+  "settingsApiKeySet": {
+    "message": "נשמר במחזיק המפתחות של מערכת ההפעלה"
+  },
+  "settingsApiKeyMissing": {
+    "message": "לא הוגדר"
+  },
+  "settingsSetApiKey": {
+    "message": "הגדרת מפתח API…"
+  },
+  "settingsCustomModel": {
+    "message": "מודל מותאם אישית…"
+  },
+  "settingsCustomModelId": {
+    "message": "מזהה מודל"
+  },
+  "settingsLoading": {
+    "message": "טוען קטלוג ספקים…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} ספקים זמינים"
+  },
+  "settingsCatalogueFailed": {
+    "message": "הקטלוג אינו זמין — נעשה שימוש בספקים המצורפים"
+  },
+  "settingsSaveFailed": {
+    "message": "לא ניתן לשמור — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "הנמוך ביותר (ברירת מחדל)"
+  },
+  "settingsReasoningDefault": {
+    "message": "ברירת מחדל של הספק"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} ספקים · מצורף {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "הגדר תחילה את ספק ה-AI, המודל ומפתח ה-API בהגדרות DualTran."
+  },
+  "actionOpenSettings": {
+    "message": "פתח הגדרות"
+  },
+  "errorGoogleNetwork": {
+    "message": "לא ניתן להגיע ל-Google Translate — בדוק את הרשת של המחשב הזה או את ה-proxy של VS Code (http.proxy), או עבור למנוע ה-AI."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate מגביל את הקצב ברשת הזו (HTTP 429). נסה שוב מאוחר יותר או עבור למנוע ה-AI."
   }
 }

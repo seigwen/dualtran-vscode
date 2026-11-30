@@ -18,6 +18,8 @@
  */
 "use strict";
 
+const { isCallableProvider } = require("./capability");
+
 const MODELS_DEV_URL = "https://models.dev/api.json";
 
 /** Curated providers: id → endpoint. `dev` is the models.dev id it aliases. */
@@ -89,8 +91,10 @@ function projectCatalog(raw) {
     sortModels(models);
     reasoning[id] = levels;
     modelsById[id] = models;
-    if (entry.api && models.length) {
-      providers.push({ id, name: entry.name || id, api: entry.api, models });
+    // Keep every entry a stored id may resolve against, but only offer the ones
+    // the transport can actually call (see src/capability.js).
+    if (models.length && isCallableProvider({ api: entry.api, npm: entry.npm })) {
+      providers.push({ id, name: entry.name || id, api: entry.api || "", npm: entry.npm || "", models });
     }
   }
   sortByName(providers);

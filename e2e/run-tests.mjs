@@ -35,9 +35,22 @@ async function main() {
     // block in run.js can prove the bundle is actually picked up.
     const locale = process.env.DT_LOCALE || "";
     const launchArgs = [workspace, "--disable-gpu", "--no-sandbox", "--skip-welcome", "--skip-release-notes"];
-    const baseEnv = { DT_E2E: "1", DT_MOCK: mock.origin, DT_ARTIFACTS: ARTIFACTS };
+    const baseEnv = { DT_E2E: "1", DT_MOCK: mock.origin, DT_ARTIFACTS: ARTIFACTS, DT_CATALOGUE_URL: `${mock.origin}/catalogue.json` };
+
+    // A throwaway profile for every run: a reused user-data dir carries the
+    // previous run's settings.json (and its legacy AI keys), which turns the
+    // "fresh install" assertions into a test of the leftovers.
+    const freshProfile = () => {
+      const profile = fs.mkdtempSync(path.join(os.tmpdir(), "dualtran-e2e-profile-"));
+      const extensionsDir = path.join(profile, "extensions");
+      const dataDir = path.join(profile, "data");
+      fs.mkdirSync(dataDir, { recursive: true });
+      launchArgs.push(`--user-data-dir=${dataDir}`, `--extensions-dir=${extensionsDir}`);
+      return { profile, extensionsDir, dataDir };
+    };
 
     if (!locale) {
+      freshProfile();
       await runTests({
         version: "1.143.1",
         extensionDevelopmentPath: ROOT,
@@ -49,14 +62,11 @@ async function main() {
       // VS Code ignores --locale unless the matching pack is installed AND the
       // profile already knows the extension: the first start only builds that
       // cache. So the localised run is: install pack → warm-up start → real run.
-      const profile = fs.mkdtempSync(path.join(os.tmpdir(), "dualtran-e2e-profile-"));
-      const extensionsDir = path.join(profile, "extensions");
-      const dataDir = path.join(profile, "data");
+      const { profile, extensionsDir, dataDir } = freshProfile();
       await ensureLanguagePack(locale, extensionsDir);
-      fs.mkdirSync(dataDir, { recursive: true });
       // argv.json is the documented place for a persistent UI language.
       fs.writeFileSync(path.join(dataDir, "argv.json"), JSON.stringify({ locale }, null, 2) + "\n");
-      launchArgs.push(`--user-data-dir=${dataDir}`, `--extensions-dir=${extensionsDir}`, `--locale=${locale}`);
+      launchArgs.push(`--locale=${locale}`);
       profileDir = profile;
 
       const hostEnv = { ...baseEnv, DT_EXPECT_LOCALE: locale };

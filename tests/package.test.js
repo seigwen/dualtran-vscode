@@ -25,21 +25,17 @@ function packagedFiles() {
 
 const shipped = packagedFiles();
 
-test("the vsix contains every module the extension requires at runtime", () => {
-  const sources = ["extension.js", ...fs.readdirSync(path.join(ROOT, "src")).map((f) => `src/${f}`)];
-  const required = new Set();
-  for (const file of sources) {
-    const code = fs.readFileSync(path.join(ROOT, file), "utf8");
-    for (const match of code.matchAll(/require\("(\.\/[^"]+|\/src\/[^"]+)"\)/g)) {
-      const rel = path.posix.normalize(path.posix.join(path.posix.dirname(file), match[1]));
-      // A JSON require (package.json) ships as itself; a script gets its .js extension.
-      if (rel.endsWith(".json")) required.add(rel);
-      else required.add(rel.endsWith(".js") ? rel : `${rel}.js`);
-    }
-  }
-  for (const rel of required) {
-    assert.ok(shipped.has(rel), `${rel} is required at runtime but missing from the .vsix`);
-  }
+test("the vsix ships the bundle, not the source tree", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+  assert.strictEqual(pkg.main, "./dist/extension.js", "package.json must point at the bundle");
+  assert.ok(shipped.has("dist/extension.js"), "dist/extension.js missing from the .vsix");
+  const stray = [...shipped].filter((file) => file.startsWith("src/") || file === "extension.js");
+  assert.deepStrictEqual(stray, [], `the source tree must not ship next to the bundle: ${stray.join(", ")}`);
+  const code = fs.readFileSync(path.join(ROOT, "dist", "extension.js"), "utf8");
+  assert.match(code, /@dualtran\/core/, "the bundle does not carry the shared core");
+  assert.ok(code.length > 500_000, `the bundle looks truncated (${code.length} bytes)`);
+  // The dialected transport is what makes non-OpenAI providers callable.
+  assert.match(code, /anthropic/, "the bundle carries no Anthropic dialect");
 });
 
 test("the vsix contains the localisation bundles VS Code loads", () => {

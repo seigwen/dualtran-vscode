@@ -18,10 +18,10 @@
     "message": "DualTran: Aseta AI-rajapinta-avain"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Valitse AI-tarjoaja (sisäänrakennettu + models.dev)"
+    "message": "DualTran: Valitse AI-tarjoaja"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Päivitä tarjoajaluettelo (models.dev)"
+    "message": "DualTran: Päivitä tarjoajaluettelo"
   },
   "cfgEngine": {
     "message": "Käännösmoottori."
@@ -30,7 +30,7 @@
     "message": "Google Translate (ei tiliä)"
   },
   "cfgEngineAi": {
-    "message": "Mikä tahansa OpenAI-yhteensopiva päätepiste omalla avaimellasi"
+    "message": "AI — mikä tahansa tuettu palveluntarjoaja (BYOK)"
   },
   "cfgSource": {
     "message": "Lähdekielen koodi tai 'auto'."
@@ -45,7 +45,7 @@
     "message": "AI-moottorin mallin nimi."
   },
   "cfgProvider": {
-    "message": "AI-tarjoajan tunniste. Valitse sisäänrakennetusta luettelosta ja models.dev-palvelun yli 200 tarjoajasta komennolla **DualTran: Choose AI Provider**; komento täyttää vastaavan päätepisteen ja mallin."
+    "message": "AI-tarjoajan tunniste. Valitse tarjoaja komennolla **DualTran: Valitse AI-tarjoaja**; komento täyttää vastaavan päätepisteen ja mallin."
   },
   "cfgReasoning": {
     "message": "Kuinka paljon päättelypanosta pyydetään. Tuntemattomat tai tukemattomat tasot poistetaan automaattisesti."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI-palveluntarjoaja"
   },
   "pickProviderPlaceholder": {
-    "message": "Sisäänrakennettu ensin, sitten kaikki models.dev:n tuntemat palveluntarjoajat"
+    "message": "Valitse tarjoaja"
   },
-  "providerPlaceholder": { "message": "Valitse palveluntarjoaja", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Valitse ensin palveluntarjoaja", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Valitse tekoälypalveluntarjoaja asetuksista ennen kääntämistä.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Käännä", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Valitse palveluntarjoaja",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Valitse ensin palveluntarjoaja",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Valitse tekoälypalveluntarjoaja asetuksista ennen kääntämistä.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Käännä",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Tekoälymalli",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Lisää (models.dev)"
+    "message": "Lisää tarjoajia"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — aseta malli"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} palveluntarjoajaa ladattu models.dev-palvelusta."
+    "message": "DualTran: {0} tarjoajaa ladattu."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: luettelon päivitys epäonnistui — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: models.dev-palvelua ei voitu ladata — {0}"
+    "message": "DualTran: tarjoajaluettelon lataus epäonnistui — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API-avain tallennettu."
   },
   "statusTranslating": {
     "message": "käännetään…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Asetukset"
+  },
+  "settingsTitle": {
+    "message": "DualTran-asetukset"
+  },
+  "settingsEngine": {
+    "message": "Käännösmoottori"
+  },
+  "settingsLanguage": {
+    "message": "Kohdekieli"
+  },
+  "settingsProvider": {
+    "message": "AI-tarjoaja"
+  },
+  "settingsModel": {
+    "message": "Malli"
+  },
+  "settingsEndpoint": {
+    "message": "API-päätepiste"
+  },
+  "settingsReasoning": {
+    "message": "Päättelyteho"
+  },
+  "settingsApiKey": {
+    "message": "API-avain"
+  },
+  "settingsApiKeySet": {
+    "message": "Tallennettu käyttöjärjestelmän avainnippuun"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Ei asetettu"
+  },
+  "settingsSetApiKey": {
+    "message": "Aseta API-avain…"
+  },
+  "settingsCustomModel": {
+    "message": "Mukautettu malli…"
+  },
+  "settingsCustomModelId": {
+    "message": "Mallin tunnus"
+  },
+  "settingsLoading": {
+    "message": "Ladataan tarjoajaluetteloa…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} tarjoajaa saatavilla"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Luettelo ei saatavilla — käytössä sisäänrakennetut tarjoajat"
+  },
+  "settingsSaveFailed": {
+    "message": "Tallennus epäonnistui — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Alhaisin (oletus)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Palveluntarjoajan oletus"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} palveluntarjoajaa · mukana tuleva {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Määritä AI-palveluntarjoaja, malli ja API-avain ensin DualTran-asetuksissa."
+  },
+  "actionOpenSettings": {
+    "message": "Avaa asetukset"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate ei ole tavoitettavissa — tarkista tämän koneen verkko tai VS Code -välityspalvelin (http.proxy) tai vaihda AI-moottoriin."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate rajoittaa tämän verkon pyyntöjä (HTTP 429). Yritä myöhemmin uudelleen tai vaihda AI-moottoriin."
   }
 }

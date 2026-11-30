@@ -27,6 +27,7 @@ const pkg = readJson("package.json");
 const extensionSource = readText("extension.js");
 const languages = readJson("tests/fixtures/conformance/language-names.json");
 const { projectCatalog, buildProviderList, resolveReasoning } = require("../src/catalog");
+const { buildSettingsModel, endpointAfterProviderChange, REASONING_LEVELS } = require("../src/settings-model");
 
 /** The payload's source label: the picked provider's curated or catalogue home. */
 function providerSource(provider) {
@@ -82,6 +83,59 @@ function loadExtension() {
   } finally {
     Module._load = original;
   }
+}
+
+/**
+ * Activate extension.js against a stub and return the command ids it registers.
+ * `loadExtension()` only requires the module; this exercises activate().
+ */
+function loadExtensionCommands() {
+  const Module = require("node:module");
+  const registered = [];
+  const stub = {
+    l10n: { t: (message) => message },
+    window: {
+      createTextEditorDecorationType: () => ({ dispose() {} }),
+      createStatusBarItem: () => ({ show() {}, hide() {}, dispose() {} }),
+      showWarningMessage() {},
+      showErrorMessage() {},
+      showInformationMessage() {},
+      showQuickPick: async () => undefined,
+      showInputBox: async () => undefined,
+      createWebviewPanel: () => ({ webview: { onDidReceiveMessage() {}, postMessage() {} }, reveal() {}, onDidDispose() {} }),
+    },
+    workspace: {
+      getConfiguration: () => ({ get: (_key, fallback) => fallback, update: async () => {} }),
+      onDidChangeConfiguration: () => ({ dispose() {} }),
+    },
+    commands: {
+      registerCommand: (id) => {
+        registered.push(id);
+        return { dispose() {} };
+      },
+      executeCommand: async () => {},
+    },
+    StatusBarAlignment: { Right: 2 },
+    ThemeColor: class {},
+    DecorationRangeBehavior: { ClosedClosed: 1 },
+    Range: class {},
+    ViewColumn: { Beside: -2, Active: 1 },
+    ConfigurationTarget: { Global: 1 },
+  };
+  const original = Module._load;
+  Module._load = function (request, parent, isMain) {
+    if (request === "vscode") return stub;
+    return original.apply(this, arguments);
+  };
+  try {
+    const resolved = require.resolve("../extension");
+    delete require.cache[resolved];
+    const ext = require("../extension");
+    ext.activate({ subscriptions: [], secrets: { get: async () => "", store: async () => {} }, globalState: { get: () => undefined, update: async () => {} } });
+  } finally {
+    Module._load = original;
+  }
+  return registered;
 }
 
 const sample = readJson("tests/fixtures/conformance/models-dev-sample.json");
@@ -190,49 +244,85 @@ test("R2 pickProvider has no divider and opens a model QuickPick", () => {
   }
 });
 
-test("R2 every provider offers a sorted model list, custom ids typed in the setting", () => {
+test("R2 the settings panel offers provider and model as real selects", () => {
   const list = buildProviderList(catalogue.providers, catalogue.modelsById);
-  for (const provider of list) {
-    assert.ok(provider.models.length > 0, `${provider.id} has no model to offer`);
-    const labels = provider.models.map((model) => model.label);
-    for (let i = 1; i < labels.length; i += 1) {
-      assert.ok(collator.compare(labels[i - 1], labels[i]) <= 0, `${provider.id}: "${labels[i - 1]}" before "${labels[i]}"`);
-    }
-    assert.equal(new Set(provider.models.map((model) => model.id)).size, provider.models.length, `${provider.id}: duplicate model`);
+  const empty = panelModel({});
+  assert.equal(empty.provider.control, "select");
+  assert.equal(empty.provider.fallback, "");
+  assert.equal(empty.provider.options.length, list.length, "the select must carry the whole provider list");
+  assert.ok(empty.provider.options.some((option) => option.source === "models.dev"), "models.dev providers were dropped");
+  assert.ok(empty.provider.options.some((option) => option.source === "built-in"), "no built-in provider left");
+  for (let i = 1; i < empty.provider.options.length; i += 1) {
+    assert.ok(
+      collator.compare(empty.provider.options[i - 1].label, empty.provider.options[i].label) <= 0,
+      `"${empty.provider.options[i - 1].label}" before "${empty.provider.options[i].label}"`
+    );
   }
-  // The escape hatch stays a free string, declared as a platform limit.
-  const model = settings("ai.model");
-  assert.equal(model.type, "string", "dualtran.ai.model must stay a free string for custom ids");
-  assert.ok(!model.enum, "dualtran.ai.model cannot enumerate a dynamic catalogue");
-  const config = readJson("conformance.json");
-  assert.ok(config.platformLimits.some((limit) => limit.rule === "R2" && /models\.dev/.test(limit.reason)), "the R2 model-picker limit is not declared");
+  // A selected provider restores the model select with that provider's models.
+  const configured = panelModel({ provider: "anthropic", model: "" });
+  const anthropic = list.find((provider) => provider.id === "anthropic");
+  assert.equal(configured.model.disabled, false, "the model select must be enabled once a provider is set");
+  assert.equal(configured.model.selectedProvider, "anthropic");
+  assert.deepEqual(
+    configured.model.options.map((option) => option.value),
+    anthropic.models.map((model) => model.id),
+    "the model select must list the provider's models"
+  );
+  for (let i = 1; i < configured.model.options.length; i += 1) {
+    assert.ok(
+      collator.compare(configured.model.options[i - 1].label, configured.model.options[i].label) <= 0,
+      `anthropic models are not alphabetical at ${configured.model.options[i].value}`
+    );
+  }
+  // A stored id the catalogue no longer lists is kept, appended, never dropped.
+  const unknown = panelModel({ provider: "anthropic", model: "my-finetune-v1" });
+  assert.equal(unknown.model.options[unknown.model.options.length - 1].value, "my-finetune-v1");
+  // The custom-id row is a progressive-disclosure entry after the list.
+  assert.equal(unknown.model.custom.value, "__custom_model__");
+  assert.equal(new Set(unknown.model.options.map((option) => option.value)).size, unknown.model.options.length);
 });
 
 // ── R3 / R4: unchanged behaviour, kept honest ─────────────────────────────
-test("R3 the endpoint stays an editable setting and a model pick keeps it", () => {
-  assert.equal(settings("ai.endpoint").type, "string", "dualtran.ai.endpoint must stay a text input");
-  assert.ok(!settings("ai.endpoint").enum, "the endpoint must stay free-form");
+test("R3 the endpoint input follows the provider unless the user edited it", () => {
+  const extension = loadExtension();
+  const configured = panelModel({ provider: "deepseek", endpoint: extension.providerApi("deepseek", catalogue), model: "deepseek-v4-pro" });
+  assert.equal(configured.endpoint.control, "input");
+  assert.equal(configured.endpoint.placeholder, "https://");
+  assert.equal(configured.endpoint.current, extension.providerApi("deepseek", catalogue));
+  const openaiApi = extension.providerApi("openai", catalogue);
+  const deepseekApi = extension.providerApi("deepseek", catalogue);
+  // Empty and autofilled endpoints follow the new provider; a hand-edited one survives.
+  assert.equal(endpointAfterProviderChange({ previousProvider: "openai", endpoint: "", nextProvider: "deepseek", catalogue }), deepseekApi);
+  assert.equal(endpointAfterProviderChange({ previousProvider: "openai", endpoint: openaiApi, nextProvider: "deepseek", catalogue }), deepseekApi);
+  assert.equal(
+    endpointAfterProviderChange({ previousProvider: "openai", endpoint: "https://proxy.example/v1", nextProvider: "deepseek", catalogue }),
+    "https://proxy.example/v1"
+  );
+  // The panel and the QuickPick share the same rule, and only one place writes it.
+  assert.ok(extensionSource.includes("endpointAfterProviderChange("), "the autofill rule is not shared");
   const body = commandBody("dualtran.pickProvider");
-  const endpointWrites = (body.match(/update\(/g) || []).length;
-  assert.ok(endpointWrites >= 1, "pickProvider writes nothing");
-  // The only place the endpoint is written is applyProviderPick, which fills its *value*
-  // with the provider API base (never overwrites a user-edited endpoint).
-  const pickStep = extensionSource.slice(extensionSource.indexOf("async function applyProviderPick"));
-  const applyBody = pickStep.slice(0, pickStep.indexOf("\n}\n"));
-  assert.equal((applyBody.match(/update\(\s*"ai\.endpoint"/g) || []).length, 1, "ai.endpoint must be written once, in applyProviderPick");
-  assert.ok(/provider\.api|providerApi\(/.test(applyBody), "the endpoint write is not the provider's API base");
-  assert.ok(body.includes("applyProviderPick(cfg, pick.provider, catalog)"), "pickProvider bypasses applyProviderPick");
-  const modelPart = body.slice(body.indexOf("pickModelStep("));
-  assert.ok(!/update\(\s*"ai\.endpoint"/.test(modelPart), "the model step clobbers the endpoint");
+  assert.ok(body.includes("applyProviderPick(context, pick.provider, catalog)"), "pickProvider bypasses applyProviderPick");
 });
 
-test("R4 reasoning keeps the lowest sentinel and none → minimal → low", () => {
-  const reasoning = settings("ai.reasoning");
-  assert.equal(reasoning.default, "lowest");
-  assert.deepEqual(reasoning.enum.slice(0, 4), ["lowest", "default", "none", "minimal"]);
+test("R4 reasoning keeps the lowest sentinel, starts disabled and resolves none → minimal → low", () => {
+  assert.equal(loadExtension().configDefaults().reasoning, "lowest");
+  const empty = panelModel({});
+  assert.equal(empty.reasoning.control, "select");
+  assert.equal(empty.reasoning.disabled, true, "reasoning cannot be chosen before a provider");
+  assert.equal(empty.reasoning.default, "lowest");
+  const configured = panelModel({ provider: "anthropic", model: "claude-sonnet-4-5" });
+  assert.equal(configured.reasoning.disabled, false);
+  assert.equal(configured.reasoning.current, "lowest");
+  assert.deepEqual(
+    configured.reasoning.options.map((option) => option.value),
+    ["lowest", "default", "none", "minimal", "low", "medium", "high", "xhigh", "max"],
+    "the reasoning select lost a level"
+  );
   assert.equal(resolveReasoning("lowest", ["none", "minimal", "low"]), "none");
   assert.equal(resolveReasoning("lowest", ["minimal", "low"]), "minimal");
   assert.equal(resolveReasoning("lowest", ["low", "medium"]), "low");
+  assert.equal(resolveReasoning("lowest", []), "");
+  assert.equal(settings("ai.reasoning"), undefined, "reasoning left the static schema");
 });
 
 // ── R5: the new picker strings exist in every catalogue ───────────────────
@@ -272,71 +362,98 @@ test("R5 pickModelTitle / pickModelPlaceholder and the SPEC 2.1 provider strings
   }
 });
 
-// ── SPEC 2.1: the provider setting is an enum with an empty default ───────
-test("SPEC 2.1 dualtran.ai.provider is a dropdown whose empty item is labelled by enumItemLabels", () => {
-  const provider = settings("ai.provider");
-  assert.equal(provider.default, "", "a fresh install must not pick a provider");
-  assert.ok(Array.isArray(provider.enum), "dualtran.ai.provider has no enum");
-  assert.equal(provider.enum[0], "", "the empty placeholder must be the first enum item");
-  assert.ok(Array.isArray(provider.enumItemLabels), "dualtran.ai.provider has no enumItemLabels");
-  assert.equal(provider.enumItemLabels.length, provider.enum.length, "enumItemLabels must match enum");
-  // The empty item's label is the providerPlaceholder string, resolved through the manifest.
-  const nls = readJson("package.nls.json");
-  const labelled = /^%([^%]+)%$/.exec(provider.enumItemLabels[0]);
-  assert.ok(labelled, "the empty item must be labelled by a %key%");
-  assert.equal(nls[labelled[1]], readJson("locales/en/messages.json").providerPlaceholder.message, `%${labelled[1]}% is not the placeholder string`);
-  assert.deepEqual(provider.enumDescriptions, undefined, "enumDescriptions would label the rows again");
-  // The enum is the payload list: one alphabetical run of providers after "".
-  const list = buildProviderList(catalogue.providers, catalogue.modelsById);
-  assert.deepEqual(provider.enum.slice(1), list.map((entry) => entry.id), "the enum must BE the provider list");
-  for (let i = 2; i < provider.enum.length; i += 1) {
-    assert.ok(
-      collator.compare(list[i - 2].name, list[i - 1].name) <= 0,
-      `enum order drifted from the alphabetical provider list at ${provider.enum[i]}`
-    );
+// ── R5: no visible settings string names the catalogue source ─────────────────
+test("R5 no visible settings string names the catalogue source", () => {
+  const manifestStrings = readJson("package.nls.json");
+  for (const [key, value] of Object.entries(manifestStrings)) {
+    assert.ok(!String(value).toLowerCase().includes("models.dev"), `package.nls.json: ${key}`);
   }
-  const extra = readJson("tests/fixtures/conformance/i18n-extra-vscode.json");
-  assert.ok(extra.providerPlaceholder, "i18n-extra-vscode.json carries no providerPlaceholder translations");
+  for (const code of fs.readdirSync(path.join(ROOT, "locales"))) {
+    const file = path.join(ROOT, "locales", code, "messages.json");
+    if (!fs.existsSync(file)) continue;
+    for (const [key, entry] of Object.entries(JSON.parse(fs.readFileSync(file, "utf8")))) {
+      assert.ok(
+        !String(entry.message ?? "").toLowerCase().includes("models.dev"),
+        `locales/${code}/messages.json: ${key}`,
+      );
+    }
+  }
 });
 
-// ── SPEC 2.1: empty endpoint / model defaults, no OpenAI leftovers ────────
-test("SPEC 2.1 a fresh install has no endpoint and no model, and the empty state names no OpenAI default", () => {
-  assert.equal(settings("ai.endpoint").default, "", "the endpoint must start empty");
-  assert.equal(settings("ai.endpoint").type, "string", "the endpoint stays an editable input");
-  assert.equal(settings("ai.model").default, "", "the model must start empty");
-  assert.equal(settings("ai.model").type, "string", "the model stays a free string");
-  const provider = settings("ai.provider");
-  for (const [index, id] of provider.enum.entries()) {
-    if (!id) continue;
-    assert.ok(id.trim().length > 0, `enum item ${index} is blank`);
-    assert.ok(provider.enumItemLabels[index].trim().length > 0, `enum item ${id} has no label`);
+// ── SPEC 2.1: the AI controls live in the settings panel, not the static schema ──
+const PANEL_LABELS = {
+  providerPlaceholder: "Select a provider",
+  providerRequired: "Select a provider first",
+  customModel: "Custom model…",
+  modelPlaceholder: "Choose a model",
+  title: "DualTran Settings",
+};
+
+/** The panel model a real open would render, against the conformance fixture. */
+function panelModel(ai) {
+  return buildSettingsModel({
+    catalogue,
+    ai: { ...loadExtension().configDefaults(), ...ai },
+    language: { current: "en", options: [{ value: "en", label: "English (en)" }] },
+    labels: PANEL_LABELS,
+  });
+}
+
+test("SPEC 2.1 the AI settings leave the static schema; the panel renders the dropdowns", () => {
+  for (const key of ["ai.provider", "ai.model", "ai.endpoint", "ai.reasoning"]) {
+    assert.equal(settings(key), undefined, `dualtran.${key} must not stay in contributes.configuration`);
   }
-  // What a fresh install stores, i.e. what runTranslate() reads: no OpenAI name anywhere.
+  const empty = panelModel({});
+  assert.equal(empty.provider.control, "select");
+  assert.equal(empty.provider.current, "");
+  assert.equal(empty.provider.placeholder.disabled, true);
+  assert.equal(empty.provider.placeholder.selected, true);
+  assert.equal(empty.provider.placeholder.value, "");
+  assert.ok(!empty.provider.options.some((option) => option.value === ""), "the placeholder must not be an option");
+  assert.ok(empty.provider.options.some((option) => option.value === "openai"), "openai must stay pickable");
+  assert.ok(empty.provider.options.some((option) => option.source === "models.dev"), "models.dev providers missing");
+  // The command palette keeps the keyboard path, and the panel is one command away.
+  const commands = pkg.contributes.commands.map((command) => command.command);
+  assert.ok(commands.includes("dualtran.openSettings"), "the settings panel command is not contributed");
+  assert.ok(commands.includes("dualtran.pickProvider"), "the QuickPick provider path disappeared");
+  // The command is registered by activate().
+  const registered = loadExtensionCommands();
+  assert.ok(registered.includes("dualtran.openSettings"), "activate() does not register the settings panel");
+});
+
+test("SPEC 2.1 a fresh install has no provider, endpoint or model — and names no OpenAI default", () => {
   const defaults = loadExtension().configDefaults();
   assert.deepEqual(defaults, { provider: "", endpoint: "", model: "", reasoning: "lowest" });
+  const empty = panelModel({});
+  assert.equal(empty.endpoint.current, "");
+  assert.equal(empty.endpoint.placeholder, "https://");
+  assert.equal(empty.model.selectedModel, "");
+  assert.equal(empty.model.disabled, true, "the model select must be disabled while unconfigured");
+  assert.deepEqual(empty.model.options, []);
+  assert.equal(empty.model.placeholder, readJson("locales/en/messages.json").providerRequiredForModel.message);
+  assert.equal(empty.reasoning.disabled, true, "reasoning must stay disabled while unconfigured");
+  assert.equal(empty.reasoning.current, "lowest");
   const emptyState = JSON.stringify({
-    provider: provider.default,
-    endpoint: settings("ai.endpoint").default,
-    model: settings("ai.model").default,
-    reasoning: settings("ai.reasoning").default,
+    provider: empty.provider.current,
+    endpoint: empty.endpoint.current,
+    model: empty.model.selectedModel,
+    reasoning: empty.reasoning.current,
   }).toLowerCase();
   for (const banned of ["openai", "gpt-4o", "api.openai.com", "custom"]) {
     assert.ok(!emptyState.includes(banned), `the empty state still mentions "${banned}"`);
   }
-  assert.ok(provider.enum.includes("openai"), "openai must stay pickable once the user chooses it");
-  const source = ["package.json", "extension.js", "src/translate.js"].map(readText).join("\n");
+  const source = ["package.json", "extension.js", "src/translate.js", "src/settings-model.js"].map(readText).join("\n");
   for (const fallback of ['|| "openai"', "|| CUSTOM_PROVIDER"]) {
     assert.ok(!source.includes(fallback), `a request path still falls back with ${fallback}`);
   }
 });
 
-// ── SPEC 2.1: choosing a provider is the only way out of the empty state ──
 test("SPEC 2.1 the provider picker cannot return to the empty placeholder and offers no None item", () => {
   const body = commandBody("dualtran.pickProvider");
   assert.ok(body.includes("enabled: Boolean(provider.id)"), "the placeholder row must be disabled");
   assert.ok(!/label:\s*"None"|name:\s*"None"/.test(body), "the picker grew a None item");
   assert.ok(body.includes("if (!pick || !pick.provider.id) return;"), "an empty id must not be written back");
-  assert.ok(extensionSource.includes("endpointWasAutofill"), "the endpoint autofill rule is not tracked");
+  assert.ok(extensionSource.includes("endpointAfterProviderChange"), "the endpoint autofill rule is not tracked");
 });
 
 /** The 4 provider ids the manifest can name without a network round-trip. */
@@ -400,7 +517,7 @@ test("SPEC 2.1 runTranslate refuses the unconfigured state with the localized pr
       showInputBox: async () => undefined,
       createTextEditorDecorationType: () => ({ dispose() {} }),
       createStatusBarItem: () => ({ show() {}, hide() {}, dispose() {} }),
-      createWebviewPanel: () => ({ webview: {}, reveal() {}, onDidDispose() {} }),
+      createWebviewPanel: () => ({ webview: { onDidReceiveMessage() {}, postMessage() {} }, reveal() {}, onDidDispose() {} }),
     },
     workspace: {
       // Engine "ai", and every AI setting at its unconfigured default.
@@ -417,9 +534,9 @@ test("SPEC 2.1 runTranslate refuses the unconfigured state with the localized pr
   };
   const original = Module._load;
   const globalFetch = global.fetch;
-  let fetchCalls = 0;
-  global.fetch = async () => {
-    fetchCalls += 1;
+  const fetched = [];
+  global.fetch = async (url) => {
+    fetched.push(String(url));
     return { ok: true, json: async () => ({}) };
   };
   Module._load = function (request, parent, isMain) {
@@ -446,15 +563,26 @@ test("SPEC 2.1 runTranslate refuses the unconfigured state with the localized pr
     global.fetch = globalFetch;
   }
   assert.deepEqual(calls, [], "an unconfigured translation must not paint anything");
-  assert.deepEqual(warnings, [en.providerRequiredError.message], "the warning must be the localized providerRequiredError");
-  assert.equal(fetchCalls, 0, "no network request while unconfigured");
+  assert.deepEqual(warnings, [en.aiNeedsSetup.message], "the user is told to finish the setup");
+  const translateCalls = fetched.filter((url) => /chat\/completions|translate_a\/single/.test(url));
+  assert.deepEqual(translateCalls, [], "an unconfigured translation must send no translation request");
 });
 
 // ── the SPEC 2.1 payload contract ─────────────────────────────────────────
+const REASONING_KEYS = {
+  lowest: "settingsReasoningLowest",
+  default: "settingsReasoningDefault",
+  none: "cfgReasoningNone",
+  minimal: "cfgReasoningMinimal",
+  low: "cfgReasoningLow",
+  medium: "cfgReasoningMedium",
+  high: "cfgReasoningHigh",
+  xhigh: "cfgReasoningXhigh",
+  max: "cfgReasoningMax",
+};
+
 async function buildPayload() {
-  const extra = readJson("tests/fixtures/conformance/i18n-extra-vscode.json");
   const en = readJson("locales/en/messages.json");
-  const packageNls = readJson("package.nls.json");
   const keys = Object.keys(en);
   const locales = fs
     .readdirSync(path.join(ROOT, "locales"))
@@ -471,30 +599,37 @@ async function buildPayload() {
   assert.strictEqual(typeof extension.pickModelStep, "function", "extension.js exports no pickModelStep()");
 
   const target = settings("targetLanguage");
-  const providerSetting = settings("ai.provider");
-  const reasoningSetting = settings("ai.reasoning");
   const list = buildProviderList(catalogue.providers, catalogue.modelsById);
-  const providerOptions = list.map((provider) => ({ value: provider.id, label: provider.name, source: providerSource(provider) }));
+  const language = {
+    current: target.default,
+    options: target.enum.map((code, index) => ({ value: code, label: `${target.enumDescriptions[index]} (${code})` })),
+  };
+  const labels = {
+    title: en.settingsTitle.message,
+    providerPlaceholder: en.providerPlaceholder.message,
+    providerRequired: en.providerRequiredForModel.message,
+    modelPlaceholder: en.pickModelPlaceholder.message,
+    customModel: en.settingsCustomModel.message,
+    engineGoogle: en.cfgEngineGoogle.message,
+    engineAi: en.cfgEngineAi.message,
+    reasoning: Object.fromEntries(REASONING_LEVELS.map((level) => [level, en[REASONING_KEYS[level]].message])),
+  };
 
-  // The unconfigured surface, read from the extension's own defaults.
-  const defaults = extension.configDefaults();
-  const placeholderLabel = en.providerPlaceholder.message;
-  assert.equal(
-    providerSetting.enumItemLabels[providerSetting.enum.indexOf("")],
-    `%${Object.keys(packageNls).find((key) => packageNls[key] === placeholderLabel) || "providerPlaceholder"}%`,
-    "the empty enum item is not labelled with the placeholder string"
-  );
-  const emptyModel = extension.pickModelStep({ provider: "", catalog: catalogue });
-  assert.equal(emptyModel.disabled, true, "the model step must be disabled while unconfigured");
-  assert.equal(emptyModel.placeholder, en.providerRequiredForModel.message, "the disabled model step loses its placeholder");
+  const empty = buildSettingsModel({ catalogue, ai: { ...extension.configDefaults(), engine: "ai" }, language, labels });
+  assert.equal(empty.model.disabled, true, "the model select must be disabled while unconfigured");
+  assert.equal(empty.model.placeholder, en.providerRequiredForModel.message, "the disabled model select loses its placeholder");
 
-  // The configured surface: anthropic through the same model step.
-  // models.dev's own entry for Anthropic carries no `api` (the SDK infers it), so the
-  // offline endpoint table src/catalog.js exports is what fills the value.
+  // The configured surface: anthropic through the same model.
   const configuredProvider = "anthropic";
   const configuredApi = extension.providerApi(configuredProvider, catalogue);
   assert.ok(/^https?:\/\//.test(configuredApi), "anthropic has no API base the endpoint could be filled with");
   const configuredModel = extension.pickModelStep({ provider: configuredProvider, catalog: catalogue });
+  const configured = buildSettingsModel({
+    catalogue,
+    ai: { provider: configuredProvider, endpoint: configuredApi, model: configuredModel.options[0].value, reasoning: "lowest" },
+    language,
+    labels,
+  });
 
   const reasoningOptions = [
     [{ setting: "lowest", options: ["none", "minimal", "low"], value: resolveReasoning("lowest", ["none", "minimal", "low"]) }],
@@ -515,32 +650,11 @@ async function buildPayload() {
   return {
     spec: "2.1.0",
     host: "dualtran-vscode",
-    language: {
-      control: target.enum ? "dropdown" : "text",
-      current: target.default,
-      options: target.enum.map((code, index) => ({ value: code, label: `${target.enumDescriptions[index]} (${code})` })),
-    },
-    // Unconfigured: provider.current "" is represented by a disabled, selected placeholder
-    // that is NOT part of provider.options.
-    provider: {
-      control: "select",
-      current: defaults.provider,
-      placeholder: { value: "", label: placeholderLabel, disabled: true, selected: defaults.provider === "" },
-      fallback: "",
-      options: providerOptions,
-    },
-    model: {
-      control: "select",
-      disabled: emptyModel.disabled,
-      selectedProvider: "",
-      selectedModel: "",
-      options: [],
-      byProvider,
-    },
+    language: { control: "dropdown", current: language.current, options: language.options },
+    provider: { ...empty.provider, control: "select" },
+    model: { ...empty.model, byProvider },
     endpoint: {
-      control: "input",
-      current: defaults.endpoint,
-      placeholder: "https://",
+      ...empty.endpoint,
       autofill: {
         provider: configuredProvider,
         providerApi: configuredApi,
@@ -552,31 +666,38 @@ async function buildPayload() {
         afterSwitch: "https://proxy.example/v1",
       },
     },
-    reasoning: {
-      control: "select",
-      disabled: true,
-      default: reasoningSetting.default,
-      resolved,
-    },
-    // The configured state, from the same settings objects and the same model step.
+    reasoning: { control: "select", disabled: empty.reasoning.disabled, default: "lowest", resolved },
     configured: {
-      provider: { control: "select", current: configuredProvider, placeholder: { value: "", label: placeholderLabel, disabled: true, selected: false }, fallback: "" },
-      model: {
-        control: "select",
-        disabled: configuredModel.disabled,
-        selectedProvider: configuredProvider,
-        selectedModel: configuredModel.options[0]?.value,
-        options: configuredModel.options,
-        byProvider,
-      },
-      endpoint: { control: "input", current: configuredApi, placeholder: "https://" },
-      reasoning: { control: "select", disabled: false, default: reasoningSetting.default, resolved },
+      provider: configured.provider,
+      model: { ...configured.model, byProvider },
+      endpoint: configured.endpoint,
+      reasoning: { control: "select", disabled: configured.reasoning.disabled, default: "lowest", resolved },
     },
     i18n: {
       locales,
       sourceLocale: "en",
       keys,
       used: [
+        "settingsTitle",
+        "settingsEngine",
+        "settingsLanguage",
+        "settingsProvider",
+        "settingsModel",
+        "settingsEndpoint",
+        "settingsReasoning",
+        "settingsApiKey",
+        "settingsApiKeySet",
+        "settingsApiKeyMissing",
+        "settingsSetApiKey",
+        "settingsCustomModel",
+        "settingsCustomModelId",
+        "settingsReasoningLowest",
+        "settingsReasoningDefault",
+        "settingsLoading",
+        "settingsCatalogueReady",
+        "settingsCatalogueFailed",
+        "settingsSaveFailed",
+        "cmdOpenSettings",
         "pickModelTitle",
         "pickModelPlaceholder",
         "pickProviderTitle",

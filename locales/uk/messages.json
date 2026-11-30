@@ -18,10 +18,10 @@
     "message": "DualTran: Встановити API-ключ AI"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Вибрати AI-провайдера (вбудований + models.dev)"
+    "message": "DualTran: Виберіть постачальника AI"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Оновити каталог провайдерів (models.dev)"
+    "message": "DualTran: Оновити каталог постачальників"
   },
   "cfgEngine": {
     "message": "Рушій перекладу."
@@ -30,7 +30,7 @@
     "message": "Google Translate (без облікового запису)"
   },
   "cfgEngineAi": {
-    "message": "Будь-яка кінцева точка, сумісна з OpenAI, з вашим ключем"
+    "message": "AI — будь-який підтримуваний провайдер (BYOK)"
   },
   "cfgSource": {
     "message": "Код вихідної мови або 'auto'."
@@ -45,7 +45,7 @@
     "message": "Назва моделі для AI-рушія."
   },
   "cfgProvider": {
-    "message": "Ідентифікатор AI-провайдера. Використовуйте **DualTran: Choose AI Provider**, щоб вибрати зі вбудованого списку та понад 200 провайдерів у models.dev; команда заповнить відповідні кінцеву точку та модель."
+    "message": "Ідентифікатор постачальника AI. Використовуйте **DualTran: Виберіть постачальника AI**, щоб вибрати постачальника; команда заповнить відповідну кінцеву точку та модель."
   },
   "cfgReasoning": {
     "message": "Скільки зусиль на міркування запитувати. Невідомі або непідтримувані рівні відкидаються автоматично."
@@ -108,12 +108,24 @@
     "message": "DualTran — постачальник ШІ"
   },
   "pickProviderPlaceholder": {
-    "message": "Спочатку вбудовані, потім усі постачальники, відомі models.dev"
+    "message": "Виберіть постачальника"
   },
-  "providerPlaceholder": { "message": "Виберіть постачальника", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Спочатку виберіть постачальника", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Перед перекладом виберіть постачальника ШІ в налаштуваннях.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Перекласти", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Виберіть постачальника",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Спочатку виберіть постачальника",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Перед перекладом виберіть постачальника ШІ в налаштуваннях.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Перекласти",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Модель ШІ",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Більше (models.dev)"
+    "message": "Більше постачальників"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — встановіть модель"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: завантажено постачальників з models.dev: {0}."
+    "message": "DualTran: завантажено постачальників: {0}."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: не вдалося оновити каталог — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: не вдалося завантажити models.dev — {0}"
+    "message": "DualTran: не вдалося завантажити каталог постачальників — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API-ключ збережено."
   },
   "statusTranslating": {
     "message": "переклад…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Налаштування"
+  },
+  "settingsTitle": {
+    "message": "Налаштування DualTran"
+  },
+  "settingsEngine": {
+    "message": "Рушій перекладу"
+  },
+  "settingsLanguage": {
+    "message": "Цільова мова"
+  },
+  "settingsProvider": {
+    "message": "Постачальник AI"
+  },
+  "settingsModel": {
+    "message": "Модель"
+  },
+  "settingsEndpoint": {
+    "message": "Кінцева точка API"
+  },
+  "settingsReasoning": {
+    "message": "Рівень міркування"
+  },
+  "settingsApiKey": {
+    "message": "Ключ API"
+  },
+  "settingsApiKeySet": {
+    "message": "Збережено в сховищі ключів ОС"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Не задано"
+  },
+  "settingsSetApiKey": {
+    "message": "Задати ключ API…"
+  },
+  "settingsCustomModel": {
+    "message": "Власна модель…"
+  },
+  "settingsCustomModelId": {
+    "message": "Ідентифікатор моделі"
+  },
+  "settingsLoading": {
+    "message": "Завантаження каталогу постачальників…"
+  },
+  "settingsCatalogueReady": {
+    "message": "Доступно постачальників: {0}"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Каталог недоступний — використовуються вбудовані постачальники"
+  },
+  "settingsSaveFailed": {
+    "message": "Не вдалося зберегти — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Найнижчий (за замовчуванням)"
+  },
+  "settingsReasoningDefault": {
+    "message": "За замовчуванням у постачальника"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} провайдерів · вбудовано {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Спочатку налаштуйте постачальника AI, модель і ключ API у налаштуваннях DualTran."
+  },
+  "actionOpenSettings": {
+    "message": "Відкрити налаштування"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate недоступний — перевірте мережу цього комп'ютера або проксі VS Code (http.proxy), чи перемкніться на рушій AI."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate обмежує частоту запитів із цієї мережі (HTTP 429). Спробуйте пізніше або перемкніться на рушій AI."
   }
 }

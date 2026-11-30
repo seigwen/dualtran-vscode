@@ -18,10 +18,10 @@
     "message": "DualTran: Setează cheia API AI"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Alege furnizorul AI (încorporat + models.dev)"
+    "message": "DualTran: Alege furnizorul AI"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Reîmprospătează catalogul furnizorilor (models.dev)"
+    "message": "DualTran: Reîmprospătează catalogul de furnizori"
   },
   "cfgEngine": {
     "message": "Motor de traducere."
@@ -30,7 +30,7 @@
     "message": "Google Translate (fără cont)"
   },
   "cfgEngineAi": {
-    "message": "Orice endpoint compatibil OpenAI cu cheia ta"
+    "message": "AI — orice furnizor acceptat (BYOK)"
   },
   "cfgSource": {
     "message": "Codul limbii sursă sau „auto”."
@@ -45,7 +45,7 @@
     "message": "Numele modelului pentru motorul AI."
   },
   "cfgProvider": {
-    "message": "ID-ul furnizorului AI. Folosește **DualTran: Choose AI Provider** pentru a alege din lista integrată și din cele peste 200 de furnizori din models.dev; comanda completează endpoint-ul și modelul corespunzătoare."
+    "message": "ID furnizor AI. Folosește **DualTran: Alege furnizorul AI** pentru a selecta un furnizor; comanda completează endpointul și modelul corespunzătoare."
   },
   "cfgReasoning": {
     "message": "Cât efort de raționament să se solicite. Nivelurile necunoscute sau neacceptate sunt eliminate automat."
@@ -108,12 +108,24 @@
     "message": "DualTran — furnizor AI"
   },
   "pickProviderPlaceholder": {
-    "message": "Mai întâi cele integrate, apoi fiecare furnizor cunoscut de models.dev"
+    "message": "Alege un furnizor"
   },
-  "providerPlaceholder": { "message": "Selectați un furnizor", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Selectați mai întâi un furnizor", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Selectați un furnizor de IA în setări înainte de a traduce.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Tradu", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Selectați un furnizor",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Selectați mai întâi un furnizor",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Selectați un furnizor de IA în setări înainte de a traduce.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Tradu",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Model AI",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Mai multe (models.dev)"
+    "message": "Mai mulți furnizori"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — setați un model"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} furnizori încărcați din models.dev."
+    "message": "DualTran: {0} furnizori încărcați."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: reîmprospătarea catalogului a eșuat — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: nu s-a putut încărca models.dev — {0}"
+    "message": "DualTran: nu s-a putut încărca catalogul de furnizori — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: cheia API a fost salvată."
   },
   "statusTranslating": {
     "message": "se traduce…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Setări"
+  },
+  "settingsTitle": {
+    "message": "Setări DualTran"
+  },
+  "settingsEngine": {
+    "message": "Motor de traducere"
+  },
+  "settingsLanguage": {
+    "message": "Limba țintă"
+  },
+  "settingsProvider": {
+    "message": "Furnizor AI"
+  },
+  "settingsModel": {
+    "message": "Model"
+  },
+  "settingsEndpoint": {
+    "message": "Endpoint API"
+  },
+  "settingsReasoning": {
+    "message": "Efort de raționare"
+  },
+  "settingsApiKey": {
+    "message": "Cheie API"
+  },
+  "settingsApiKeySet": {
+    "message": "Salvată în keychain-ul sistemului de operare"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Nesetată"
+  },
+  "settingsSetApiKey": {
+    "message": "Setează cheia API…"
+  },
+  "settingsCustomModel": {
+    "message": "Model personalizat…"
+  },
+  "settingsCustomModelId": {
+    "message": "ID model"
+  },
+  "settingsLoading": {
+    "message": "Se încarcă catalogul de furnizori…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} furnizori disponibili"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Catalog indisponibil — se folosesc furnizorii incluși"
+  },
+  "settingsSaveFailed": {
+    "message": "Salvarea nu a reușit — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Minim (implicit)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Implicit furnizor"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} furnizori · inclus {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Configurați mai întâi furnizorul AI, modelul și cheia API în setările DualTran."
+  },
+  "actionOpenSettings": {
+    "message": "Deschideți setările"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate este inaccesibil — verificați rețeaua acestei mașini sau proxy-ul VS Code (http.proxy), ori treceți la motorul AI."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate limitează rata pentru această rețea (HTTP 429). Încercați din nou mai târziu sau treceți la motorul AI."
   }
 }

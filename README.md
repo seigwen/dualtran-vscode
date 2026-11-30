@@ -7,8 +7,9 @@ Translate the selection without leaving the editor. The translation appears **in
 (press `Esc` to clear it), or **side by side** in a panel.
 
 - **Google** — no account, no key.
-- **AI (BYOK)** — any OpenAI-compatible endpoint: OpenAI, Azure OpenAI, OpenRouter, DeepSeek,
-  Groq, Together, Ollama, LM Studio, …
+- **AI (BYOK)** — any supported provider: Anthropic, Google Gemini, OpenAI, DeepSeek, xAI, Mistral,
+  Groq, Cohere, Together, Perplexity, DeepInfra, and every OpenAI-compatible endpoint
+  (OpenRouter, SiliconFlow, Moonshot, Zhipu, Ollama, LM Studio, …).
 - The API key lives in VS Code `SecretStorage` (the OS keychain), never in settings.json.
 
 ## Languages
@@ -41,29 +42,43 @@ catalogues; `npm run verify` runs `i18n:check`.
 | DualTran: Translate Selection (inline) | `Ctrl+Alt+T` / `Cmd+Alt+T` | Ghost line under the selection (or the current line) |
 | DualTran: Translate Selection (side panel) | — | Source and translation side by side |
 | DualTran: Translate and Replace Selection | — | Overwrite the selection with the translation |
-| DualTran: Clear Inline Translations | `Esc` | Remove ghost lines |
+| DualTran: Clear Inline Translations | `Esc` | Remove ghost lines (Esc reaches DualTran only while a ghost line is on screen) |
 | DualTran: Pick Target Language | — | Quick pick, saved to settings |
-| DualTran: Choose AI Provider | — | Quick pick: one alphabetical list of providers (models.dev) |
-| DualTran: Refresh Provider Catalogue (models.dev) | — | Drop the cached catalogue and fetch it again |
+| DualTran: Settings | — | The settings panel: provider, model, endpoint, reasoning (real dropdowns) |
+| DualTran: Choose AI Provider | — | Quick pick: one alphabetical list of providers |
+| DualTran: Refresh Provider Catalogue | — | Drop the cached catalogue and fetch it again |
 | DualTran: Set AI API Key | — | Stored in the OS keychain |
 
 ## Settings
 
-```jsonc
-{
-  "dualtran.engine": "google",          // or "ai"
-  "dualtran.sourceLanguage": "auto",
-  "dualtran.targetLanguage": "zh-CN",
-  "dualtran.ai.provider": "",           // "Select a provider" until you pick one
-  "dualtran.ai.endpoint": "",           // filled with the provider's API base on a pick
-  "dualtran.ai.model": ""               // chosen from the provider's model list
-}
-```
+**DualTran: Settings** opens the extension's settings panel. It is the place where a provider and
+its models are real dropdowns: the list merges the curated providers with the 200+ entries of
+[models.dev](https://models.dev) — one alphabetical list, no "more" divider — and the model list
+follows the provider you picked. (VS Code's settings schema is a static JSON file, so a dependent
+dropdown cannot live in the normal Settings page.)
 
-A fresh install has no AI provider: **DualTran: Choose AI Provider** fills the endpoint with
-the provider's API base and then offers that provider's models. Until one is picked, an AI
-translation reports "Choose an AI provider in settings before translating." and sends no
-request. An endpoint you edit yourself is never overwritten by a later provider switch.
+| Row | What it does |
+|---|---|
+| Translation engine | Google (no account) or any supported AI provider with your key |
+| Target language | One of the 38 shipped languages |
+| AI provider | `Select a provider` until you pick one; then every models.dev provider the transport can call (~305) |
+| Model | That provider's models, alphabetically, plus `Custom model…` for a fine-tune |
+| API endpoint | Filled with the provider's API base when you pick it; your own edit is never overwritten |
+| Reasoning effort | `lowest` by default — resolved per model to `none` → `minimal` → `low` before sending |
+| API key | Stored in VS Code `SecretStorage` (the OS keychain), never in settings.json |
+
+The provider list is bundled with the extension (`npm run catalog:sync` refreshes it at build time)
+and refreshed from models.dev in the background, so the panel is complete even on an offline or
+proxy-broken machine.
+
+`dualtran.engine`, `dualtran.sourceLanguage` and `dualtran.targetLanguage` also live in
+`settings.json` as usual. The AI values are kept in the extension's own store (the panel and the
+**Choose AI Provider** quick pick write the same keys); a 0.2.0 `settings.json` is imported once
+on first run.
+
+A fresh install has no AI provider: until you pick one, an AI translation reports
+"Choose an AI provider in settings before translating." and sends no request, and the status-bar
+button opens the settings panel instead of failing.
 
 For a local model with Ollama: endpoint `http://127.0.0.1:11434/v1`, model `qwen2.5-coder:7b`,
 any non-empty key.

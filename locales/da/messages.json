@@ -18,10 +18,10 @@
     "message": "DualTran: Angiv AI-API-nøgle"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Vælg AI-udbyder (indbygget + models.dev)"
+    "message": "DualTran: Vælg AI-udbyder"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Opdater udbyderkatalog (models.dev)"
+    "message": "DualTran: Opdater udbyderkatalog"
   },
   "cfgEngine": {
     "message": "Oversættelsesmotor."
@@ -30,7 +30,7 @@
     "message": "Google Translate (ingen konto)"
   },
   "cfgEngineAi": {
-    "message": "Enhver OpenAI-kompatibel endpoint med din nøgle"
+    "message": "AI — enhver understøttet udbyder (BYOK)"
   },
   "cfgSource": {
     "message": "Kilde-sprogkode eller 'auto'."
@@ -45,7 +45,7 @@
     "message": "Modelnavn til AI-motoren."
   },
   "cfgProvider": {
-    "message": "AI-udbyder-id. Brug **DualTran: Choose AI Provider** til at vælge fra den indbyggede liste og de 200+ udbydere i models.dev; kommandoen udfylder det matchende endpoint og model."
+    "message": "AI-udbyder-id. Brug **DualTran: Vælg AI-udbyder** for at vælge en udbyder; kommandoen udfylder det matchende endpoint og model."
   },
   "cfgReasoning": {
     "message": "Hvor meget ræsonneringsindsats der skal anmodes om. Ukendte eller ikke-understøttede niveauer fjernes automatisk."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI-udbyder"
   },
   "pickProviderPlaceholder": {
-    "message": "Indbygget først, derefter alle udbydere models.dev kender"
+    "message": "Vælg en udbyder"
   },
-  "providerPlaceholder": { "message": "Vælg en udbyder", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Vælg først en udbyder", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Vælg en AI-udbyder i indstillingerne, før du oversætter.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Oversæt", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Vælg en udbyder",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Vælg først en udbyder",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Vælg en AI-udbyder i indstillingerne, før du oversætter.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Oversæt",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — AI-model",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Mere (models.dev)"
+    "message": "Flere udbydere"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — angiv en model"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} udbydere indlæst fra models.dev."
+    "message": "DualTran: {0} udbydere indlæst."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: opdatering af katalog mislykkedes — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: kunne ikke indlæse models.dev — {0}"
+    "message": "DualTran: kunne ikke indlæse udbyderkataloget — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API-nøgle gemt."
   },
   "statusTranslating": {
     "message": "oversætter…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Indstillinger"
+  },
+  "settingsTitle": {
+    "message": "DualTran-indstillinger"
+  },
+  "settingsEngine": {
+    "message": "Oversættelsesmotor"
+  },
+  "settingsLanguage": {
+    "message": "Målsprog"
+  },
+  "settingsProvider": {
+    "message": "AI-udbyder"
+  },
+  "settingsModel": {
+    "message": "Model"
+  },
+  "settingsEndpoint": {
+    "message": "API-endpoint"
+  },
+  "settingsReasoning": {
+    "message": "Resonneringsindsats"
+  },
+  "settingsApiKey": {
+    "message": "API-nøgle"
+  },
+  "settingsApiKeySet": {
+    "message": "Gemt i OS-nøgleringen"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Ikke angivet"
+  },
+  "settingsSetApiKey": {
+    "message": "Angiv API-nøgle…"
+  },
+  "settingsCustomModel": {
+    "message": "Brugerdefineret model…"
+  },
+  "settingsCustomModelId": {
+    "message": "Model-id"
+  },
+  "settingsLoading": {
+    "message": "Indlæser udbyderkatalog…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} udbydere tilgængelige"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Katalog utilgængeligt — indbyggede udbydere anvendes"
+  },
+  "settingsSaveFailed": {
+    "message": "Kunne ikke gemme — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Lavest (standard)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Udbyderens standard"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} udbydere · indbygget {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Opsæt først din AI-udbyder, model og API-nøgle i DualTran-indstillingerne."
+  },
+  "actionOpenSettings": {
+    "message": "Åbn indstillinger"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate kan ikke nås — kontroller denne maskines netværk eller VS Code-proxyen (http.proxy), eller skift til AI-motoren."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate begrænser dette netværk (HTTP 429). Prøv igen senere, eller skift til AI-motoren."
   }
 }

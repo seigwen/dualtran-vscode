@@ -18,10 +18,10 @@
     "message": "DualTran: AI API Anahtarını Ayarla"
   },
   "cmdPickProvider": {
-    "message": "DualTran: AI Sağlayıcısını Seç (yerleşik + models.dev)"
+    "message": "DualTran: AI Sağlayıcı Seç"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Sağlayıcı Kataloğunu Yenile (models.dev)"
+    "message": "DualTran: Sağlayıcı Kataloğunu Yenile"
   },
   "cfgEngine": {
     "message": "Çeviri motoru."
@@ -30,7 +30,7 @@
     "message": "Google Translate (hesap gerekmez)"
   },
   "cfgEngineAi": {
-    "message": "Anahtarınızla herhangi bir OpenAI uyumlu uç nokta"
+    "message": "AI — desteklenen herhangi bir sağlayıcı (BYOK)"
   },
   "cfgSource": {
     "message": "Kaynak dil kodu veya 'auto'."
@@ -45,7 +45,7 @@
     "message": "AI motoru için model adı."
   },
   "cfgProvider": {
-    "message": "AI sağlayıcı kimliği. Yerleşik listeden ve models.dev üzerindeki 200+ sağlayıcıdan seçmek için **DualTran: Choose AI Provider** kullanın; komut eşleşen uç noktayı ve modeli doldurur."
+    "message": "AI sağlayıcı kimliği. Sağlayıcı seçmek için **DualTran: AI Sağlayıcı Seç** kullanın; komut eşleşen uç noktayı ve modeli doldurur."
   },
   "cfgReasoning": {
     "message": "İstenecek akıl yürütme çabası düzeyi. Bilinmeyen veya desteklenmeyen düzeyler otomatik olarak kaldırılır."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI sağlayıcısı"
   },
   "pickProviderPlaceholder": {
-    "message": "Önce yerleşik, ardından models.dev'in bildiği tüm sağlayıcılar"
+    "message": "Bir sağlayıcı seçin"
   },
-  "providerPlaceholder": { "message": "Bir sağlayıcı seçin", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Önce bir sağlayıcı seçin", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Çeviri yapmadan önce ayarlardan bir yapay zekâ sağlayıcısı seçin.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Çevir", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Bir sağlayıcı seçin",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Önce bir sağlayıcı seçin",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Çeviri yapmadan önce ayarlardan bir yapay zekâ sağlayıcısı seçin.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Çevir",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — YZ modeli",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Daha fazla (models.dev)"
+    "message": "Diğer sağlayıcılar"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — bir model ayarlayın"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: models.dev üzerinden {0} sağlayıcı yüklendi."
+    "message": "DualTran: {0} sağlayıcı yüklendi."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: katalog yenileme başarısız — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: models.dev yüklenemedi — {0}"
+    "message": "DualTran: sağlayıcı kataloğu yüklenemedi — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API anahtarı kaydedildi."
   },
   "statusTranslating": {
     "message": "çevriliyor…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Ayarlar"
+  },
+  "settingsTitle": {
+    "message": "DualTran Ayarları"
+  },
+  "settingsEngine": {
+    "message": "Çeviri motoru"
+  },
+  "settingsLanguage": {
+    "message": "Hedef dil"
+  },
+  "settingsProvider": {
+    "message": "AI sağlayıcısı"
+  },
+  "settingsModel": {
+    "message": "Model"
+  },
+  "settingsEndpoint": {
+    "message": "API uç noktası"
+  },
+  "settingsReasoning": {
+    "message": "Akıl yürütme düzeyi"
+  },
+  "settingsApiKey": {
+    "message": "API anahtarı"
+  },
+  "settingsApiKeySet": {
+    "message": "İşletim sistemi anahtar zincirinde kayıtlı"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Ayarlanmadı"
+  },
+  "settingsSetApiKey": {
+    "message": "API anahtarını ayarla…"
+  },
+  "settingsCustomModel": {
+    "message": "Özel model…"
+  },
+  "settingsCustomModelId": {
+    "message": "Model kimliği"
+  },
+  "settingsLoading": {
+    "message": "Sağlayıcı kataloğu yükleniyor…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} sağlayıcı kullanılabilir"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Katalog kullanılamıyor — paketlenmiş sağlayıcılar kullanılıyor"
+  },
+  "settingsSaveFailed": {
+    "message": "Kaydedilemedi — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "En düşük (varsayılan)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Sağlayıcı varsayılanı"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} sağlayıcı · paketlenmiş {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Önce DualTran Ayarları'nda AI sağlayıcınızı, modelinizi ve API anahtarınızı yapılandırın."
+  },
+  "actionOpenSettings": {
+    "message": "Ayarları Aç"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate'e ulaşılamıyor — bu makinenin ağını veya VS Code proxy'sini (http.proxy) kontrol edin ya da AI motoruna geçin."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate bu ağa hız sınırı uyguluyor (HTTP 429). Daha sonra tekrar deneyin veya AI motoruna geçin."
   }
 }

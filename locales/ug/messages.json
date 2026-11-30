@@ -18,10 +18,10 @@
     "message": "DualTran: AI API ئاچقۇچىنى تەڭشەش"
   },
   "cmdPickProvider": {
-    "message": "DualTran: AI تەمىنلىگۈچىنى تاللاش (ئىچكى + models.dev)"
+    "message": "DualTran: AI تەمىنلىگۈچىنى تاللاڭ"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: تەمىنلىگۈچى كاتالوگىنى يېڭىلاش (models.dev)"
+    "message": "DualTran: تەمىنلىگۈچى تىزىملىكىنى يېڭىلاڭ"
   },
   "cfgEngine": {
     "message": "تەرجىمە قىلىش ماتورى."
@@ -30,7 +30,7 @@
     "message": "Google Translate (ھېساباتسىز)"
   },
   "cfgEngineAi": {
-    "message": "ھەر قانداق OpenAI غا ماس كېلىدىغان ئاخىرلاشقان نۇقتا ۋە ئاچقۇچىڭىز"
+    "message": "AI — قوللايدىغان ھەر قانداق تەمىنلىگۈچى (BYOK)"
   },
   "cfgSource": {
     "message": "مەنبە تىل كودى ياكى 'auto'."
@@ -45,7 +45,7 @@
     "message": "AI ماتورى ئۈچۈن مودېل ئىسمى."
   },
   "cfgProvider": {
-    "message": "AI تەمىنلىگۈچى id سى. **DualTran: Choose AI Provider** نى ئىشلىتىپ قۇرۇلغان تىزىملىكتىن ۋە models.dev دىكى 200+ تەمىنلىگۈچىدىن تاللاڭ؛ بۇيرۇق ماس كېلىدىغان ئاخىرلاشقان نۇقتا ۋە مودېلنى تولدۇرىدۇ."
+    "message": "AI تەمىنلىگۈچى id. تەمىنلىگۈچى تاللاش ئۈچۈن **DualTran: AI تەمىنلىگۈچىنى تاللاڭ** نى ئىشلىتىڭ؛ بۇيرۇق ماس كېلىدىغان ئاخىرلاشقان نۇقتا ۋە مودېلنى تولدۇرىدۇ."
   },
   "cfgReasoning": {
     "message": "قانچىلىك پىكىر يۈرگۈزۈش تەلەپ قىلىنىدۇ. نامەلۇم ياكى قوللانمايدىغان دەرىجىلەر ئاپتوماتىك چىقىرىۋېتىلىدۇ."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI تەمىنلىگۈچى"
   },
   "pickProviderPlaceholder": {
-    "message": "ئالدى بىلەن قۇرۇلما تەمىنلىگۈچى، ئاندىن models.dev بىلگەن بارلىق تەمىنلىگۈچىلەر"
+    "message": "تەمىنلىگۈچى تاللاڭ"
   },
-  "providerPlaceholder": { "message": "بىر تەمىنلىگۈچى تاللاڭ", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "ئاۋۋال بىر تەمىنلىگۈچى تاللاڭ", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "تەرجىمە قىلىشتىن ئىلگىرى تەڭشەكتە بىر سۈنئىي ئىدراك تەمىنلىگۈچىسىنى تاللاڭ.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "تەرجىمە قىلىش", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "بىر تەمىنلىگۈچى تاللاڭ",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "ئاۋۋال بىر تەمىنلىگۈچى تاللاڭ",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "تەرجىمە قىلىشتىن ئىلگىرى تەڭشەكتە بىر سۈنئىي ئىدراك تەمىنلىگۈچىسىنى تاللاڭ.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "تەرجىمە قىلىش",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — سۈنئىي ئىدراك مودېلى",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "تېخىمۇ كۆپ (models.dev)"
+    "message": "تېخىمۇ كۆپ تەمىنلىگۈچىلەر"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — بىر مودېل تەڭشەڭ"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: models.dev دىن {0} تەمىنلىگۈچى يۈكلەندى."
+    "message": "DualTran: {0} تەمىنلىگۈچى يۈكلەندى."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: كاتالوگ يېڭىلاش مەغلۇپ بولدى — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: models.dev نى يۈكلىيالمىدى — {0}"
+    "message": "DualTran: تەمىنلىگۈچى تىزىملىكىنى يۈكلىيەلمىدى — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API ئاچقۇچى ساقلاندى."
   },
   "statusTranslating": {
     "message": "تەرجىمە قىلىنىۋاتىدۇ…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: تەڭشەكلەر"
+  },
+  "settingsTitle": {
+    "message": "DualTran تەڭشەكلىرى"
+  },
+  "settingsEngine": {
+    "message": "تەرجىمە ماتورى"
+  },
+  "settingsLanguage": {
+    "message": "نىشان تىل"
+  },
+  "settingsProvider": {
+    "message": "AI تەمىنلىگۈچى"
+  },
+  "settingsModel": {
+    "message": "مودېل"
+  },
+  "settingsEndpoint": {
+    "message": "API ئاخىر نۇقتىسى"
+  },
+  "settingsReasoning": {
+    "message": "پىكىر يۈرگۈزۈش كۈچى"
+  },
+  "settingsApiKey": {
+    "message": "API ئاچقۇچى"
+  },
+  "settingsApiKeySet": {
+    "message": "مەشغۇلات سىستېمىسىنىڭ ئاچقۇچ زەنجىرىدە ساقلانغان"
+  },
+  "settingsApiKeyMissing": {
+    "message": "تەڭشەلمىگەن"
+  },
+  "settingsSetApiKey": {
+    "message": "API ئاچقۇچىنى تەڭشەش…"
+  },
+  "settingsCustomModel": {
+    "message": "ئىختىيارىي مودېل…"
+  },
+  "settingsCustomModelId": {
+    "message": "مودېل ID سى"
+  },
+  "settingsLoading": {
+    "message": "تەمىنلىگۈچى تىزىملىكى يۈكلىنىۋاتىدۇ…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} تەمىنلىگۈچى بار"
+  },
+  "settingsCatalogueFailed": {
+    "message": "تىزىملىك ئىشلەتكىلى بولمايدۇ — ئىچكى تەمىنلىگۈچىلەر ئىشلىتىلىۋاتىدۇ"
+  },
+  "settingsSaveFailed": {
+    "message": "ساقلاش مەغلۇپ بولدى — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "ئەڭ تۆۋەن (سۈكۈتتىكى)"
+  },
+  "settingsReasoningDefault": {
+    "message": "تەمىنلىگۈچىنىڭ سۈكۈتتىكىسى"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} تەمىنلىگۈچى · ئىچكى {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "ئالدى بىلەن DualTran تەڭشەكلىرىدە AI تەمىنلىگۈچىڭىزنى، مودېلىڭىزنى ۋە API ئاچقۇچىڭىزنى تەڭشەڭ."
+  },
+  "actionOpenSettings": {
+    "message": "تەڭشەكلەرنى ئېچىش"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate غا ئۇلىنىش مۇمكىن ئەمەس — بۇ كومپيۇتېرنىڭ تورىنى ياكى VS Code ۋاكالەتچىسىنى (http.proxy) تەكشۈرۈڭ، ياكى AI ماتورىغا ئالماشتۇرۇڭ."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate بۇ تورنى چەكلەۋاتىدۇ (HTTP 429). كېيىنرەك قايتا سىناڭ ياكى AI ماتورىغا ئالماشتۇرۇڭ."
   }
 }

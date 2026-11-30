@@ -18,10 +18,10 @@
     "message": "DualTran: تعيين مفتاح API للذكاء الاصطناعي"
   },
   "cmdPickProvider": {
-    "message": "DualTran: اختيار مزود الذكاء الاصطناعي (مدمج + models.dev)"
+    "message": "DualTran: اختيار مزود AI"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: تحديث كتالوج المزودين (models.dev)"
+    "message": "DualTran: تحديث دليل المزودين"
   },
   "cfgEngine": {
     "message": "محرك الترجمة."
@@ -30,7 +30,7 @@
     "message": "Google Translate (بدون حساب)"
   },
   "cfgEngineAi": {
-    "message": "أي نقطة نهاية متوافقة مع OpenAI باستخدام مفتاحك"
+    "message": "AI — أي مزوّد مدعوم (BYOK)"
   },
   "cfgSource": {
     "message": "رمز لغة المصدر، أو 'auto'."
@@ -45,7 +45,7 @@
     "message": "اسم النموذج لمحرك الذكاء الاصطناعي."
   },
   "cfgProvider": {
-    "message": "معرّف مزوّد الذكاء الاصطناعي. استخدم **DualTran: Choose AI Provider** للاختيار من القائمة المدمجة ومن أكثر من 200 مزوّد في models.dev؛ يملأ الأمر نقطة النهاية والنموذج المطابقين."
+    "message": "معرّف مزود AI. استخدم **DualTran: اختيار مزود AI** لاختيار مزود؛ يملأ الأمر نقطة النهاية والطراز المطابقين."
   },
   "cfgReasoning": {
     "message": "مقدار جهد الاستدلال المطلوب. يتم إسقاط المستويات غير المعروفة أو غير المدعومة تلقائيًا."
@@ -108,12 +108,24 @@
     "message": "DualTran — مزوّد الذكاء الاصطناعي"
   },
   "pickProviderPlaceholder": {
-    "message": "المزوّدون المدمجون أولًا، ثم كل مزوّد يعرفه models.dev"
+    "message": "اختر مزودًا"
   },
-  "providerPlaceholder": { "message": "اختر مزوّدًا", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "اختر مزوّدًا أولًا", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "اختر مزوّد ذكاء اصطناعي في الإعدادات قبل الترجمة.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "ترجمة", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "اختر مزوّدًا",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "اختر مزوّدًا أولًا",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "اختر مزوّد ذكاء اصطناعي في الإعدادات قبل الترجمة.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "ترجمة",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — نموذج ذكاء اصطناعي",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "المزيد (models.dev)"
+    "message": "مزودون إضافيون"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — عيّن نموذجًا"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: تم تحميل {0} من مزودي الخدمة من models.dev."
+    "message": "DualTran: تم تحميل {0} مزودًا."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: فشل تحديث الكتالوج — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: تعذر تحميل models.dev — {0}"
+    "message": "DualTran: تعذّر تحميل دليل المزودين — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: تم حفظ مفتاح API."
   },
   "statusTranslating": {
     "message": "جارٍ الترجمة…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: الإعدادات"
+  },
+  "settingsTitle": {
+    "message": "إعدادات DualTran"
+  },
+  "settingsEngine": {
+    "message": "محرك الترجمة"
+  },
+  "settingsLanguage": {
+    "message": "اللغة الهدف"
+  },
+  "settingsProvider": {
+    "message": "مزوّد الذكاء الاصطناعي"
+  },
+  "settingsModel": {
+    "message": "الطراز"
+  },
+  "settingsEndpoint": {
+    "message": "نقطة نهاية API"
+  },
+  "settingsReasoning": {
+    "message": "جهد الاستدلال"
+  },
+  "settingsApiKey": {
+    "message": "مفتاح API"
+  },
+  "settingsApiKeySet": {
+    "message": "محفوظ في سلسلة مفاتيح نظام التشغيل"
+  },
+  "settingsApiKeyMissing": {
+    "message": "غير مُعيّن"
+  },
+  "settingsSetApiKey": {
+    "message": "تعيين مفتاح API…"
+  },
+  "settingsCustomModel": {
+    "message": "طراز مخصص…"
+  },
+  "settingsCustomModelId": {
+    "message": "معرّف الطراز"
+  },
+  "settingsLoading": {
+    "message": "جارٍ تحميل دليل المزودين…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} مزودًا متاحًا"
+  },
+  "settingsCatalogueFailed": {
+    "message": "الدليل غير متاح — يتم استخدام المزودين المضمّنين"
+  },
+  "settingsSaveFailed": {
+    "message": "تعذّر الحفظ — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "الأدنى (افتراضي)"
+  },
+  "settingsReasoningDefault": {
+    "message": "افتراضي المزوّد"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} مزوّدين · مضمّن {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "قم أولاً بإعداد مزوّد AI والطراز ومفتاح API في إعدادات DualTran."
+  },
+  "actionOpenSettings": {
+    "message": "فتح الإعدادات"
+  },
+  "errorGoogleNetwork": {
+    "message": "تعذّر الوصول إلى Google Translate — تحقّق من شبكة هذا الجهاز أو من وكيل VS Code (http.proxy)، أو بدّل إلى محرك AI."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate يحدّ من معدّل الطلبات على هذه الشبكة (HTTP 429). حاول لاحقاً أو بدّل إلى محرك AI."
   }
 }

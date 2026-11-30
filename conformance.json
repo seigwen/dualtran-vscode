@@ -3,7 +3,12 @@
   "host": "dualtran-vscode",
   "payload": "tests/conformance.test.js",
   "static": {
-    "files": ["extension.js", "package.json", "src/translate.js"],
+    "files": [
+      "extension.js",
+      "package.json",
+      "src/translate.js",
+      "src/settings-model.js"
+    ],
     "patterns": [
       "providerSeparator",
       "__separator__",
@@ -28,16 +33,5 @@
       }
     ]
   },
-  "platformLimits": [
-    {
-      "rule": "R2",
-      "reason": "VS Code settings schema cannot enumerate models.dev models dynamically; dualtran.ai.provider is an enum (empty item labelled via enumItemLabels) while dualtran.ai.model stays a free string, and models are listed by the model QuickPick inside dualtran.pickProvider built from the models.dev catalogue",
-      "evidence": "package.json dualtran.ai.provider: enum[0] is \"\", enumItemLabels[0] is %providerPlaceholder%, default \"\"; dualtran.ai.model stays a free string (custom model ids are typed there); tests/conformance.test.js pins both ends"
-    },
-    {
-      "rule": "R3",
-      "reason": "A settings-schema input cannot carry a placeholder; the visible \"https://\" placeholder belongs to the endpoint input of the picker UI",
-      "evidence": "dualtran.ai.endpoint stays a free string with default \"\" in package.json and the same empty default in extension.js config(); tests/conformance.test.js pins the payload placeholder to \"https://\" and the autofill/override rule"
-    }
-  ]
+  "platformLimits": []
 }

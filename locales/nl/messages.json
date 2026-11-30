@@ -18,10 +18,10 @@
     "message": "DualTran: AI API-sleutel instellen"
   },
   "cmdPickProvider": {
-    "message": "DualTran: AI-provider kiezen (ingebouwd + models.dev)"
+    "message": "DualTran: AI-provider kiezen"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Providercatalogus vernieuwen (models.dev)"
+    "message": "DualTran: Provider-catalogus vernieuwen"
   },
   "cfgEngine": {
     "message": "Vertaalengine."
@@ -30,7 +30,7 @@
     "message": "Google Translate (geen account)"
   },
   "cfgEngineAi": {
-    "message": "Elk OpenAI-compatibel endpoint met uw sleutel"
+    "message": "AI — elke ondersteunde provider (BYOK)"
   },
   "cfgSource": {
     "message": "Brontaalcode, of 'auto'."
@@ -45,7 +45,7 @@
     "message": "Modelnaam voor de AI-engine."
   },
   "cfgProvider": {
-    "message": "AI-provider-id. Gebruik **DualTran: Choose AI Provider** om te kiezen uit de ingebouwde lijst en de 200+ providers in models.dev; de opdracht vult het bijbehorende endpoint en model in."
+    "message": "AI-provider-id. Gebruik **DualTran: AI-provider kiezen** om een provider te selecteren; de opdracht vult het bijbehorende endpoint en model in."
   },
   "cfgReasoning": {
     "message": "Hoeveel redeneerinspanning moet worden aangevraagd. Onbekende of niet-ondersteunde niveaus worden automatisch verwijderd."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI-provider"
   },
   "pickProviderPlaceholder": {
-    "message": "Eerst ingebouwd, daarna elke provider die models.dev kent"
+    "message": "Kies een provider"
   },
-  "providerPlaceholder": { "message": "Selecteer een provider", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Selecteer eerst een provider", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Selecteer een AI-provider in de instellingen voordat u vertaalt.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Vertalen", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Selecteer een provider",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Selecteer eerst een provider",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Selecteer een AI-provider in de instellingen voordat u vertaalt.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Vertalen",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — AI-model",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Meer (models.dev)"
+    "message": "Meer providers"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — stel een model in"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} providers geladen uit models.dev."
+    "message": "DualTran: {0} providers geladen."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: vernieuwen van catalogus mislukt — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: kon models.dev niet laden — {0}"
+    "message": "DualTran: provider-catalogus kon niet worden geladen — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API-sleutel opgeslagen."
   },
   "statusTranslating": {
     "message": "vertalen…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Instellingen"
+  },
+  "settingsTitle": {
+    "message": "DualTran-instellingen"
+  },
+  "settingsEngine": {
+    "message": "Vertaalengine"
+  },
+  "settingsLanguage": {
+    "message": "Doeltaal"
+  },
+  "settingsProvider": {
+    "message": "AI-provider"
+  },
+  "settingsModel": {
+    "message": "Model"
+  },
+  "settingsEndpoint": {
+    "message": "API-endpoint"
+  },
+  "settingsReasoning": {
+    "message": "Redeneerinspanning"
+  },
+  "settingsApiKey": {
+    "message": "API-sleutel"
+  },
+  "settingsApiKeySet": {
+    "message": "Opgeslagen in de sleutelhanger van het besturingssysteem"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Niet ingesteld"
+  },
+  "settingsSetApiKey": {
+    "message": "API-sleutel instellen…"
+  },
+  "settingsCustomModel": {
+    "message": "Aangepast model…"
+  },
+  "settingsCustomModelId": {
+    "message": "Model-id"
+  },
+  "settingsLoading": {
+    "message": "Provider-catalogus laden…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} providers beschikbaar"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Catalogus niet beschikbaar — ingebouwde providers in gebruik"
+  },
+  "settingsSaveFailed": {
+    "message": "Opslaan mislukt — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Laagst (standaard)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Provider-standaard"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} providers · ingebouwd {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Stel eerst je AI-provider, model en API-sleutel in bij DualTran-instellingen."
+  },
+  "actionOpenSettings": {
+    "message": "Instellingen openen"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate is niet bereikbaar — controleer het netwerk van deze machine of de VS Code-proxy (http.proxy), of schakel over naar de AI-engine."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate beperkt het aantal verzoeken vanaf dit netwerk (HTTP 429). Probeer het later opnieuw of schakel over naar de AI-engine."
   }
 }

@@ -1,6 +1,5 @@
 **/*
-!extension.js
-!src/**/*.js
+!dist/extension.js
 !assets/icon.png
 !README.md
 !CHANGELOG.md
