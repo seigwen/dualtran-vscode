@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- Version bump so the 0.2.x line can be published: the Marketplace already holds a 0.2.3 record for this extension, so the same version number cannot be uploaded again. No behaviour change beyond 0.2.3.
+
 ## 0.2.3
 
 - **Escape belongs to the editor again.** The `Esc` shortcut used to be bound unconditionally to a
