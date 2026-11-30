@@ -21,6 +21,24 @@ export async function startMock() {
       }
       requests.push({ url: req.url, body, headers: req.headers, mode });
 
+      // The catalogue route the extension refreshes from (DT_CATALOGUE_URL). It
+      // carries one sentinel provider, so the panel assertion proves the host's
+      // own fetch path reached this server.
+      if (req.url === "/catalogue.json") {
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify({
+            "e2e-sentinel": {
+              id: "e2e-sentinel",
+              name: "E2E Sentinel",
+              api: "http://127.0.0.1:9/v1",
+              models: { "e2e-model": { id: "e2e-model", name: "E2E Model" } },
+            },
+          })
+        );
+        return;
+      }
+
       if (req.url === "/requests") {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify(requests.filter((entry) => entry.url === "/v1/chat/completions")));
@@ -47,6 +65,17 @@ export async function startMock() {
       if (mode === "reject-reasoning" && body && body.reasoning_effort) {
         res.writeHead(400, { "content-type": "application/json" });
         res.end(JSON.stringify({ error: { message: "Unsupported parameter: reasoning_effort" } }));
+        return;
+      }
+      // The shared core streams through the AI SDK, so a chat request asks for SSE.
+      if (body && body.stream) {
+        res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "keep-alive" });
+        const id = "chatcmpl-e2e";
+        const write = (payload) => res.write(`data: ${JSON.stringify(payload)}\n\n`);
+        write({ id, object: "chat.completion.chunk", created: 0, model: body.model, choices: [{ index: 0, delta: { role: "assistant", content: "译文" }, finish_reason: null }] });
+        write({ id, object: "chat.completion.chunk", created: 0, model: body.model, choices: [{ index: 0, delta: {}, finish_reason: "stop" }] });
+        res.write("data: [DONE]\n\n");
+        res.end();
         return;
       }
       res.writeHead(200, { "content-type": "application/json" });

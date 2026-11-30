@@ -18,10 +18,10 @@
     "message": "DualTran: Nastavit API klíč AI"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Zvolit poskytovatele AI (vestavěný + models.dev)"
+    "message": "DualTran: Zvolit poskytovatele AI"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Obnovit katalog poskytovatelů (models.dev)"
+    "message": "DualTran: Obnovit katalog poskytovatelů"
   },
   "cfgEngine": {
     "message": "Překladový engine."
@@ -30,7 +30,7 @@
     "message": "Google Translate (bez účtu)"
   },
   "cfgEngineAi": {
-    "message": "Libovolný koncový bod kompatibilní s OpenAI s vaším klíčem"
+    "message": "AI — jakýkoli podporovaný poskytovatel (BYOK)"
   },
   "cfgSource": {
     "message": "Kód zdrojového jazyka nebo 'auto'."
@@ -45,7 +45,7 @@
     "message": "Název modelu pro AI engine."
   },
   "cfgProvider": {
-    "message": "ID poskytovatele AI. Pomocí **DualTran: Choose AI Provider** vyberte z vestavěného seznamu a více než 200 poskytovatelů v models.dev; příkaz doplní odpovídající koncový bod a model."
+    "message": "ID poskytovatele AI. Pomocí **DualTran: Zvolit poskytovatele AI** vyberte poskytovatele; příkaz doplní odpovídající koncový bod a model."
   },
   "cfgReasoning": {
     "message": "Jak velké úsilí o uvažování požadovat. Neznámé nebo nepodporované úrovně se automaticky vynechají."
@@ -108,12 +108,24 @@
     "message": "DualTran — poskytovatel AI"
   },
   "pickProviderPlaceholder": {
-    "message": "Nejprve vestavěné, poté všichni poskytovatelé známí models.dev"
+    "message": "Zvolte poskytovatele"
   },
-  "providerPlaceholder": { "message": "Vyberte poskytovatele", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Nejprve vyberte poskytovatele", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Před překladem vyberte poskytovatele AI v nastavení.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Přeložit", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Vyberte poskytovatele",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Nejprve vyberte poskytovatele",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Před překladem vyberte poskytovatele AI v nastavení.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Přeložit",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Model AI",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Další (models.dev)"
+    "message": "Další poskytovatelé"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — nastavte model"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: načteno {0} poskytovatelů z models.dev."
+    "message": "DualTran: načteno {0} poskytovatelů."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: obnovení katalogu selhalo — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: nepodařilo se načíst models.dev — {0}"
+    "message": "DualTran: katalog poskytovatelů se nepodařilo načíst — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API klíč uložen."
   },
   "statusTranslating": {
     "message": "překládání…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Nastavení"
+  },
+  "settingsTitle": {
+    "message": "Nastavení DualTran"
+  },
+  "settingsEngine": {
+    "message": "Překladový engine"
+  },
+  "settingsLanguage": {
+    "message": "Cílový jazyk"
+  },
+  "settingsProvider": {
+    "message": "Poskytovatel AI"
+  },
+  "settingsModel": {
+    "message": "Model"
+  },
+  "settingsEndpoint": {
+    "message": "API endpoint"
+  },
+  "settingsReasoning": {
+    "message": "Úroveň uvažování"
+  },
+  "settingsApiKey": {
+    "message": "API klíč"
+  },
+  "settingsApiKeySet": {
+    "message": "Uloženo v klíčence OS"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Nenastaveno"
+  },
+  "settingsSetApiKey": {
+    "message": "Nastavit API klíč…"
+  },
+  "settingsCustomModel": {
+    "message": "Vlastní model…"
+  },
+  "settingsCustomModelId": {
+    "message": "ID modelu"
+  },
+  "settingsLoading": {
+    "message": "Načítání katalogu poskytovatelů…"
+  },
+  "settingsCatalogueReady": {
+    "message": "K dispozici {0} poskytovatelů"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Katalog není k dispozici — používají se vestavění poskytovatelé"
+  },
+  "settingsSaveFailed": {
+    "message": "Uložení se nezdařilo — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Nejnižší (výchozí)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Výchozí poskytovatele"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} poskytovatelů · vestavěno {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Nejprve v nastavení DualTran nastavte poskytovatele AI, model a API klíč."
+  },
+  "actionOpenSettings": {
+    "message": "Otevřít nastavení"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate je nedostupný — zkontrolujte síť tohoto počítače nebo proxy server VS Code (http.proxy), případně přepněte na AI engine."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate omezuje počet požadavků z této sítě (HTTP 429). Zkuste to později nebo přepněte na AI engine."
   }
 }

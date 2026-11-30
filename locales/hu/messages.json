@@ -18,10 +18,10 @@
     "message": "DualTran: AI API-kulcs beállítása"
   },
   "cmdPickProvider": {
-    "message": "DualTran: AI-szolgáltató kiválasztása (beépített + models.dev)"
+    "message": "DualTran: AI szolgáltató kiválasztása"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Szolgáltatókatalógus frissítése (models.dev)"
+    "message": "DualTran: Szolgáltatói katalógus frissítése"
   },
   "cfgEngine": {
     "message": "Fordítási motor."
@@ -30,7 +30,7 @@
     "message": "Google Translate (fiók nélkül)"
   },
   "cfgEngineAi": {
-    "message": "Bármely OpenAI-kompatibilis végpont a saját kulcsoddal"
+    "message": "AI — bármely támogatott szolgáltató (BYOK)"
   },
   "cfgSource": {
     "message": "Forrásnyelv kódja, vagy 'auto'."
@@ -45,7 +45,7 @@
     "message": "Az AI-motor modellneve."
   },
   "cfgProvider": {
-    "message": "AI-szolgáltató azonosítója. Használd a **DualTran: Choose AI Provider** parancsot a beépített listából és a models.dev 200+ szolgáltatójából való választáshoz; a parancs kitölti a megfelelő végpontot és modellt."
+    "message": "AI szolgáltató azonosítója. Használja a **DualTran: AI szolgáltató kiválasztása** parancsot a szolgáltató kiválasztásához; a parancs kitölti a megfelelő végpontot és modellt."
   },
   "cfgReasoning": {
     "message": "Mennyi érvelési erőfeszítést kérj. Az ismeretlen vagy nem támogatott szintek automatikusan el lesznek dobva."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI-szolgáltató"
   },
   "pickProviderPlaceholder": {
-    "message": "Először a beépítettek, majd a models.dev által ismert összes szolgáltató"
+    "message": "Válasszon szolgáltatót"
   },
-  "providerPlaceholder": { "message": "Válasszon szolgáltatót", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Először válasszon szolgáltatót", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Fordítás előtt válasszon AI-szolgáltatót a beállításokban.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Fordítás", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Válasszon szolgáltatót",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Először válasszon szolgáltatót",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Fordítás előtt válasszon AI-szolgáltatót a beállításokban.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Fordítás",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — AI-modell",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Továbbiak (models.dev)"
+    "message": "További szolgáltatók"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — állítson be egy modellt"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} szolgáltató betöltve a models.dev-ről."
+    "message": "DualTran: {0} szolgáltató betöltve."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: a katalógus frissítése sikertelen – {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: a models.dev nem tölthető be – {0}"
+    "message": "DualTran: a szolgáltatói katalógus nem tölthető be — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API-kulcs mentve."
   },
   "statusTranslating": {
     "message": "fordítás…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Beállítások"
+  },
+  "settingsTitle": {
+    "message": "DualTran beállítások"
+  },
+  "settingsEngine": {
+    "message": "Fordítómotor"
+  },
+  "settingsLanguage": {
+    "message": "Célnyelv"
+  },
+  "settingsProvider": {
+    "message": "AI-szolgáltató"
+  },
+  "settingsModel": {
+    "message": "Modell"
+  },
+  "settingsEndpoint": {
+    "message": "API-végpont"
+  },
+  "settingsReasoning": {
+    "message": "Gondolkodási erőfeszítés"
+  },
+  "settingsApiKey": {
+    "message": "API-kulcs"
+  },
+  "settingsApiKeySet": {
+    "message": "Az operációs rendszer kulcstárában mentve"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Nincs beállítva"
+  },
+  "settingsSetApiKey": {
+    "message": "API-kulcs beállítása…"
+  },
+  "settingsCustomModel": {
+    "message": "Egyéni modell…"
+  },
+  "settingsCustomModelId": {
+    "message": "Modellazonosító"
+  },
+  "settingsLoading": {
+    "message": "Szolgáltatói katalógus betöltése…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} szolgáltató elérhető"
+  },
+  "settingsCatalogueFailed": {
+    "message": "A katalógus nem elérhető — beépített szolgáltatók használatban"
+  },
+  "settingsSaveFailed": {
+    "message": "Nem sikerült menteni — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Legalacsonyabb (alapértelmezett)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Szolgáltató alapértelmezettje"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} szolgáltató · beépített {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Először állítsd be az AI-szolgáltatódat, a modellt és az API-kulcsot a DualTran beállításaiban."
+  },
+  "actionOpenSettings": {
+    "message": "Beállítások megnyitása"
+  },
+  "errorGoogleNetwork": {
+    "message": "A Google Translate nem érhető el – ellenőrizd a gép hálózatát vagy a VS Code proxybeállítását (http.proxy), vagy válts az AI-motorra."
+  },
+  "errorGoogleRateLimited": {
+    "message": "A Google Translate korlátozza a hálózat kéréseit (HTTP 429). Próbáld újra később, vagy válts az AI-motorra."
   }
 }

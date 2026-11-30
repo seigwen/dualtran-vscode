@@ -18,10 +18,10 @@
     "message": "DualTran: Set AI API Key"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Choose AI Provider (built-in + models.dev)"
+    "message": "DualTran: Choose AI Provider"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Refresh Provider Catalogue (models.dev)"
+    "message": "DualTran: Refresh Provider Catalogue"
   },
   "cfgEngine": {
     "message": "Translation engine."
@@ -30,7 +30,7 @@
     "message": "Google Translate (no account)"
   },
   "cfgEngineAi": {
-    "message": "Any OpenAI-compatible endpoint with your key"
+    "message": "AI — any supported provider (BYOK)"
   },
   "cfgSource": {
     "message": "Source language code, or 'auto'."
@@ -45,7 +45,7 @@
     "message": "Model name for the AI engine."
   },
   "cfgProvider": {
-    "message": "AI provider id. Use **DualTran: Choose AI Provider** to pick from the built-in list and the 200+ providers in models.dev; the command fills in the matching endpoint and model."
+    "message": "AI provider id. Use **DualTran: Choose AI Provider** to pick a provider; the command fills in the matching endpoint and model."
   },
   "cfgReasoning": {
     "message": "How much reasoning effort to request. Unknown or unsupported levels are dropped automatically."
@@ -108,10 +108,10 @@
     "message": "DualTran — AI provider"
   },
   "pickProviderPlaceholder": {
-    "message": "Built-in first, then every provider models.dev knows"
+    "message": "Choose a provider"
   },
   "providerSeparator": {
-    "message": "More (models.dev)"
+    "message": "More providers"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -123,13 +123,13 @@
     "message": "DualTran: {0} — set a model"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} providers loaded from models.dev."
+    "message": "DualTran: {0} providers loaded."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: catalogue refresh failed — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: could not load models.dev — {0}"
+    "message": "DualTran: could not load the provider catalogue — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API key saved."
@@ -160,5 +160,80 @@
   "statusTranslateAction": {
     "message": "Translate",
     "description": "Status bar: the primary translate action"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Settings"
+  },
+  "settingsTitle": {
+    "message": "DualTran Settings"
+  },
+  "settingsEngine": {
+    "message": "Translation engine"
+  },
+  "settingsLanguage": {
+    "message": "Target language"
+  },
+  "settingsProvider": {
+    "message": "AI provider"
+  },
+  "settingsModel": {
+    "message": "Model"
+  },
+  "settingsEndpoint": {
+    "message": "API endpoint"
+  },
+  "settingsReasoning": {
+    "message": "Reasoning effort"
+  },
+  "settingsApiKey": {
+    "message": "API key"
+  },
+  "settingsApiKeySet": {
+    "message": "Saved in the OS keychain"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Not set"
+  },
+  "settingsSetApiKey": {
+    "message": "Set API key…"
+  },
+  "settingsCustomModel": {
+    "message": "Custom model…"
+  },
+  "settingsCustomModelId": {
+    "message": "Model id"
+  },
+  "settingsLoading": {
+    "message": "Loading provider catalogue…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} providers available"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Catalogue unavailable — bundled providers in use"
+  },
+  "settingsSaveFailed": {
+    "message": "Could not save — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Lowest (default)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Provider default"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} providers · bundled {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Set up your AI provider, model and API key in DualTran Settings first."
+  },
+  "actionOpenSettings": {
+    "message": "Open Settings"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate is unreachable — check this machine's network or the VS Code proxy (http.proxy), or switch to the AI engine."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate is rate-limiting this network (HTTP 429). Try again later or switch to the AI engine."
   }
 }

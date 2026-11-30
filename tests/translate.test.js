@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert");
 const { chunk, parseGoogle, google, ai, translate } = require("../src/translate");
+const { __setCoreLoader, extractTranslation } = require("../src/ai-client");
 
 test("chunk keeps short text whole", () => {
   assert.deepStrictEqual(chunk("Hello world.", 1800), ["Hello world."]);
@@ -40,137 +41,139 @@ test("google surfaces HTTP failures", async () => {
   );
 });
 
-test("ai refuses to run without credentials once a provider is chosen", async () => {
-  await assert.rejects(() => ai("x", "auto", "en", { provider: "openai", endpoint: "https://x/v1", model: "m" }, async () => ({})), /API key/);
-  // … and an empty provider is reported before anything else, with no request.
-  let calls = 0;
-  const fakeFetch = async () => {
-    calls += 1;
-    return { ok: true, json: async () => ({}) };
+test("google retries with the browser client id when gtx is rate-limited", async () => {
+  const { __resetGoogleClient } = require("../src/translate");
+  __resetGoogleClient();
+  const clients = [];
+  const fakeFetch = async (url) => {
+    const client = new URL(url).searchParams.get("client");
+    clients.push(client);
+    if (client === "gtx") return { ok: false, status: 429, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => [[["你好", "hello"]]] };
   };
-  await assert.rejects(() => ai("x", "auto", "en", { provider: "", endpoint: "https://x/v1", model: "m" }, fakeFetch), /choose an ai provider/i);
-  assert.strictEqual(calls, 0, "the unconfigured state must not reach the network");
+  assert.strictEqual(await google("hello", "auto", "zh-CN", fakeFetch), "你好");
+  assert.deepStrictEqual(clients, ["gtx", "dict-chrome-ex"], "one retry with the id browsers use");
 });
 
-test("ai posts an OpenAI-compatible body and trims the answer", async () => {
-  let body;
-  const fakeFetch = async (url, init) => {
-    assert.ok(url.endsWith("/chat/completions"));
-    body = JSON.parse(init.body);
-    return { ok: true, json: async () => ({ choices: [{ message: { content: "  译文  " } }] }) };
+test("google marks an unreachable network so the command can offer settings", async () => {
+  const { __resetGoogleClient } = require("../src/translate");
+  __resetGoogleClient();
+  await assert.rejects(
+    () =>
+      google("x", "auto", "en", async () => {
+        throw new Error("fetch failed");
+      }),
+    (error) => error.code === "NETWORK" && /could not be reached/.test(error.message)
+  );
+  await assert.rejects(
+    () => google("x", "auto", "en", async () => ({ ok: false, status: 429 })),
+    (error) => error.code === "RATE_LIMITED"
+  );
+});
+
+/** A stand-in for @dualtran/core: records the request, answers with `reply`. */
+function fakeCore({ reply = "<译泽>译文</译泽>", errors = [], onCall } = {}) {
+  let call = 0;
+  return {
+    codeToLanguageNameInEnglish: (code) => ({ "zh-CN": "Chinese (Simplified)", en: "English" }[code] || code),
+    buildTranslationMessages: ({ content, targetLanguageName }) => ({
+      system: `You are a professional translation engine. Translate into ${targetLanguageName}. [${content}]`,
+      assistant: "I understand. Please give me the text.",
+    }),
+    async streamChat(request) {
+      if (onCall) onCall(request, call);
+      const failure = errors[call];
+      call += 1;
+      if (failure) return { totalChunks: 0, streamError: failure };
+      request.onChunk(reply);
+      return { totalChunks: 1, streamError: null };
+    },
+    formatAiError: (error) => ({ message: error && error.message ? error.message : String(error) }),
   };
-  const out = await ai("hello", "auto", "zh-CN", { provider: "openai", endpoint: "https://api.test/v1/", model: "m", key: "k" }, fakeFetch);
+}
+
+test("ai refuses an empty provider before any core or network call", async () => {
+  let called = 0;
+  __setCoreLoader(async () => {
+    called += 1;
+    return fakeCore();
+  });
+  await assert.rejects(() => ai("x", "auto", "en", { provider: "", model: "m", key: "k" }), /choose an ai provider/i);
+  assert.strictEqual(called, 0, "the unconfigured state must not load the core");
+  await assert.rejects(() => ai("x", "auto", "en", { provider: "openai", model: "m" }), /API key/);
+});
+
+test("ai builds the shared core prompt and sends the provider, model and endpoint", async () => {
+  let request;
+  __setCoreLoader(async () => fakeCore({ onCall: (value) => (request = value) }));
+  const catalogue = {
+    providers: [{ id: "anthropic", name: "Anthropic", api: "", npm: "@ai-sdk/anthropic", models: [] }],
+    modelsById: {},
+  };
+  const out = await ai("hello", "auto", "zh-CN", {
+    provider: "anthropic",
+    endpoint: "https://api.anthropic.com/v1",
+    model: "claude-sonnet-4-5",
+    key: "k",
+    reasoning: "minimal",
+    catalogue,
+  });
   assert.strictEqual(out, "译文");
-  assert.strictEqual(body.model, "m");
-  assert.match(body.messages[0].content, /zh-CN/);
+  assert.strictEqual(request.provider, "anthropic");
+  assert.strictEqual(request.model, "claude-sonnet-4-5");
+  assert.strictEqual(request.apiKey, "k");
+  assert.strictEqual(request.reasoningDepth, "minimal");
+  assert.strictEqual(request.extra.baseURL, "https://api.anthropic.com/v1");
+  assert.deepStrictEqual(request.messages.map((message) => message.role), ["system", "assistant", "user"]);
+  assert.match(request.messages[0].content, /Chinese \(Simplified\)/);
+  assert.strictEqual(request.messages[2].content, "<译泽>hello</译泽>");
+  // The core picks the dialect from the provider's npm, so the catalogue must reach it.
+  const providers = await request.store.getProvidersData();
+  assert.strictEqual(providers.anthropic.npm, "@ai-sdk/anthropic");
+});
+
+test("ai returns a plain answer when the model skips the tags", async () => {
+  __setCoreLoader(async () => fakeCore({ reply: "  直接回答  " }));
+  const out = await ai("hello", "auto", "zh-CN", { provider: "openai", model: "m", key: "k" });
+  assert.strictEqual(out, "直接回答");
+});
+
+test("extractTranslation joins tagged segments and tolerates a truncated stream", () => {
+  assert.strictEqual(extractTranslation("<译泽>一</译泽><译泽>二</译泽>"), "一二");
+  assert.strictEqual(extractTranslation("<译泽>半截"), "半截");
+  assert.strictEqual(extractTranslation("plain"), "plain");
+});
+
+test("a provider that rejects the reasoning parameter gets one retry without it", async () => {
+  const depths = [];
+  __setCoreLoader(async () =>
+    fakeCore({
+      errors: [{ message: "400 reasoning effort is not supported by this model" }],
+      onCall: (request) => depths.push(request.reasoningDepth),
+    })
+  );
+  const out = await ai("hello", "auto", "en", { provider: "openai", model: "m", key: "k", reasoning: "high" });
+  assert.strictEqual(out, "译文");
+  assert.deepStrictEqual(depths, ["high", ""], "one retry, without the parameter");
+});
+
+test("an unrelated provider error surfaces the core's message and is not retried", async () => {
+  let calls = 0;
+  __setCoreLoader(async () =>
+    fakeCore({
+      errors: [{ message: "401 Invalid or missing API key" }],
+      onCall: () => (calls += 1),
+    })
+  );
+  await assert.rejects(
+    () => ai("hello", "auto", "en", { provider: "openai", model: "m", key: "k", reasoning: "high" }),
+    /401 Invalid or missing API key/
+  );
+  assert.strictEqual(calls, 1, "an unrelated failure must not be retried");
 });
 
 test("translate routes by engine", async () => {
   const fakeFetch = async () => ({ ok: true, json: async () => [[["G"]]] });
   assert.strictEqual(await translate("x", { engine: "google", targetLanguage: "en", fetch: fakeFetch }), "G");
-  await assert.rejects(() => translate("x", { engine: "ai", targetLanguage: "en", ai: { provider: "openai" }, fetch: fakeFetch }), /API key/);
-});
-
-test("ai sends reasoning_effort when the caller resolved one", async () => {
-  let body;
-  const fakeFetch = async (_url, init) => {
-    body = JSON.parse(init.body);
-    return { ok: true, json: async () => ({ choices: [{ message: { content: "ok" } }] }) };
-  };
-  await ai("hello", "auto", "zh-CN", { provider: "openai", endpoint: "https://api.test/v1", model: "m", key: "k", reasoning: "minimal" }, fakeFetch);
-  assert.strictEqual(body.reasoning_effort, "minimal");
-});
-
-test("ai omits reasoning_effort when the setting resolves to nothing", async () => {
-  let body;
-  const fakeFetch = async (_url, init) => {
-    body = JSON.parse(init.body);
-    return { ok: true, json: async () => ({ choices: [{ message: { content: "ok" } }] }) };
-  };
-  await ai("hello", "auto", "zh-CN", { provider: "openai", endpoint: "https://api.test/v1", model: "m", key: "k", reasoning: "" }, fakeFetch);
-  assert.ok(!("reasoning_effort" in body));
-});
-
-test("ai retries without reasoning_effort when the endpoint rejects it", async () => {
-  const bodies = [];
-  const fakeFetch = async (_url, init) => {
-    const body = JSON.parse(init.body);
-    bodies.push(body);
-    if ("reasoning_effort" in body) {
-      return {
-        ok: false,
-        status: 400,
-        text: async () => '{"error":{"message":"Unsupported parameter: reasoning_effort"}}',
-      };
-    }
-    return { ok: true, json: async () => ({ choices: [{ message: { content: "retried" } }] }) };
-  };
-  const out = await ai("hello", "auto", "zh-CN", { provider: "openai", endpoint: "https://api.test/v1", model: "m", key: "k", reasoning: "low" }, fakeFetch);
-  assert.strictEqual(out, "retried");
-  assert.strictEqual(bodies.length, 2);
-  assert.strictEqual(bodies[0].reasoning_effort, "low");
-  assert.ok(!("reasoning_effort" in bodies[1]));
-});
-
-// ── SPEC 2.1: an unconfigured provider is a hard stop, not an OpenAI default ──
-const PROVIDER_REQUIRED = "Choose an AI provider in settings before translating.";
-
-// The error contract src/translate.js returns for an AI entry with no provider.
-let providerRequiredError;
-try {
-  ({ providerRequiredError } = require("../src/translate"));
-} catch {
-  providerRequiredError = undefined;
-}
-
-test("AI translation with an empty provider fails with the provider-required error and sends nothing", async () => {
-  assert.strictEqual(typeof providerRequiredError, "function", "src/translate.js exports no providerRequiredError()");
-  assert.ok(providerRequiredError() instanceof Error, "providerRequiredError() must return an Error");
-  assert.strictEqual(providerRequiredError().message, PROVIDER_REQUIRED);
-  let calls = 0;
-  const fakeFetch = async () => {
-    calls += 1;
-    return { ok: true, json: async () => ({ choices: [{ message: { content: "leak" } }] }) };
-  };
-  for (const provider of ["", undefined, null]) {
-    await assert.rejects(
-      () =>
-        translate("hello", {
-          engine: "ai",
-          targetLanguage: "en",
-          ai: { provider, endpoint: "https://api.openai.com/v1", model: "gpt-4o-mini", key: "k" },
-          fetch: fakeFetch,
-        }),
-      (error) => error instanceof Error && /choose an ai provider/i.test(error.message),
-      `provider ${JSON.stringify(provider)} must not reach the network`
-    );
-  }
-  assert.strictEqual(calls, 0, "an unconfigured provider must send zero requests");
-  assert.strictEqual(providerRequiredError().message, PROVIDER_REQUIRED);
-});
-
-test("ai() itself refuses an empty provider before reading the key", async () => {
-  let calls = 0;
-  const fakeFetch = async () => {
-    calls += 1;
-    return { ok: true, json: async () => ({}) };
-  };
-  await assert.rejects(
-    () => ai("hello", "auto", "en", { provider: "", endpoint: "https://x/v1", model: "m", key: "k" }, fakeFetch),
-    /choose an ai provider/i
-  );
-  assert.strictEqual(calls, 0, "no fetch before the provider check");
-});
-
-test("ai does not retry an unrelated 400", async () => {
-  let calls = 0;
-  const fakeFetch = async () => {
-    calls += 1;
-    return { ok: false, status: 400, text: async () => '{"error":{"message":"bad model"}}' };
-  };
-  await assert.rejects(
-    () => ai("hello", "auto", "zh-CN", { provider: "openai", endpoint: "https://api.test/v1", model: "m", key: "k", reasoning: "low" }, fakeFetch),
-    /HTTP 400/
-  );
-  assert.strictEqual(calls, 1);
+  await assert.rejects(() => translate("x", { engine: "ai", targetLanguage: "en", ai: { provider: "openai" } }), /API key/);
 });

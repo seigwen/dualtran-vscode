@@ -18,10 +18,10 @@
     "message": "DualTran: ตั้งค่าคีย์ API ของ AI"
   },
   "cmdPickProvider": {
-    "message": "DualTran: เลือกผู้ให้บริการ AI (ในตัว + models.dev)"
+    "message": "DualTran: เลือกผู้ให้บริการ AI"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: รีเฟรชแคตตาล็อกผู้ให้บริการ (models.dev)"
+    "message": "DualTran: รีเฟรชแคตตาล็อกผู้ให้บริการ"
   },
   "cfgEngine": {
     "message": "เครื่องมือแปลภาษา"
@@ -30,7 +30,7 @@
     "message": "Google Translate (ไม่ต้องใช้บัญชี)"
   },
   "cfgEngineAi": {
-    "message": "ปลายทางที่เข้ากันได้กับ OpenAI พร้อมคีย์ของคุณ"
+    "message": "AI — ผู้ให้บริการที่รองรับ (BYOK)"
   },
   "cfgSource": {
     "message": "รหัสภาษาต้นทาง หรือ 'auto'"
@@ -45,7 +45,7 @@
     "message": "ชื่อโมเดลสำหรับเอนจิน AI"
   },
   "cfgProvider": {
-    "message": "รหัสผู้ให้บริการ AI ใช้ **DualTran: Choose AI Provider** เพื่อเลือกจากรายการในตัวและผู้ให้บริการกว่า 200 รายใน models.dev คำสั่งจะเติมปลายทางและโมเดลที่ตรงกันให้"
+    "message": "รหัสผู้ให้บริการ AI ใช้ **DualTran: เลือกผู้ให้บริการ AI** เพื่อเลือกผู้ให้บริการ คำสั่งจะกรอก endpoint และโมเดลที่ตรงกันให้"
   },
   "cfgReasoning": {
     "message": "ระดับความพยายามในการให้เหตุผลที่จะร้องขอ ระดับที่ไม่รู้จักหรือไม่รองรับจะถูกตัดออกโดยอัตโนมัติ"
@@ -108,12 +108,24 @@
     "message": "DualTran — ผู้ให้บริการ AI"
   },
   "pickProviderPlaceholder": {
-    "message": "ในตัวก่อน จากนั้นทุกผู้ให้บริการที่ models.dev รู้จัก"
+    "message": "เลือกผู้ให้บริการ"
   },
-  "providerPlaceholder": { "message": "เลือกผู้ให้บริการ", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "เลือกผู้ให้บริการก่อน", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "เลือกผู้ให้บริการ AI ในการตั้งค่าก่อนแปล", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "แปล", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "เลือกผู้ให้บริการ",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "เลือกผู้ให้บริการก่อน",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "เลือกผู้ให้บริการ AI ในการตั้งค่าก่อนแปล",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "แปล",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — โมเดล AI",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "เพิ่มเติม (models.dev)"
+    "message": "ผู้ให้บริการเพิ่มเติม"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — ตั้งค่าโมเดล"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: โหลดผู้ให้บริการ {0} รายการจาก models.dev แล้ว"
+    "message": "DualTran: โหลดผู้ให้บริการแล้ว {0} ราย"
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: รีเฟรชแคตตาล็อกไม่สำเร็จ — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: ไม่สามารถโหลด models.dev ได้ — {0}"
+    "message": "DualTran: ไม่สามารถโหลดแคตตาล็อกผู้ให้บริการได้ — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: บันทึกคีย์ API แล้ว"
   },
   "statusTranslating": {
     "message": "กำลังแปล…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: การตั้งค่า"
+  },
+  "settingsTitle": {
+    "message": "การตั้งค่า DualTran"
+  },
+  "settingsEngine": {
+    "message": "เครื่องมือแปล"
+  },
+  "settingsLanguage": {
+    "message": "ภาษาเป้าหมาย"
+  },
+  "settingsProvider": {
+    "message": "ผู้ให้บริการ AI"
+  },
+  "settingsModel": {
+    "message": "โมเดล"
+  },
+  "settingsEndpoint": {
+    "message": "ปลายทาง API"
+  },
+  "settingsReasoning": {
+    "message": "ระดับการวิเคราะห์"
+  },
+  "settingsApiKey": {
+    "message": "คีย์ API"
+  },
+  "settingsApiKeySet": {
+    "message": "บันทึกใน keychain ของระบบปฏิบัติการ"
+  },
+  "settingsApiKeyMissing": {
+    "message": "ยังไม่ได้ตั้งค่า"
+  },
+  "settingsSetApiKey": {
+    "message": "ตั้งค่าคีย์ API…"
+  },
+  "settingsCustomModel": {
+    "message": "โมเดลกำหนดเอง…"
+  },
+  "settingsCustomModelId": {
+    "message": "รหัสโมเดล"
+  },
+  "settingsLoading": {
+    "message": "กำลังโหลดแคตตาล็อกผู้ให้บริการ…"
+  },
+  "settingsCatalogueReady": {
+    "message": "มีผู้ให้บริการ {0} ราย"
+  },
+  "settingsCatalogueFailed": {
+    "message": "แคตตาล็อกไม่พร้อมใช้งาน — ใช้ผู้ให้บริการที่มาพร้อมระบบ"
+  },
+  "settingsSaveFailed": {
+    "message": "บันทึกไม่สำเร็จ — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "ต่ำสุด (ค่าเริ่มต้น)"
+  },
+  "settingsReasoningDefault": {
+    "message": "ค่าเริ่มต้นของผู้ให้บริการ"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} ผู้ให้บริการ · มาพร้อมระบบ {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "โปรดตั้งค่าผู้ให้บริการ AI โมเดล และคีย์ API ใน DualTran Settings ก่อน"
+  },
+  "actionOpenSettings": {
+    "message": "เปิดการตั้งค่า"
+  },
+  "errorGoogleNetwork": {
+    "message": "ไม่สามารถเข้าถึง Google Translate ได้ — โปรดตรวจสอบเครือข่ายของเครื่องนี้หรือพร็อกซีของ VS Code (http.proxy) หรือสลับไปใช้เอนจิน AI"
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate กำลังจำกัดอัตราการเข้าถึงจากเครือข่ายนี้ (HTTP 429) โปรดลองอีกครั้งภายหลังหรือสลับไปใช้เอนจิน AI"
   }
 }

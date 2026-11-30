@@ -18,10 +18,10 @@
     "message": "DualTran: Postavi AI API ključ"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Odaberi AI pružatelja (ugrađeno + models.dev)"
+    "message": "DualTran: Odaberi AI pružatelja"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Osvježi katalog pružatelja (models.dev)"
+    "message": "DualTran: Osvježi katalog pružatelja"
   },
   "cfgEngine": {
     "message": "Motor prijevoda."
@@ -30,7 +30,7 @@
     "message": "Google Translate (bez računa)"
   },
   "cfgEngineAi": {
-    "message": "Bilo koja OpenAI-kompatibilna krajnja točka s vašim ključem"
+    "message": "AI — bilo koji podržani pružatelj (BYOK)"
   },
   "cfgSource": {
     "message": "Kod izvornog jezika ili 'auto'."
@@ -45,7 +45,7 @@
     "message": "Naziv modela za AI mehanizam."
   },
   "cfgProvider": {
-    "message": "ID AI pružatelja. Koristite **DualTran: Choose AI Provider** za odabir s ugrađenog popisa i 200+ pružatelja u models.dev; naredba popunjava odgovarajuću krajnju točku i model."
+    "message": "ID AI pružatelja. Koristi **DualTran: Odaberi AI pružatelja** za odabir pružatelja; naredba popunjava odgovarajući endpoint i model."
   },
   "cfgReasoning": {
     "message": "Koliko truda zaključivanja zatražiti. Nepoznate ili nepodržane razine automatski se odbacuju."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI pružatelj"
   },
   "pickProviderPlaceholder": {
-    "message": "Prvo ugrađeni, zatim svi pružatelji koje models.dev poznaje"
+    "message": "Odaberi pružatelja"
   },
-  "providerPlaceholder": { "message": "Odaberite pružatelja", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Najprije odaberite pružatelja", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Prije prevođenja odaberite pružatelja AI usluga u postavkama.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Prevedi", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Odaberite pružatelja",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Najprije odaberite pružatelja",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Prije prevođenja odaberite pružatelja AI usluga u postavkama.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Prevedi",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — AI model",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Više (models.dev)"
+    "message": "Više pružatelja"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — postavite model"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} pružatelja učitano iz models.dev."
+    "message": "DualTran: učitano {0} pružatelja."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: osvježavanje kataloga nije uspjelo — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: nije moguće učitati models.dev — {0}"
+    "message": "DualTran: nije moguće učitati katalog pružatelja — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API ključ spremljen."
   },
   "statusTranslating": {
     "message": "prevođenje…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Postavke"
+  },
+  "settingsTitle": {
+    "message": "DualTran postavke"
+  },
+  "settingsEngine": {
+    "message": "Motor prevođenja"
+  },
+  "settingsLanguage": {
+    "message": "Ciljni jezik"
+  },
+  "settingsProvider": {
+    "message": "AI pružatelj"
+  },
+  "settingsModel": {
+    "message": "Model"
+  },
+  "settingsEndpoint": {
+    "message": "API endpoint"
+  },
+  "settingsReasoning": {
+    "message": "Razina zaključivanja"
+  },
+  "settingsApiKey": {
+    "message": "API ključ"
+  },
+  "settingsApiKeySet": {
+    "message": "Spremljeno u OS privjesku ključeva"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Nije postavljeno"
+  },
+  "settingsSetApiKey": {
+    "message": "Postavi API ključ…"
+  },
+  "settingsCustomModel": {
+    "message": "Prilagođeni model…"
+  },
+  "settingsCustomModelId": {
+    "message": "ID modela"
+  },
+  "settingsLoading": {
+    "message": "Učitavanje kataloga pružatelja…"
+  },
+  "settingsCatalogueReady": {
+    "message": "Dostupno {0} pružatelja"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Katalog nedostupan — koriste se ugrađeni pružatelji"
+  },
+  "settingsSaveFailed": {
+    "message": "Spremanje nije uspjelo — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Najniže (zadano)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Zadano pružatelja"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} pružatelja · ugrađeno {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Najprije postavite svog AI pružatelja, model i API ključ u DualTran postavkama."
+  },
+  "actionOpenSettings": {
+    "message": "Otvori postavke"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate nije dostupan — provjerite mrežu ovog računala ili VS Code proxy (http.proxy) ili se prebacite na AI engine."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate ograničava brzinu zahtjeva s ove mreže (HTTP 429). Pokušajte kasnije ili se prebacite na AI engine."
   }
 }

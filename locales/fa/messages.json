@@ -18,10 +18,10 @@
     "message": "DualTran: تنظیم کلید API هوش مصنوعی"
   },
   "cmdPickProvider": {
-    "message": "DualTran: انتخاب ارائه‌دهنده هوش مصنوعی (داخلی + models.dev)"
+    "message": "DualTran: انتخاب ارائه‌دهنده هوش مصنوعی"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: به‌روزرسانی فهرست ارائه‌دهندگان (models.dev)"
+    "message": "DualTran: به‌روزرسانی فهرست ارائه‌دهندگان"
   },
   "cfgEngine": {
     "message": "موتور ترجمه."
@@ -30,7 +30,7 @@
     "message": "Google Translate (بدون حساب)"
   },
   "cfgEngineAi": {
-    "message": "هر نقطه پایانی سازگار با OpenAI همراه با کلید شما"
+    "message": "AI — هر ارائه‌دهندهٔ پشتیبانی‌شده (BYOK)"
   },
   "cfgSource": {
     "message": "کد زبان مبدأ، یا 'auto'."
@@ -45,7 +45,7 @@
     "message": "نام مدل برای موتور هوش مصنوعی."
   },
   "cfgProvider": {
-    "message": "شناسه ارائه‌دهنده هوش مصنوعی. از **DualTran: Choose AI Provider** برای انتخاب از فهرست داخلی و بیش از ۲۰۰ ارائه‌دهنده در models.dev استفاده کنید؛ فرمان نقطه پایانی و مدل مطابق را پر می‌کند."
+    "message": "شناسه ارائه‌دهنده هوش مصنوعی. برای انتخاب ارائه‌دهنده از **DualTran: انتخاب ارائه‌دهنده هوش مصنوعی** استفاده کنید؛ فرمان نقطه پایانی و مدل مطابق را پر می‌کند."
   },
   "cfgReasoning": {
     "message": "میزان تلاش استدلال درخواستی. سطوح ناشناخته یا پشتیبانی‌نشده به‌طور خودکار حذف می‌شوند."
@@ -108,12 +108,24 @@
     "message": "DualTran — ارائه‌دهنده هوش مصنوعی"
   },
   "pickProviderPlaceholder": {
-    "message": "ابتدا ارائه‌دهنده‌های داخلی، سپس همه ارائه‌دهنده‌های شناخته‌شده در models.dev"
+    "message": "یک ارائه‌دهنده انتخاب کنید"
   },
-  "providerPlaceholder": { "message": "یک ارائه‌دهنده انتخاب کنید", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "ابتدا یک ارائه‌دهنده انتخاب کنید", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "پیش از ترجمه، یک ارائه‌دهنده هوش مصنوعی در تنظیمات انتخاب کنید.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "ترجمه", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "یک ارائه‌دهنده انتخاب کنید",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "ابتدا یک ارائه‌دهنده انتخاب کنید",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "پیش از ترجمه، یک ارائه‌دهنده هوش مصنوعی در تنظیمات انتخاب کنید.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "ترجمه",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — مدل هوش مصنوعی",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "بیشتر (models.dev)"
+    "message": "ارائه‌دهندگان بیشتر"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — یک مدل تنظیم کنید"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} ارائه‌دهنده از models.dev بارگذاری شد"
+    "message": "DualTran: {0} ارائه‌دهنده بارگذاری شد."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: به‌روزرسانی کاتالوگ ناموفق بود — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: بارگذاری models.dev ممکن نشد — {0}"
+    "message": "DualTran: بارگذاری فهرست ارائه‌دهندگان ممکن نشد — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: کلید API ذخیره شد"
   },
   "statusTranslating": {
     "message": "در حال ترجمه…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: تنظیمات"
+  },
+  "settingsTitle": {
+    "message": "تنظیمات DualTran"
+  },
+  "settingsEngine": {
+    "message": "موتور ترجمه"
+  },
+  "settingsLanguage": {
+    "message": "زبان مقصد"
+  },
+  "settingsProvider": {
+    "message": "ارائه‌دهنده هوش مصنوعی"
+  },
+  "settingsModel": {
+    "message": "مدل"
+  },
+  "settingsEndpoint": {
+    "message": "نقطه پایانی API"
+  },
+  "settingsReasoning": {
+    "message": "میزان استدلال"
+  },
+  "settingsApiKey": {
+    "message": "کلید API"
+  },
+  "settingsApiKeySet": {
+    "message": "ذخیره‌شده در زنجیره کلید سیستم‌عامل"
+  },
+  "settingsApiKeyMissing": {
+    "message": "تنظیم نشده"
+  },
+  "settingsSetApiKey": {
+    "message": "تنظیم کلید API…"
+  },
+  "settingsCustomModel": {
+    "message": "مدل سفارشی…"
+  },
+  "settingsCustomModelId": {
+    "message": "شناسه مدل"
+  },
+  "settingsLoading": {
+    "message": "در حال بارگذاری فهرست ارائه‌دهندگان…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} ارائه‌دهنده در دسترس است"
+  },
+  "settingsCatalogueFailed": {
+    "message": "فهرست در دسترس نیست — ارائه‌دهندگان همراه استفاده می‌شوند"
+  },
+  "settingsSaveFailed": {
+    "message": "ذخیره نشد — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "کمترین (پیش‌فرض)"
+  },
+  "settingsReasoningDefault": {
+    "message": "پیش‌فرض ارائه‌دهنده"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} ارائه‌دهنده · همراه {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "ابتدا ارائه‌دهندهٔ AI، مدل و کلید API خود را در تنظیمات DualTran پیکربندی کنید."
+  },
+  "actionOpenSettings": {
+    "message": "باز کردن تنظیمات"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate در دسترس نیست — شبکهٔ این دستگاه یا پروکسی VS Code (http.proxy) را بررسی کنید، یا به موتور AI تغییر دهید."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate این شبکه را محدود کرده است (HTTP 429). بعداً دوباره تلاش کنید یا به موتور AI تغییر دهید."
   }
 }

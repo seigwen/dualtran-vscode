@@ -18,10 +18,10 @@
     "message": "DualTran: AI API कुंजी सेट करें"
   },
   "cmdPickProvider": {
-    "message": "DualTran: AI प्रदाता चुनें (अंतर्निहित + models.dev)"
+    "message": "DualTran: AI प्रदाता चुनें"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: प्रदाता सूची रीफ़्रेश करें (models.dev)"
+    "message": "DualTran: प्रदाता सूची रीफ़्रेश करें"
   },
   "cfgEngine": {
     "message": "अनुवाद इंजन"
@@ -30,7 +30,7 @@
     "message": "Google Translate (खाता आवश्यक नहीं)"
   },
   "cfgEngineAi": {
-    "message": "आपकी कुंजी के साथ कोई भी OpenAI-संगत एंडपॉइंट"
+    "message": "AI — कोई भी समर्थित प्रदाता (BYOK)"
   },
   "cfgSource": {
     "message": "स्रोत भाषा कोड, या 'auto'।"
@@ -45,7 +45,7 @@
     "message": "AI इंजन के लिए मॉडल नाम।"
   },
   "cfgProvider": {
-    "message": "AI प्रदाता आईडी। अंतर्निहित सूची और models.dev में 200+ प्रदाताओं में से चुनने के लिए **DualTran: Choose AI Provider** का उपयोग करें; कमांड मेल खाता एंडपॉइंट और मॉडल भर देता है।"
+    "message": "AI प्रदाता आईडी। प्रदाता चुनने के लिए **DualTran: AI प्रदाता चुनें** का उपयोग करें; कमांड संबंधित एंडपॉइंट और मॉडल भर देता है।"
   },
   "cfgReasoning": {
     "message": "कितना रीज़निंग प्रयास अनुरोध करना है। अज्ञात या असमर्थित स्तर स्वचालित रूप से हटा दिए जाते हैं।"
@@ -108,12 +108,24 @@
     "message": "DualTran — AI प्रदाता"
   },
   "pickProviderPlaceholder": {
-    "message": "पहले अंतर्निहित, फिर models.dev के सभी प्रदाता"
+    "message": "प्रदाता चुनें"
   },
-  "providerPlaceholder": { "message": "प्रदाता चुनें", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "पहले प्रदाता चुनें", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "अनुवाद करने से पहले सेटिंग्स में AI प्रदाता चुनें।", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "अनुवाद करें", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "प्रदाता चुनें",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "पहले प्रदाता चुनें",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "अनुवाद करने से पहले सेटिंग्स में AI प्रदाता चुनें।",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "अनुवाद करें",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — AI मॉडल",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "अधिक (models.dev)"
+    "message": "अधिक प्रदाता"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — मॉडल सेट करें"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: models.dev से {0} प्रदाता लोड हुए।"
+    "message": "DualTran: {0} प्रदाता लोड हुए।"
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: कैटलॉग रीफ़्रेश विफल — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: models.dev लोड नहीं हो सका — {0}"
+    "message": "DualTran: प्रदाता सूची लोड नहीं हो सकी — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API कुंजी सहेजी गई।"
   },
   "statusTranslating": {
     "message": "अनुवाद हो रहा है…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: सेटिंग्स"
+  },
+  "settingsTitle": {
+    "message": "DualTran सेटिंग्स"
+  },
+  "settingsEngine": {
+    "message": "अनुवाद इंजन"
+  },
+  "settingsLanguage": {
+    "message": "लक्ष्य भाषा"
+  },
+  "settingsProvider": {
+    "message": "AI प्रदाता"
+  },
+  "settingsModel": {
+    "message": "मॉडल"
+  },
+  "settingsEndpoint": {
+    "message": "API एंडपॉइंट"
+  },
+  "settingsReasoning": {
+    "message": "तर्क प्रयास"
+  },
+  "settingsApiKey": {
+    "message": "API कुंजी"
+  },
+  "settingsApiKeySet": {
+    "message": "OS कीचेन में सहेजा गया"
+  },
+  "settingsApiKeyMissing": {
+    "message": "सेट नहीं है"
+  },
+  "settingsSetApiKey": {
+    "message": "API कुंजी सेट करें…"
+  },
+  "settingsCustomModel": {
+    "message": "कस्टम मॉडल…"
+  },
+  "settingsCustomModelId": {
+    "message": "मॉडल आईडी"
+  },
+  "settingsLoading": {
+    "message": "प्रदाता सूची लोड हो रही है…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} प्रदाता उपलब्ध"
+  },
+  "settingsCatalogueFailed": {
+    "message": "सूची अनुपलब्ध — बंडल किए गए प्रदाता उपयोग में"
+  },
+  "settingsSaveFailed": {
+    "message": "सहेजा नहीं जा सका — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "न्यूनतम (डिफ़ॉल्ट)"
+  },
+  "settingsReasoningDefault": {
+    "message": "प्रदाता डिफ़ॉल्ट"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} प्रदाता · बंडल {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "पहले DualTran सेटिंग्स में अपना AI प्रदाता, मॉडल और API कुंजी सेट करें।"
+  },
+  "actionOpenSettings": {
+    "message": "सेटिंग्स खोलें"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate तक नहीं पहुँचा जा सकता — इस मशीन का नेटवर्क या VS Code प्रॉक्सी (http.proxy) जाँचें, या AI इंजन पर स्विच करें।"
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate इस नेटवर्क को दर-सीमित कर रहा है (HTTP 429)। बाद में पुनः प्रयास करें या AI इंजन पर स्विच करें।"
   }
 }

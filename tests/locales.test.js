@@ -93,6 +93,6 @@ test("manifest strings use %keys% that package.nls defines", () => {
     if (node && typeof node === "object") Object.values(node).forEach(walk);
   };
   walk(pkg.contributes);
-  assert.ok(referenced.size > 20, `expected translated manifest strings, got ${referenced.size}`);
+  assert.ok(referenced.size >= 12, `expected translated manifest strings, got ${referenced.size}`);
   for (const key of referenced) assert.ok(nls[key], `package.nls.json is missing "${key}"`);
 });

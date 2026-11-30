@@ -18,10 +18,10 @@
     "message": "DualTran: Stillа AI API-lykil"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Velja AI-þjónustuaðila (innbyggður + models.dev)"
+    "message": "DualTran: Veldu AI-þjónustuveitu"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Endurnýja þjónustuaðilaskrá (models.dev)"
+    "message": "DualTran: Endurnýja þjónustuveituskrá"
   },
   "cfgEngine": {
     "message": "Þýðingarvél."
@@ -30,7 +30,7 @@
     "message": "Google Translate (án reiknings)"
   },
   "cfgEngineAi": {
-    "message": "Hvaða OpenAI-samhæfða endapunktur sem er með lyklinum þínum"
+    "message": "AI — hvaða studdum veitanda sem er (BYOK)"
   },
   "cfgSource": {
     "message": "Kóði upprunamáls, eða 'auto'."
@@ -45,7 +45,7 @@
     "message": "Líkansheiti fyrir AI-vélina."
   },
   "cfgProvider": {
-    "message": "Auðkenni AI-veitanda. Notaðu **DualTran: Choose AI Provider** til að velja úr innbyggða listanum og 200+ veitendum í models.dev; skipunin fyllir inn samsvarandi endapunkt og líkan."
+    "message": "Auðkenni AI-þjónustuveitu. Notaðu **DualTran: Veldu AI-þjónustuveitu** til að velja þjónustuveitu; skipunin fyllir inn samsvarandi endapunkt og líkan."
   },
   "cfgReasoning": {
     "message": "Hversu mikla rökhugsun á að biðja um. Óþekkt eða óstudd stig eru felld út sjálfkrafa."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI-veitandi"
   },
   "pickProviderPlaceholder": {
-    "message": "Innbyggður fyrst, síðan hver veitandi sem models.dev þekkir"
+    "message": "Veldu þjónustuveitu"
   },
-  "providerPlaceholder": { "message": "Veldu þjónustuaðila", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Veldu fyrst þjónustuaðila", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Veldu gervigreindarþjónustuaðila í stillingum áður en þú þýðir.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Þýða", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Veldu þjónustuaðila",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Veldu fyrst þjónustuaðila",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Veldu gervigreindarþjónustuaðila í stillingum áður en þú þýðir.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Þýða",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Gervigreindarlíkan",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Fleiri (models.dev)"
+    "message": "Fleiri þjónustuveitur"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — stilltu líkan"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: {0} veitendur hlaðnir úr models.dev."
+    "message": "DualTran: {0} þjónustuveitur hlaðnar."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: endurnýjun vörulista mistókst — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: gat ekki hlaðið models.dev — {0}"
+    "message": "DualTran: gat ekki hlaðið þjónustuveituskrá — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API-lykill vistaður."
   },
   "statusTranslating": {
     "message": "þýði…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Stillingar"
+  },
+  "settingsTitle": {
+    "message": "DualTran stillingar"
+  },
+  "settingsEngine": {
+    "message": "Þýðingarvél"
+  },
+  "settingsLanguage": {
+    "message": "Markmál"
+  },
+  "settingsProvider": {
+    "message": "AI-veitandi"
+  },
+  "settingsModel": {
+    "message": "Líkan"
+  },
+  "settingsEndpoint": {
+    "message": "API-endapunktur"
+  },
+  "settingsReasoning": {
+    "message": "Rökhugsunarátak"
+  },
+  "settingsApiKey": {
+    "message": "API-lykill"
+  },
+  "settingsApiKeySet": {
+    "message": "Vistað í lyklakippu stýrikerfisins"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Ekki stillt"
+  },
+  "settingsSetApiKey": {
+    "message": "Stilla API-lykil…"
+  },
+  "settingsCustomModel": {
+    "message": "Sérsniðið líkan…"
+  },
+  "settingsCustomModelId": {
+    "message": "Líkanaauðkenni"
+  },
+  "settingsLoading": {
+    "message": "Hleð þjónustuveituskrá…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} þjónustuveitur í boði"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Skrá ekki tiltæk — notar innbyggðar þjónustuveitur"
+  },
+  "settingsSaveFailed": {
+    "message": "Gat ekki vistað — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Lægst (sjálfgefið)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Sjálfgefið hjá veitanda"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} veitendur · innbyggt {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Settu upp AI-veituna þína, líkan og API-lykil í DualTran-stillingum fyrst."
+  },
+  "actionOpenSettings": {
+    "message": "Opna stillingar"
+  },
+  "errorGoogleNetwork": {
+    "message": "Ekki næst samband við Google Translate — athugaðu netkerfi þessarar vélar eða VS Code proxy (http.proxy), eða skiptu yfir í AI-vélina."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate er að takmarka hraða á þessu netkerfi (HTTP 429). Reyndu aftur síðar eða skiptu yfir í AI-vélina."
   }
 }

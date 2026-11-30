@@ -2,7 +2,7 @@
   "name": "dualtran",
   "displayName": "DualTran — Translate in Place",
   "description": "Translate the selection and keep it next to the code: inline ghost line or side-by-side panel. Google or your own AI model (BYOK).",
-  "version": "0.2.0",
+  "version": "0.2.3",
   "publisher": "seigwenlee",
   "license": "MIT",
   "icon": "assets/icon.png",
@@ -25,7 +25,10 @@
     "type": "git",
     "url": "https://github.com/seigwen/dualtran-vscode"
   },
-  "main": "./extension.js",
+  "main": "./dist/extension.js",
+  "dependencies": {
+    "dualtran": "file:vendor/dualtran-core.tgz"
+  },
   "activationEvents": [],
   "contributes": {
     "commands": [
@@ -50,6 +53,10 @@
         "title": "%cmdPickTarget%"
       },
       {
+        "command": "dualtran.openSettings",
+        "title": "%cmdOpenSettings%"
+      },
+      {
         "command": "dualtran.setApiKey",
         "title": "%cmdSetApiKey%"
       },
@@ -70,9 +77,9 @@
         "when": "editorTextFocus"
       },
       {
-        "command": "dualtran.escape",
+        "command": "dualtran.clearInline",
         "key": "escape",
-        "when": "editorTextFocus"
+        "when": "editorTextFocus && dualtran.ghostVisible && !suggestWidgetVisible && !findWidgetVisible && !parameterHintsVisible"
       }
     ],
     "configuration": {
@@ -192,101 +199,44 @@
           ],
           "default": "zh-CN",
           "description": "%cfgTarget%"
-        },
-        "dualtran.ai.endpoint": {
-          "type": "string",
-          "default": "",
-          "markdownDescription": "%cfgEndpoint%"
-        },
-        "dualtran.ai.model": {
-          "type": "string",
-          "default": "",
-          "markdownDescription": "%cfgModel%"
-        },
-        "dualtran.ai.provider": {
-          "type": "string",
-          "enum": [
-            "",
-            "alibaba-cn",
-            "anthropic",
-            "deepseek",
-            "google-gemini",
-            "groq",
-            "lmstudio",
-            "mistral",
-            "moonshot",
-            "ollama",
-            "openai",
-            "openrouter",
-            "siliconflow",
-            "xai",
-            "zhipu"
-          ],
-          "enumItemLabels": [
-            "%providerPlaceholder%",
-            "Alibaba (China)",
-            "Anthropic",
-            "DeepSeek",
-            "Google Gemini",
-            "Groq",
-            "LMStudio",
-            "Mistral",
-            "Moonshot",
-            "Ollama (local)",
-            "OpenAI",
-            "OpenRouter",
-            "SiliconFlow",
-            "xAI",
-            "Zhipu"
-          ],
-          "default": "",
-          "markdownDescription": "%cfgProvider%"
-        },
-        "dualtran.ai.reasoning": {
-          "type": "string",
-          "enum": [
-            "lowest",
-            "default",
-            "none",
-            "minimal",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "enumDescriptions": [
-            "%cfgReasoningLowest%",
-            "%cfgReasoningDefault%",
-            "%cfgReasoningNone%",
-            "%cfgReasoningMinimal%",
-            "%cfgReasoningLow%",
-            "%cfgReasoningMedium%",
-            "%cfgReasoningHigh%",
-            "%cfgReasoningXhigh%",
-            "%cfgReasoningMax%"
-          ],
-          "default": "lowest",
-          "description": "%cfgReasoning%"
         }
       }
     }
   },
   "scripts": {
-    "test": "node --test tests/*.test.js",
-    "package": "vsce package",
-    "e2e": "node e2e/run-tests.mjs",
-    "verify": "npm test && npm run i18n:check && npm run e2e && npm run e2e:locale && npm run conformance",
+    "test": "npm run build && node --test tests/*.test.js",
+    "package": "npm run build && vsce package",
+    "e2e": "npm run build && node e2e/run-tests.mjs",
+    "verify": "npm test && npm run i18n:check && npm run catalog:check && npm run build && npm run e2e && npm run e2e:locale && npm run conformance",
     "i18n:build": "node scripts/build-nls.mjs",
     "i18n:sync": "node scripts/locale-kit.mjs",
     "i18n:check": "node scripts/locale-kit.mjs --check",
-    "e2e:locale": "DT_LOCALE=de node e2e/run-tests.mjs",
+    "e2e:locale": "npm run build && DT_LOCALE=de node e2e/run-tests.mjs",
     "conformance": "node scripts/conformance/run.mjs",
-    "i18n:merge": "node scripts/merge-i18n-keys.mjs"
+    "i18n:merge": "node scripts/merge-i18n-keys.mjs",
+    "build": "node scripts/build.mjs",
+    "catalog:sync": "node scripts/catalog-snapshot.mjs",
+    "catalog:check": "node scripts/catalog-snapshot.mjs --check"
   },
   "devDependencies": {
+    "@ai-sdk/anthropic": "^3.0.82",
+    "@ai-sdk/azure": "^3.0.154",
+    "@ai-sdk/cohere": "^3.0.38",
+    "@ai-sdk/deepinfra": "^2.0.54",
+    "@ai-sdk/deepseek": "^2.0.35",
+    "@ai-sdk/google": "^3.0.80",
+    "@ai-sdk/groq": "^3.0.41",
+    "@ai-sdk/mistral": "^3.0.39",
+    "@ai-sdk/openai": "^3.0.69",
+    "@ai-sdk/openai-compatible": "^2.0.24",
+    "@ai-sdk/perplexity": "^2.0.35",
+    "@ai-sdk/togetherai": "^2.0.55",
+    "@ai-sdk/xai": "^3.0.93",
     "@vscode/test-electron": "^2.5.2",
-    "@vscode/vsce": "^3.2.1"
+    "@vscode/vsce": "^3.2.1",
+    "ai": "^6.0.199",
+    "common-tags": "^1.8.2",
+    "esbuild": "^0.28.0"
   },
   "l10n": "./l10n"
 }

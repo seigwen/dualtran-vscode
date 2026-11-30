@@ -18,10 +18,10 @@
     "message": "DualTran: AI API 키 설정"
   },
   "cmdPickProvider": {
-    "message": "DualTran: AI 제공자 선택 (내장 + models.dev)"
+    "message": "DualTran: AI 제공자 선택"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: 제공자 목록 새로 고침 (models.dev)"
+    "message": "DualTran: 제공자 목록 새로 고침"
   },
   "cfgEngine": {
     "message": "번역 엔진"
@@ -30,7 +30,7 @@
     "message": "Google Translate (계정 불필요)"
   },
   "cfgEngineAi": {
-    "message": "키를 사용하는 OpenAI 호환 엔드포인트"
+    "message": "AI — 지원되는 모든 제공자 (BYOK)"
   },
   "cfgSource": {
     "message": "원본 언어 코드 또는 'auto'"
@@ -45,7 +45,7 @@
     "message": "AI 엔진의 모델 이름"
   },
   "cfgProvider": {
-    "message": "AI 제공자 ID. **DualTran: Choose AI Provider**를 사용하여 내장 목록과 models.dev의 200개 이상 제공자 중에서 선택하세요. 명령이 일치하는 엔드포인트와 모델을 채웁니다."
+    "message": "AI 제공자 id. **DualTran: AI 제공자 선택**으로 제공자를 고르세요. 명령이 일치하는 엔드포인트와 모델을 채웁니다."
   },
   "cfgReasoning": {
     "message": "요청할 추론 노력 수준. 알 수 없거나 지원되지 않는 수준은 자동으로 제거됩니다."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI 제공자"
   },
   "pickProviderPlaceholder": {
-    "message": "내장 제공자 우선, 그다음 models.dev가 아는 모든 제공자"
+    "message": "제공자 선택"
   },
-  "providerPlaceholder": { "message": "제공자 선택", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "먼저 제공자를 선택하세요", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "번역하기 전에 설정에서 AI 제공자를 선택하세요.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "번역", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "제공자 선택",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "먼저 제공자를 선택하세요",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "번역하기 전에 설정에서 AI 제공자를 선택하세요.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "번역",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — AI 모델",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "더 보기 (models.dev)"
+    "message": "더 많은 제공자"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — 모델 설정"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: models.dev에서 {0}개 제공자 로드됨"
+    "message": "DualTran: 제공자 {0}개를 불러왔습니다."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: 카탈로그 새로 고침 실패 — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: models.dev를 로드할 수 없음 — {0}"
+    "message": "DualTran: 제공자 목록을 불러올 수 없습니다 — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API 키 저장됨"
   },
   "statusTranslating": {
     "message": "번역 중…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: 설정"
+  },
+  "settingsTitle": {
+    "message": "DualTran 설정"
+  },
+  "settingsEngine": {
+    "message": "번역 엔진"
+  },
+  "settingsLanguage": {
+    "message": "대상 언어"
+  },
+  "settingsProvider": {
+    "message": "AI 제공자"
+  },
+  "settingsModel": {
+    "message": "모델"
+  },
+  "settingsEndpoint": {
+    "message": "API 엔드포인트"
+  },
+  "settingsReasoning": {
+    "message": "추론 강도"
+  },
+  "settingsApiKey": {
+    "message": "API 키"
+  },
+  "settingsApiKeySet": {
+    "message": "OS 키체인에 저장됨"
+  },
+  "settingsApiKeyMissing": {
+    "message": "설정되지 않음"
+  },
+  "settingsSetApiKey": {
+    "message": "API 키 설정…"
+  },
+  "settingsCustomModel": {
+    "message": "사용자 지정 모델…"
+  },
+  "settingsCustomModelId": {
+    "message": "모델 ID"
+  },
+  "settingsLoading": {
+    "message": "제공자 목록 불러오는 중…"
+  },
+  "settingsCatalogueReady": {
+    "message": "제공자 {0}개 사용 가능"
+  },
+  "settingsCatalogueFailed": {
+    "message": "목록을 사용할 수 없음 — 내장 제공자 사용 중"
+  },
+  "settingsSaveFailed": {
+    "message": "저장할 수 없음 — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "가장 낮음 (기본값)"
+  },
+  "settingsReasoningDefault": {
+    "message": "공급자 기본값"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0}개 제공자 · 내장 {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "먼저 DualTran 설정에서 AI 제공자, 모델 및 API 키를 설정하세요."
+  },
+  "actionOpenSettings": {
+    "message": "설정 열기"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate에 연결할 수 없습니다 — 이 컴퓨터의 네트워크 또는 VS Code 프록시(http.proxy)를 확인하거나 AI 엔진으로 전환하세요."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate가 이 네트워크의 요청을 제한하고 있습니다(HTTP 429). 나중에 다시 시도하거나 AI 엔진으로 전환하세요."
   }
 }

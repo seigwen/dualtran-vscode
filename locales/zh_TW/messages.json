@@ -18,10 +18,10 @@
     "message": "DualTran: 設定 AI API Key"
   },
   "cmdPickProvider": {
-    "message": "DualTran: 選擇 AI 服務商（內建 + models.dev）"
+    "message": "DualTran: 選擇 AI 服務商"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: 重新整理服務商目錄（models.dev）"
+    "message": "DualTran: 重新整理服務商目錄"
   },
   "cfgEngine": {
     "message": "翻譯引擎。"
@@ -30,7 +30,7 @@
     "message": "Google 翻譯（無需帳號）"
   },
   "cfgEngineAi": {
-    "message": "任意 OpenAI 相容端點 + 自己的金鑰"
+    "message": "AI — 任意受支援的供應商（自帶金鑰）"
   },
   "cfgSource": {
     "message": "來源語言代碼，或 'auto'。"
@@ -45,7 +45,7 @@
     "message": "AI 引擎使用的模型名稱。"
   },
   "cfgProvider": {
-    "message": "AI 服務商 id。用 **DualTran: 選擇 AI 服務商** 從內建清單與 models.dev 的 200+ 服務商中挑選；指令會自動填好對應的 endpoint 與 model。"
+    "message": "AI 服務商 ID。使用 **DualTran: Choose AI Provider** 選擇一個服務商；該命令會自動填入對應的介面位址和模型。"
   },
   "cfgReasoning": {
     "message": "要求多少推理強度。未知或模型不支援的等級會自動捨棄。"
@@ -108,12 +108,24 @@
     "message": "DualTran — AI 服務商"
   },
   "pickProviderPlaceholder": {
-    "message": "先列內建服務商，再列 models.dev 收錄的全部"
+    "message": "選擇服務商"
   },
-  "providerPlaceholder": { "message": "請選擇 AI 提供者", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "請先選擇提供者", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "翻譯前請先在設定中選擇 AI 提供者。", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "翻譯", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "請選擇 AI 提供者",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "請先選擇提供者",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "翻譯前請先在設定中選擇 AI 提供者。",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "翻譯",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — AI 模型",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "更多（models.dev）"
+    "message": "更多服務商"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — 請設定模型"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: 已從 models.dev 載入 {0} 個服務商。"
+    "message": "DualTran: 已載入 {0} 個服務商。"
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: 服務商目錄重新整理失敗 — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: 無法載入 models.dev — {0}"
+    "message": "DualTran: 無法載入服務商目錄 — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API Key 已儲存。"
   },
   "statusTranslating": {
     "message": "翻譯中…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: 設定"
+  },
+  "settingsTitle": {
+    "message": "DualTran 設定"
+  },
+  "settingsEngine": {
+    "message": "翻譯引擎"
+  },
+  "settingsLanguage": {
+    "message": "目標語言"
+  },
+  "settingsProvider": {
+    "message": "AI 供應商"
+  },
+  "settingsModel": {
+    "message": "模型"
+  },
+  "settingsEndpoint": {
+    "message": "API 位址"
+  },
+  "settingsReasoning": {
+    "message": "推理強度"
+  },
+  "settingsApiKey": {
+    "message": "API 金鑰"
+  },
+  "settingsApiKeySet": {
+    "message": "已儲存在系統鑰匙圈"
+  },
+  "settingsApiKeyMissing": {
+    "message": "未設定"
+  },
+  "settingsSetApiKey": {
+    "message": "設定 API 金鑰…"
+  },
+  "settingsCustomModel": {
+    "message": "自訂模型…"
+  },
+  "settingsCustomModelId": {
+    "message": "模型 ID"
+  },
+  "settingsLoading": {
+    "message": "正在載入服務商目錄…"
+  },
+  "settingsCatalogueReady": {
+    "message": "{0} 個服務商可用"
+  },
+  "settingsCatalogueFailed": {
+    "message": "目錄無法使用——正在使用內建服務商"
+  },
+  "settingsSaveFailed": {
+    "message": "儲存失敗 — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "最低（預設）"
+  },
+  "settingsReasoningDefault": {
+    "message": "供應商預設"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} 個供應商 · 內建目錄 {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "請先在 DualTran 設定裡選好 AI 供應商、模型並填寫 API 金鑰。"
+  },
+  "actionOpenSettings": {
+    "message": "開啟設定"
+  },
+  "errorGoogleNetwork": {
+    "message": "無法連線 Google 翻譯——請檢查本機網路或 VS Code 代理（http.proxy），也可以改用 AI 引擎。"
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google 翻譯正在限流目前網路（HTTP 429），請稍後重試或改用 AI 引擎。"
   }
 }

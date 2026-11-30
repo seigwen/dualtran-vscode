@@ -18,10 +18,10 @@
     "message": "DualTran: Đặt khóa API AI"
   },
   "cmdPickProvider": {
-    "message": "DualTran: Chọn nhà cung cấp AI (tích hợp sẵn + models.dev)"
+    "message": "DualTran: Chọn nhà cung cấp AI"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: Làm mới danh mục nhà cung cấp (models.dev)"
+    "message": "DualTran: Làm mới danh mục nhà cung cấp"
   },
   "cfgEngine": {
     "message": "Công cụ dịch."
@@ -30,7 +30,7 @@
     "message": "Google Translate (không cần tài khoản)"
   },
   "cfgEngineAi": {
-    "message": "Bất kỳ endpoint tương thích OpenAI nào với khóa của bạn"
+    "message": "AI — mọi nhà cung cấp được hỗ trợ (BYOK)"
   },
   "cfgSource": {
     "message": "Mã ngôn ngữ nguồn, hoặc 'auto'."
@@ -45,7 +45,7 @@
     "message": "Tên mô hình cho công cụ AI."
   },
   "cfgProvider": {
-    "message": "ID nhà cung cấp AI. Dùng **DualTran: Choose AI Provider** để chọn từ danh sách tích hợp và hơn 200 nhà cung cấp trong models.dev; lệnh sẽ tự điền endpoint và mô hình tương ứng."
+    "message": "ID nhà cung cấp AI. Dùng **DualTran: Chọn nhà cung cấp AI** để chọn nhà cung cấp; lệnh sẽ điền endpoint và model tương ứng."
   },
   "cfgReasoning": {
     "message": "Mức độ suy luận cần yêu cầu. Các mức không xác định hoặc không được hỗ trợ sẽ tự động bị loại bỏ."
@@ -108,12 +108,24 @@
     "message": "DualTran — nhà cung cấp AI"
   },
   "pickProviderPlaceholder": {
-    "message": "Tích hợp sẵn trước, sau đó là mọi nhà cung cấp mà models.dev biết"
+    "message": "Chọn nhà cung cấp"
   },
-  "providerPlaceholder": { "message": "Chọn nhà cung cấp", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Trước tiên hãy chọn nhà cung cấp", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Chọn nhà cung cấp AI trong cài đặt trước khi dịch.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Dịch", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Chọn nhà cung cấp",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Trước tiên hãy chọn nhà cung cấp",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Chọn nhà cung cấp AI trong cài đặt trước khi dịch.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Dịch",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — Mô hình AI",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Thêm (models.dev)"
+    "message": "Thêm nhà cung cấp"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — đặt một model"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: đã tải {0} nhà cung cấp từ models.dev."
+    "message": "DualTran: Đã tải {0} nhà cung cấp."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: làm mới danh mục thất bại — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: không thể tải models.dev — {0}"
+    "message": "DualTran: Không thể tải danh mục nhà cung cấp — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: đã lưu khóa API."
   },
   "statusTranslating": {
     "message": "đang dịch…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Cài đặt"
+  },
+  "settingsTitle": {
+    "message": "Cài đặt DualTran"
+  },
+  "settingsEngine": {
+    "message": "Công cụ dịch"
+  },
+  "settingsLanguage": {
+    "message": "Ngôn ngữ đích"
+  },
+  "settingsProvider": {
+    "message": "Nhà cung cấp AI"
+  },
+  "settingsModel": {
+    "message": "Mô hình"
+  },
+  "settingsEndpoint": {
+    "message": "Điểm cuối API"
+  },
+  "settingsReasoning": {
+    "message": "Mức độ suy luận"
+  },
+  "settingsApiKey": {
+    "message": "Khóa API"
+  },
+  "settingsApiKeySet": {
+    "message": "Đã lưu trong keychain của hệ điều hành"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Chưa đặt"
+  },
+  "settingsSetApiKey": {
+    "message": "Đặt khóa API…"
+  },
+  "settingsCustomModel": {
+    "message": "Mô hình tùy chỉnh…"
+  },
+  "settingsCustomModelId": {
+    "message": "ID mô hình"
+  },
+  "settingsLoading": {
+    "message": "Đang tải danh mục nhà cung cấp…"
+  },
+  "settingsCatalogueReady": {
+    "message": "Có {0} nhà cung cấp"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Danh mục không khả dụng — đang dùng nhà cung cấp đi kèm"
+  },
+  "settingsSaveFailed": {
+    "message": "Không thể lưu — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Thấp nhất (mặc định)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Mặc định của nhà cung cấp"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} nhà cung cấp · đi kèm {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Hãy thiết lập nhà cung cấp AI, mô hình và khóa API của bạn trong Cài đặt DualTran trước."
+  },
+  "actionOpenSettings": {
+    "message": "Mở Cài đặt"
+  },
+  "errorGoogleNetwork": {
+    "message": "Không thể kết nối tới Google Translate — hãy kiểm tra mạng của máy này hoặc proxy của VS Code (http.proxy), hoặc chuyển sang công cụ AI."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate đang giới hạn tần suất trên mạng này (HTTP 429). Hãy thử lại sau hoặc chuyển sang công cụ AI."
   }
 }

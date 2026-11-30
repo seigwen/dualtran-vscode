@@ -18,10 +18,10 @@
     "message": "DualTran: iestatīt AI API atslēgu"
   },
   "cmdPickProvider": {
-    "message": "DualTran: izvēlēties AI pakalpojumu sniedzēju (iebūvēts + models.dev)"
+    "message": "DualTran: Izvēlēties AI nodrošinātāju"
   },
   "cmdRefreshProviders": {
-    "message": "DualTran: atsvaidzināt pakalpojumu sniedzēju katalogu (models.dev)"
+    "message": "DualTran: Atjaunināt nodrošinātāju katalogu"
   },
   "cfgEngine": {
     "message": "Tulkošanas dzinējs."
@@ -30,7 +30,7 @@
     "message": "Google Translate (bez konta)"
   },
   "cfgEngineAi": {
-    "message": "Jebkurš OpenAI saderīgs galapunkts ar jūsu atslēgu"
+    "message": "AI — jebkurš atbalstīts pakalpojumu sniedzējs (BYOK)"
   },
   "cfgSource": {
     "message": "Avota valodas kods vai 'auto'."
@@ -45,7 +45,7 @@
     "message": "AI dzinēja modeļa nosaukums."
   },
   "cfgProvider": {
-    "message": "AI nodrošinātāja ID. Izmantojiet **DualTran: Choose AI Provider**, lai izvēlētos no iebūvētā saraksta un vairāk nekā 200 nodrošinātājiem models.dev; komanda aizpilda atbilstošo galapunktu un modeli."
+    "message": "AI nodrošinātāja id. Izmantojiet **DualTran: Izvēlēties AI nodrošinātāju**, lai izvēlētos nodrošinātāju; komanda aizpildīs atbilstošo galapunktu un modeli."
   },
   "cfgReasoning": {
     "message": "Cik lielu spriešanas piepūli pieprasīt. Nezināmi vai neatbalstīti līmeņi tiek automātiski izlaisti."
@@ -108,12 +108,24 @@
     "message": "DualTran — AI nodrošinātājs"
   },
   "pickProviderPlaceholder": {
-    "message": "Vispirms iebūvētais, pēc tam visi models.dev zināmie nodrošinātāji"
+    "message": "Izvēlieties nodrošinātāju"
   },
-  "providerPlaceholder": { "message": "Atlasiet pakalpojumu sniedzēju", "description": "Select a provider" },
-  "providerRequiredForModel": { "message": "Vispirms atlasiet pakalpojumu sniedzēju", "description": "Select a provider first" },
-  "providerRequiredError": { "message": "Pirms tulkošanas iestatījumos atlasiet AI pakalpojumu sniedzēju.", "description": "Choose an AI provider in settings before translating." },
-  "statusTranslateAction": { "message": "Tulkot", "description": "Translate" },
+  "providerPlaceholder": {
+    "message": "Atlasiet pakalpojumu sniedzēju",
+    "description": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Vispirms atlasiet pakalpojumu sniedzēju",
+    "description": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Pirms tulkošanas iestatījumos atlasiet AI pakalpojumu sniedzēju.",
+    "description": "Choose an AI provider in settings before translating."
+  },
+  "statusTranslateAction": {
+    "message": "Tulkot",
+    "description": "Translate"
+  },
   "pickModelTitle": {
     "message": "DualTran — MI modelis",
     "description": "DualTran — AI model"
@@ -123,7 +135,7 @@
     "description": "Choose the model this provider should use"
   },
   "providerSeparator": {
-    "message": "Vairāk (models.dev)"
+    "message": "Vairāk nodrošinātāju"
   },
   "infoProviderPicked": {
     "message": "DualTran: {0}"
@@ -135,18 +147,93 @@
     "message": "DualTran: {0} — iestatīt modeli"
   },
   "infoProvidersLoaded": {
-    "message": "DualTran: no models.dev ielādēti {0} pakalpojumu sniedzēji."
+    "message": "DualTran: ielādēti {0} nodrošinātāji."
   },
   "errorCatalogueRefresh": {
     "message": "DualTran: kataloga atjaunināšana neizdevās — {0}"
   },
   "errorCatalogueLoad": {
-    "message": "DualTran: nevarēja ielādēt models.dev — {0}"
+    "message": "DualTran: nevarēja ielādēt nodrošinātāju katalogu — {0}"
   },
   "infoApiKeySaved": {
     "message": "DualTran: API atslēga saglabāta."
   },
   "statusTranslating": {
     "message": "tulko…"
+  },
+  "cmdOpenSettings": {
+    "message": "DualTran: Iestatījumi"
+  },
+  "settingsTitle": {
+    "message": "DualTran iestatījumi"
+  },
+  "settingsEngine": {
+    "message": "Tulkošanas dzinējs"
+  },
+  "settingsLanguage": {
+    "message": "Mērķa valoda"
+  },
+  "settingsProvider": {
+    "message": "AI nodrošinātājs"
+  },
+  "settingsModel": {
+    "message": "Modelis"
+  },
+  "settingsEndpoint": {
+    "message": "API galapunkts"
+  },
+  "settingsReasoning": {
+    "message": "Spriešanas intensitāte"
+  },
+  "settingsApiKey": {
+    "message": "API atslēga"
+  },
+  "settingsApiKeySet": {
+    "message": "Saglabāta OS atslēgu glabātavā"
+  },
+  "settingsApiKeyMissing": {
+    "message": "Nav iestatīta"
+  },
+  "settingsSetApiKey": {
+    "message": "Iestatīt API atslēgu…"
+  },
+  "settingsCustomModel": {
+    "message": "Pielāgots modelis…"
+  },
+  "settingsCustomModelId": {
+    "message": "Modeļa ID"
+  },
+  "settingsLoading": {
+    "message": "Ielādē nodrošinātāju katalogu…"
+  },
+  "settingsCatalogueReady": {
+    "message": "Pieejami {0} nodrošinātāji"
+  },
+  "settingsCatalogueFailed": {
+    "message": "Katalogs nav pieejams — tiek izmantoti iebūvētie nodrošinātāji"
+  },
+  "settingsSaveFailed": {
+    "message": "Neizdevās saglabāt — {0}"
+  },
+  "settingsReasoningLowest": {
+    "message": "Zemākā (noklusējums)"
+  },
+  "settingsReasoningDefault": {
+    "message": "Pakalpojuma sniedzēja noklusējums"
+  },
+  "settingsCatalogueBundled": {
+    "message": "{0} pakalpojumu sniedzēji · iebūvēts {1}"
+  },
+  "aiNeedsSetup": {
+    "message": "Vispirms iestatiet savu AI pakalpojumu sniedzēju, modeli un API atslēgu DualTran iestatījumos."
+  },
+  "actionOpenSettings": {
+    "message": "Atvērt iestatījumus"
+  },
+  "errorGoogleNetwork": {
+    "message": "Google Translate nav sasniedzams — pārbaudiet šīs mašīnas tīklu vai VS Code starpniekserveri (http.proxy), vai pārslēdzieties uz AI dzinēju."
+  },
+  "errorGoogleRateLimited": {
+    "message": "Google Translate ierobežo pieprasījumu skaitu šajā tīklā (HTTP 429). Mēģiniet vēlāk vai pārslēdzieties uz AI dzinēju."
   }
 }
