@@ -6,6 +6,9 @@
 Translate the selection without leaving the editor. The translation appears **inline at the end of the line**
 (press `Esc` to clear it), or **side by side** in a panel.
 
+**Open source (MPL-2.0)** — audit it, build it, or point the AI engine at any OpenAI-compatible
+endpoint: https://github.com/seigwen/dualtran-vscode
+
 - **Google** — no account, no key.
 - **AI (BYOK)** — any supported provider: Anthropic, Google Gemini, OpenAI, DeepSeek, xAI, Mistral,
   Groq, Cohere, Together, Perplexity, DeepInfra, and every OpenAI-compatible endpoint

@@ -1,8 +1,8 @@
 {
   "name": "dualtran",
   "displayName": "DualTran — Translate in Place",
-  "description": "Translate the selection and keep it next to the code: inline ghost line or side-by-side panel. Google or your own AI model (BYOK).",
-  "version": "0.2.4",
+  "description": "Open-source (MPL-2.0) translation for VS Code: translate the selection and keep it next to the code — Google or your own AI model (BYOK).",
+  "version": "0.2.5",
   "publisher": "seigwenlee",
   "license": "MIT",
   "icon": "assets/icon.png",
