@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate er að takmarka hraða á þessu netkerfi (HTTP 429). Reyndu aftur síðar eða skiptu yfir í AI-vélina."
-  }
+  },
+  "btnFeedback": { "message": "Tilkynna vandamál" },
+  "feedbackIntro": { "message": "Fannstu villu? Opnaðu GitHub-issue með útgáfunni þinni og kerfinu þegar fyllt út — eða sendu okkur tölvupóst í staðinn." },
+  "feedbackOpenIssue": { "message": "Opna GitHub-mál" },
+  "feedbackSendEmail": { "message": "Senda tölvupóst" },
+  "cmdReportProblem": { "message": "DualTran: Tilkynna vandamál" }
 }

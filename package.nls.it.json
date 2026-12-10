@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Configura prima il provider AI, il modello e la chiave API nelle impostazioni di DualTran.",
   "actionOpenSettings": "Apri impostazioni",
   "errorGoogleNetwork": "Google Translate non è raggiungibile — controlla la rete di questa macchina o il proxy di VS Code (http.proxy), oppure passa al motore AI.",
-  "errorGoogleRateLimited": "Google Translate sta limitando le richieste da questa rete (HTTP 429). Riprova più tardi o passa al motore AI."
+  "errorGoogleRateLimited": "Google Translate sta limitando le richieste da questa rete (HTTP 429). Riprova più tardi o passa al motore AI.",
+  "btnFeedback": "Segnala un problema",
+  "feedbackIntro": "Hai trovato un bug? Apri una segnalazione su GitHub con versione e sistema già compilati — oppure scrivici via email",
+  "feedbackOpenIssue": "Apri una issue su GitHub",
+  "feedbackSendEmail": "Invia un'email",
+  "cmdReportProblem": "DualTran: Segnala un problema"
 }

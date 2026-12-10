@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "O Google Translate está a limitar o acesso desta rede (HTTP 429). Tente novamente mais tarde ou mude para o motor de AI."
-  }
+  },
+  "btnFeedback": { "message": "Reportar um problema" },
+  "feedbackIntro": { "message": "Encontrou um erro? Abra um problema no GitHub com a sua versão e sistema já preenchidos — ou envie-nos um email" },
+  "feedbackOpenIssue": { "message": "Abrir um problema no GitHub" },
+  "feedbackSendEmail": { "message": "Enviar um email" },
+  "cmdReportProblem": { "message": "DualTran: Comunicar um Problema" }
 }

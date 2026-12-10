@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Сначала настройте провайдера AI, модель и ключ API в настройках DualTran.",
   "actionOpenSettings": "Открыть настройки",
   "errorGoogleNetwork": "Google Translate недоступен — проверьте сеть на этом компьютере или прокси VS Code (http.proxy), либо переключитесь на движок AI.",
-  "errorGoogleRateLimited": "Google Translate ограничивает частоту запросов из этой сети (HTTP 429). Повторите попытку позже или переключитесь на движок AI."
+  "errorGoogleRateLimited": "Google Translate ограничивает частоту запросов из этой сети (HTTP 429). Повторите попытку позже или переключитесь на движок AI.",
+  "btnFeedback": "Сообщить о проблеме",
+  "feedbackIntro": "Нашли ошибку? Создайте issue на GitHub — версия и система уже заполнены — или напишите нам на почту",
+  "feedbackOpenIssue": "Открыть задачу на GitHub",
+  "feedbackSendEmail": "Отправить письмо",
+  "cmdReportProblem": "DualTran: Сообщить о проблеме"
 }

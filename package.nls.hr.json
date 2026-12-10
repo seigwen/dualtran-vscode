@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Najprije postavite svog AI pružatelja, model i API ključ u DualTran postavkama.",
   "actionOpenSettings": "Otvori postavke",
   "errorGoogleNetwork": "Google Translate nije dostupan — provjerite mrežu ovog računala ili VS Code proxy (http.proxy) ili se prebacite na AI engine.",
-  "errorGoogleRateLimited": "Google Translate ograničava brzinu zahtjeva s ove mreže (HTTP 429). Pokušajte kasnije ili se prebacite na AI engine."
+  "errorGoogleRateLimited": "Google Translate ograničava brzinu zahtjeva s ove mreže (HTTP 429). Pokušajte kasnije ili se prebacite na AI engine.",
+  "btnFeedback": "Prijavi problem",
+  "feedbackIntro": "Pronašli ste grešku? Otvorite GitHub issue s već ispunjenom verzijom i sustavom — ili nam radije pošaljite e-mail",
+  "feedbackOpenIssue": "Otvori GitHub issue",
+  "feedbackSendEmail": "Pošalji e-mail",
+  "cmdReportProblem": "DualTran: Prijavi problem"
 }

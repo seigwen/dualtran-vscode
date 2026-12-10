@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate beperk die tempo vir hierdie netwerk (HTTP 429). Probeer later weer of skakel oor na die AI-enjin."
-  }
+  },
+  "btnFeedback": { "message": "Rapporteer 'n probleem" },
+  "feedbackIntro": { "message": "Fout gevind? Open 'n GitHub-kwessie met jou weergawe en stelsel reeds ingevul — of stuur eerder vir ons 'n e-pos" },
+  "feedbackOpenIssue": { "message": "Maak 'n GitHub-kwessie oop" },
+  "feedbackSendEmail": { "message": "Stuur 'n e-pos" },
+  "cmdReportProblem": { "message": "DualTran: Rapporteer 'n Probleem" }
 }

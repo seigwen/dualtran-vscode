@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate beperkt het aantal verzoeken vanaf dit netwerk (HTTP 429). Probeer het later opnieuw of schakel over naar de AI-engine."
-  }
+  },
+  "btnFeedback": { "message": "Meld een probleem" },
+  "feedbackIntro": { "message": "Een bug gevonden? Open een GitHub-issue met je versie en systeem al ingevuld — of stuur ons een e-mail" },
+  "feedbackOpenIssue": { "message": "Een GitHub-issue openen" },
+  "feedbackSendEmail": { "message": "Een e-mail verzenden" },
+  "cmdReportProblem": { "message": "DualTran: Een probleem melden" }
 }

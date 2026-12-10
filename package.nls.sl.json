@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Najprej nastavite ponudnika AI, model in ključ API v nastavitvah DualTran.",
   "actionOpenSettings": "Odpri nastavitve",
   "errorGoogleNetwork": "Google Translate ni dosegljiv — preverite omrežje te naprave ali proxy v VS Code (http.proxy) ali preklopite na pogonski sistem AI.",
-  "errorGoogleRateLimited": "Google Translate omejuje hitrost tega omrežja (HTTP 429). Poskusite znova pozneje ali preklopite na pogonski sistem AI."
+  "errorGoogleRateLimited": "Google Translate omejuje hitrost tega omrežja (HTTP 429). Poskusite znova pozneje ali preklopite na pogonski sistem AI.",
+  "btnFeedback": "Prijavite težavo",
+  "feedbackIntro": "Našli ste hrošča? Odprite težavo na GitHubu z že izpolnjeno različico in sistemom – ali pa nam raje pišite po e-pošti.",
+  "feedbackOpenIssue": "Odpri težavo na GitHub",
+  "feedbackSendEmail": "Pošlji e-poštno sporočilo",
+  "cmdReportProblem": "DualTran: Prijavi težavo"
 }

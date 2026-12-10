@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate omezuje počet požadavků z této sítě (HTTP 429). Zkuste to později nebo přepněte na AI engine."
-  }
+  },
+  "btnFeedback": { "message": "Nahlásit problém" },
+  "feedbackIntro": { "message": "Našli jste chybu? Otevřete issue na GitHubu s již vyplněnou verzí a systémem — nebo nám napište e-mailem." },
+  "feedbackOpenIssue": { "message": "Otevřít issue na GitHubu" },
+  "feedbackSendEmail": { "message": "Poslat e-mail" },
+  "cmdReportProblem": { "message": "DualTran: Nahlásit problém" }
 }

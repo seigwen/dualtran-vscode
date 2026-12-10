@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Vispirms iestatiet savu AI pakalpojumu sniedzēju, modeli un API atslēgu DualTran iestatījumos.",
   "actionOpenSettings": "Atvērt iestatījumus",
   "errorGoogleNetwork": "Google Translate nav sasniedzams — pārbaudiet šīs mašīnas tīklu vai VS Code starpniekserveri (http.proxy), vai pārslēdzieties uz AI dzinēju.",
-  "errorGoogleRateLimited": "Google Translate ierobežo pieprasījumu skaitu šajā tīklā (HTTP 429). Mēģiniet vēlāk vai pārslēdzieties uz AI dzinēju."
+  "errorGoogleRateLimited": "Google Translate ierobežo pieprasījumu skaitu šajā tīklā (HTTP 429). Mēģiniet vēlāk vai pārslēdzieties uz AI dzinēju.",
+  "btnFeedback": "Ziņot par problēmu",
+  "feedbackIntro": "Atradāt kļūdu? Atveriet GitHub problēmu ar jau aizpildītu versiju un sistēmu — vai arī rakstiet mums pa e-pastu.",
+  "feedbackOpenIssue": "Atvērt GitHub problēmu",
+  "feedbackSendEmail": "Sūtīt e-pastu",
+  "cmdReportProblem": "DualTran: Ziņot par problēmu"
 }

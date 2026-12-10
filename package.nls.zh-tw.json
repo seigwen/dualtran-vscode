@@ -75,5 +75,10 @@
   "aiNeedsSetup": "請先在 DualTran 設定裡選好 AI 供應商、模型並填寫 API 金鑰。",
   "actionOpenSettings": "開啟設定",
   "errorGoogleNetwork": "無法連線 Google 翻譯——請檢查本機網路或 VS Code 代理（http.proxy），也可以改用 AI 引擎。",
-  "errorGoogleRateLimited": "Google 翻譯正在限流目前網路（HTTP 429），請稍後重試或改用 AI 引擎。"
+  "errorGoogleRateLimited": "Google 翻譯正在限流目前網路（HTTP 429），請稍後重試或改用 AI 引擎。",
+  "btnFeedback": "回報問題",
+  "feedbackIntro": "發現問題？開啟已自動填入版本與系統資訊的 GitHub issue，或直接寄信給我們。",
+  "feedbackOpenIssue": "開啟 GitHub issue",
+  "feedbackSendEmail": "寄送電子郵件",
+  "cmdReportProblem": "DualTran：回報問題"
 }

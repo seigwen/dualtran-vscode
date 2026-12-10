@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Stel eerst je AI-provider, model en API-sleutel in bij DualTran-instellingen.",
   "actionOpenSettings": "Instellingen openen",
   "errorGoogleNetwork": "Google Translate is niet bereikbaar — controleer het netwerk van deze machine of de VS Code-proxy (http.proxy), of schakel over naar de AI-engine.",
-  "errorGoogleRateLimited": "Google Translate beperkt het aantal verzoeken vanaf dit netwerk (HTTP 429). Probeer het later opnieuw of schakel over naar de AI-engine."
+  "errorGoogleRateLimited": "Google Translate beperkt het aantal verzoeken vanaf dit netwerk (HTTP 429). Probeer het later opnieuw of schakel over naar de AI-engine.",
+  "btnFeedback": "Meld een probleem",
+  "feedbackIntro": "Een bug gevonden? Open een GitHub-issue met je versie en systeem al ingevuld — of stuur ons een e-mail",
+  "feedbackOpenIssue": "Een GitHub-issue openen",
+  "feedbackSendEmail": "Een e-mail verzenden",
+  "cmdReportProblem": "DualTran: Een probleem melden"
 }

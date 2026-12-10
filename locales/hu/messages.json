@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "A Google Translate korlátozza a hálózat kéréseit (HTTP 429). Próbáld újra később, vagy válts az AI-motorra."
-  }
+  },
+  "btnFeedback": { "message": "Probléma bejelentése" },
+  "feedbackIntro": { "message": "Hibát talált? Nyisson GitHub-issue-t az verzió és rendszer már kitöltve — vagy írjon nekünk e-mailt helyette." },
+  "feedbackOpenIssue": { "message": "GitHub-hiba megnyitása" },
+  "feedbackSendEmail": { "message": "E-mail küldése" },
+  "cmdReportProblem": { "message": "DualTran: Probléma jelentése" }
 }

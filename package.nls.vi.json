@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Hãy thiết lập nhà cung cấp AI, mô hình và khóa API của bạn trong Cài đặt DualTran trước.",
   "actionOpenSettings": "Mở Cài đặt",
   "errorGoogleNetwork": "Không thể kết nối tới Google Translate — hãy kiểm tra mạng của máy này hoặc proxy của VS Code (http.proxy), hoặc chuyển sang công cụ AI.",
-  "errorGoogleRateLimited": "Google Translate đang giới hạn tần suất trên mạng này (HTTP 429). Hãy thử lại sau hoặc chuyển sang công cụ AI."
+  "errorGoogleRateLimited": "Google Translate đang giới hạn tần suất trên mạng này (HTTP 429). Hãy thử lại sau hoặc chuyển sang công cụ AI.",
+  "btnFeedback": "Báo cáo sự cố",
+  "feedbackIntro": "Gặp lỗi? Hãy mở một issue trên GitHub với phiên bản và hệ thống của bạn đã được điền sẵn — hoặc gửi email cho chúng tôi",
+  "feedbackOpenIssue": "Mở một issue trên GitHub",
+  "feedbackSendEmail": "Gửi email",
+  "cmdReportProblem": "DualTran: Báo cáo sự cố"
 }

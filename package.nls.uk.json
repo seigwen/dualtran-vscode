@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Спочатку налаштуйте постачальника AI, модель і ключ API у налаштуваннях DualTran.",
   "actionOpenSettings": "Відкрити налаштування",
   "errorGoogleNetwork": "Google Translate недоступний — перевірте мережу цього комп'ютера або проксі VS Code (http.proxy), чи перемкніться на рушій AI.",
-  "errorGoogleRateLimited": "Google Translate обмежує частоту запитів із цієї мережі (HTTP 429). Спробуйте пізніше або перемкніться на рушій AI."
+  "errorGoogleRateLimited": "Google Translate обмежує частоту запитів із цієї мережі (HTTP 429). Спробуйте пізніше або перемкніться на рушій AI.",
+  "btnFeedback": "Повідомити про проблему",
+  "feedbackIntro": "Знайшли помилку? Відкрийте issue на GitHub із уже заповненими версією та системою — або напишіть нам на email",
+  "feedbackOpenIssue": "Відкрити issue на GitHub",
+  "feedbackSendEmail": "Надіслати електронний лист",
+  "cmdReportProblem": "DualTran: Повідомити про проблему"
 }

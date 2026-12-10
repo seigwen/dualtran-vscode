@@ -74,5 +74,10 @@
   "Set up your AI provider, model and API key in DualTran Settings first.": "Hãy thiết lập nhà cung cấp AI, mô hình và khóa API của bạn trong Cài đặt DualTran trước.",
   "Open Settings": "Mở Cài đặt",
   "Google Translate is unreachable — check this machine's network or the VS Code proxy (http.proxy), or switch to the AI engine.": "Không thể kết nối tới Google Translate — hãy kiểm tra mạng của máy này hoặc proxy của VS Code (http.proxy), hoặc chuyển sang công cụ AI.",
-  "Google Translate is rate-limiting this network (HTTP 429). Try again later or switch to the AI engine.": "Google Translate đang giới hạn tần suất trên mạng này (HTTP 429). Hãy thử lại sau hoặc chuyển sang công cụ AI."
+  "Google Translate is rate-limiting this network (HTTP 429). Try again later or switch to the AI engine.": "Google Translate đang giới hạn tần suất trên mạng này (HTTP 429). Hãy thử lại sau hoặc chuyển sang công cụ AI.",
+  "Report a problem": "Báo cáo sự cố",
+  "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead.": "Gặp lỗi? Hãy mở một issue trên GitHub với phiên bản và hệ thống của bạn đã được điền sẵn — hoặc gửi email cho chúng tôi",
+  "Open a GitHub issue": "Mở một issue trên GitHub",
+  "Send an email": "Gửi email",
+  "DualTran: Report a Problem": "DualTran: Báo cáo sự cố"
 }

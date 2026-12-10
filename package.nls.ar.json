@@ -75,5 +75,10 @@
   "aiNeedsSetup": "قم أولاً بإعداد مزوّد AI والطراز ومفتاح API في إعدادات DualTran.",
   "actionOpenSettings": "فتح الإعدادات",
   "errorGoogleNetwork": "تعذّر الوصول إلى Google Translate — تحقّق من شبكة هذا الجهاز أو من وكيل VS Code (http.proxy)، أو بدّل إلى محرك AI.",
-  "errorGoogleRateLimited": "Google Translate يحدّ من معدّل الطلبات على هذه الشبكة (HTTP 429). حاول لاحقاً أو بدّل إلى محرك AI."
+  "errorGoogleRateLimited": "Google Translate يحدّ من معدّل الطلبات على هذه الشبكة (HTTP 429). حاول لاحقاً أو بدّل إلى محرك AI.",
+  "btnFeedback": "الإبلاغ عن مشكلة",
+  "feedbackIntro": "هل وجدت خطأ؟ افتح مشكلة على GitHub مع تعبئة إصدارك ونظامك مسبقًا — أو راسلنا عبر البريد الإلكتروني بدلًا من ذلك.",
+  "feedbackOpenIssue": "فتح مشكلة على GitHub",
+  "feedbackSendEmail": "إرسال بريد إلكتروني",
+  "cmdReportProblem": "DualTran: الإبلاغ عن مشكلة"
 }

@@ -74,5 +74,10 @@
   "Set up your AI provider, model and API key in DualTran Settings first.": "ئالدى بىلەن DualTran تەڭشەكلىرىدە AI تەمىنلىگۈچىڭىزنى، مودېلىڭىزنى ۋە API ئاچقۇچىڭىزنى تەڭشەڭ.",
   "Open Settings": "تەڭشەكلەرنى ئېچىش",
   "Google Translate is unreachable — check this machine's network or the VS Code proxy (http.proxy), or switch to the AI engine.": "Google Translate غا ئۇلىنىش مۇمكىن ئەمەس — بۇ كومپيۇتېرنىڭ تورىنى ياكى VS Code ۋاكالەتچىسىنى (http.proxy) تەكشۈرۈڭ، ياكى AI ماتورىغا ئالماشتۇرۇڭ.",
-  "Google Translate is rate-limiting this network (HTTP 429). Try again later or switch to the AI engine.": "Google Translate بۇ تورنى چەكلەۋاتىدۇ (HTTP 429). كېيىنرەك قايتا سىناڭ ياكى AI ماتورىغا ئالماشتۇرۇڭ."
+  "Google Translate is rate-limiting this network (HTTP 429). Try again later or switch to the AI engine.": "Google Translate بۇ تورنى چەكلەۋاتىدۇ (HTTP 429). كېيىنرەك قايتا سىناڭ ياكى AI ماتورىغا ئالماشتۇرۇڭ.",
+  "Report a problem": "بىر مەسىلىنى دوكلات قىلىڭ",
+  "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead.": "خاتالىق بايقىدىڭىزمۇ؟ GitHub تە نەشرىڭىز ۋە سىستېمىڭىز تولدۇرۇلغان ھالدا مەسىلە ئېچىڭ — ياكى بىزگە ئېلخەت ئەۋەتسىڭىزمۇ بولىدۇ.",
+  "Open a GitHub issue": "GitHub مەسىلىسى ئېچىش",
+  "Send an email": "ئېلخەت ئەۋەتىش",
+  "DualTran: Report a Problem": "DualTran: مەسىلە دوكلات قىلىش"
 }

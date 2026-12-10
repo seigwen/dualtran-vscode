@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate está limitando la tasa de esta red (HTTP 429). Inténtalo de nuevo más tarde o cambia al motor de AI."
-  }
+  },
+  "btnFeedback": { "message": "Informar de un problema" },
+  "feedbackIntro": { "message": "¿Encontraste un error? Abre un issue en GitHub con tu versión y sistema ya completados, o escríbenos por correo" },
+  "feedbackOpenIssue": { "message": "Abrir un problema en GitHub" },
+  "feedbackSendEmail": { "message": "Enviar un correo electrónico" },
+  "cmdReportProblem": { "message": "DualTran: Informar de un problema" }
 }

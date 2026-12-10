@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate està limitant la taxa d'aquesta xarxa (HTTP 429). Torna-ho a provar més tard o canvia al motor d'IA."
-  }
+  },
+  "btnFeedback": { "message": "Informa d'un problema" },
+  "feedbackIntro": { "message": "Has trobat un error? Obre una incidència a GitHub amb la teva versió i sistema ja emplenats, o envia'ns un correu electrònic" },
+  "feedbackOpenIssue": { "message": "Obre una incidència a GitHub" },
+  "feedbackSendEmail": { "message": "Envia un correu electrònic" },
+  "cmdReportProblem": { "message": "DualTran: Informa d'un problema" }
 }

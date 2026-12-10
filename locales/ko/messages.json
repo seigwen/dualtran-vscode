@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate가 이 네트워크의 요청을 제한하고 있습니다(HTTP 429). 나중에 다시 시도하거나 AI 엔진으로 전환하세요."
-  }
+  },
+  "btnFeedback": { "message": "문제 보고하기" },
+  "feedbackIntro": { "message": "버그를 발견하셨나요? 버전과 시스템이 미리 입력된 상태로 GitHub 이슈를 열거나 이메일로 문의해 주세요" },
+  "feedbackOpenIssue": { "message": "GitHub 이슈 열기" },
+  "feedbackSendEmail": { "message": "이메일 보내기" },
+  "cmdReportProblem": { "message": "DualTran: 문제 보고" }
 }

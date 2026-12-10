@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translateがこのネットワークをレート制限しています（HTTP 429）。後で再試行するか、AIエンジンに切り替えてください。"
-  }
+  },
+  "btnFeedback": { "message": "問題の報告" },
+  "feedbackIntro": { "message": "バグを見つけましたか？バージョンとシステムを入力済みの状態でGitHub issueを作成するか、メールでお知らせください" },
+  "feedbackOpenIssue": { "message": "GitHub issueを開く" },
+  "feedbackSendEmail": { "message": "メールを送信" },
+  "cmdReportProblem": { "message": "DualTran: 問題を報告" }
 }

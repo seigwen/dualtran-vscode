@@ -1,0 +1,14 @@
+{
+  "spec": "1.0.0",
+  "host": "dualtran-vscode",
+  "displayName": "VS Code",
+  "repo": "seigwen/dualtran-vscode",
+  "email": "seigwen@gmail.com",
+  "i18nKeys": [
+    "btnFeedback",
+    "feedbackIntro",
+    "feedbackOpenIssue",
+    "feedbackSendEmail"
+  ],
+  "platformLimits": []
+}

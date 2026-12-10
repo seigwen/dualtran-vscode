@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google 翻译正在限流当前网络（HTTP 429），请稍后重试或改用 AI 引擎。"
-  }
+  },
+  "btnFeedback": { "message": "反馈问题" },
+  "feedbackIntro": { "message": "发现问题？打开已自动填入版本与系统信息的 GitHub issue，或直接发邮件给我们。" },
+  "feedbackOpenIssue": { "message": "打开 GitHub issue" },
+  "feedbackSendEmail": { "message": "发送邮件" },
+  "cmdReportProblem": { "message": "DualTran：反馈问题" }
 }

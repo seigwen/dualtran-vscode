@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate обмежує частоту запитів із цієї мережі (HTTP 429). Спробуйте пізніше або перемкніться на рушій AI."
-  }
+  },
+  "btnFeedback": { "message": "Повідомити про проблему" },
+  "feedbackIntro": { "message": "Знайшли помилку? Відкрийте issue на GitHub із уже заповненими версією та системою — або напишіть нам на email" },
+  "feedbackOpenIssue": { "message": "Відкрити issue на GitHub" },
+  "feedbackSendEmail": { "message": "Надіслати електронний лист" },
+  "cmdReportProblem": { "message": "DualTran: Повідомити про проблему" }
 }

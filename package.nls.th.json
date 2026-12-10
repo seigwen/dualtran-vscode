@@ -75,5 +75,10 @@
   "aiNeedsSetup": "โปรดตั้งค่าผู้ให้บริการ AI โมเดล และคีย์ API ใน DualTran Settings ก่อน",
   "actionOpenSettings": "เปิดการตั้งค่า",
   "errorGoogleNetwork": "ไม่สามารถเข้าถึง Google Translate ได้ — โปรดตรวจสอบเครือข่ายของเครื่องนี้หรือพร็อกซีของ VS Code (http.proxy) หรือสลับไปใช้เอนจิน AI",
-  "errorGoogleRateLimited": "Google Translate กำลังจำกัดอัตราการเข้าถึงจากเครือข่ายนี้ (HTTP 429) โปรดลองอีกครั้งภายหลังหรือสลับไปใช้เอนจิน AI"
+  "errorGoogleRateLimited": "Google Translate กำลังจำกัดอัตราการเข้าถึงจากเครือข่ายนี้ (HTTP 429) โปรดลองอีกครั้งภายหลังหรือสลับไปใช้เอนจิน AI",
+  "btnFeedback": "รายงานปัญหา",
+  "feedbackIntro": "พบข้อบกพร่องใช่ไหม เปิด issue บน GitHub พร้อมเวอร์ชันและระบบที่กรอกไว้แล้ว หรือส่งอีเมลถึงเราแทน",
+  "feedbackOpenIssue": "เปิด issue บน GitHub",
+  "feedbackSendEmail": "ส่งอีเมล",
+  "cmdReportProblem": "DualTran: รายงานปัญหา"
 }
