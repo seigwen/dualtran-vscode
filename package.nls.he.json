@@ -75,5 +75,10 @@
   "aiNeedsSetup": "הגדר תחילה את ספק ה-AI, המודל ומפתח ה-API בהגדרות DualTran.",
   "actionOpenSettings": "פתח הגדרות",
   "errorGoogleNetwork": "לא ניתן להגיע ל-Google Translate — בדוק את הרשת של המחשב הזה או את ה-proxy של VS Code (http.proxy), או עבור למנוע ה-AI.",
-  "errorGoogleRateLimited": "Google Translate מגביל את הקצב ברשת הזו (HTTP 429). נסה שוב מאוחר יותר או עבור למנוע ה-AI."
+  "errorGoogleRateLimited": "Google Translate מגביל את הקצב ברשת הזו (HTTP 429). נסה שוב מאוחר יותר או עבור למנוע ה-AI.",
+  "btnFeedback": "לדווח על בעיה",
+  "feedbackIntro": "מצאתם באג? פתחו issue ב-GitHub כשהגרסה והמערכת שלכם כבר ממולאות — או שלחו לנו אימייל במקום",
+  "feedbackOpenIssue": "פתיחת בעיה ב-GitHub",
+  "feedbackSendEmail": "שליחת אימייל",
+  "cmdReportProblem": "DualTran: דיווח על בעיה"
 }

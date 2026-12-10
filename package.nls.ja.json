@@ -75,5 +75,10 @@
   "aiNeedsSetup": "先にDualTran設定でAIプロバイダー、モデル、APIキーを設定してください。",
   "actionOpenSettings": "設定を開く",
   "errorGoogleNetwork": "Google Translateに接続できません — このマシンのネットワークまたはVS Codeのプロキシ（http.proxy）を確認するか、AIエンジンに切り替えてください。",
-  "errorGoogleRateLimited": "Google Translateがこのネットワークをレート制限しています（HTTP 429）。後で再試行するか、AIエンジンに切り替えてください。"
+  "errorGoogleRateLimited": "Google Translateがこのネットワークをレート制限しています（HTTP 429）。後で再試行するか、AIエンジンに切り替えてください。",
+  "btnFeedback": "問題の報告",
+  "feedbackIntro": "バグを見つけましたか？バージョンとシステムを入力済みの状態でGitHub issueを作成するか、メールでお知らせください",
+  "feedbackOpenIssue": "GitHub issueを開く",
+  "feedbackSendEmail": "メールを送信",
+  "cmdReportProblem": "DualTran: 問題を報告"
 }

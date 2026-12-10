@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate بۇ تورنى چەكلەۋاتىدۇ (HTTP 429). كېيىنرەك قايتا سىناڭ ياكى AI ماتورىغا ئالماشتۇرۇڭ."
-  }
+  },
+  "btnFeedback": { "message": "بىر مەسىلىنى دوكلات قىلىڭ" },
+  "feedbackIntro": { "message": "خاتالىق بايقىدىڭىزمۇ؟ GitHub تە نەشرىڭىز ۋە سىستېمىڭىز تولدۇرۇلغان ھالدا مەسىلە ئېچىڭ — ياكى بىزگە ئېلخەت ئەۋەتسىڭىزمۇ بولىدۇ." },
+  "feedbackOpenIssue": { "message": "GitHub مەسىلىسى ئېچىش" },
+  "feedbackSendEmail": { "message": "ئېلخەت ئەۋەتىش" },
+  "cmdReportProblem": { "message": "DualTran: مەسىلە دوكلات قىلىش" }
 }

@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate يحدّ من معدّل الطلبات على هذه الشبكة (HTTP 429). حاول لاحقاً أو بدّل إلى محرك AI."
-  }
+  },
+  "btnFeedback": { "message": "الإبلاغ عن مشكلة" },
+  "feedbackIntro": { "message": "هل وجدت خطأ؟ افتح مشكلة على GitHub مع تعبئة إصدارك ونظامك مسبقًا — أو راسلنا عبر البريد الإلكتروني بدلًا من ذلك." },
+  "feedbackOpenIssue": { "message": "فتح مشكلة على GitHub" },
+  "feedbackSendEmail": { "message": "إرسال بريد إلكتروني" },
+  "cmdReportProblem": { "message": "DualTran: الإبلاغ عن مشكلة" }
 }

@@ -39,6 +39,10 @@ const {
 } = require("./src/settings-model");
 
 const pkg = require("./package.json");
+const {
+  detectPlatform,
+  feedbackChoices,
+} = require("./src/feedback");
 
 /** @type {vscode.TextEditorDecorationType | undefined} */
 let ghost;
@@ -761,6 +765,25 @@ function activate(context) {
   });
 
   cmd("dualtran.openSettings", () => openSettings(context));
+
+  // Feedback channel (FEEDBACK SPEC 1.0.0): one palette command, two channels.
+  // The QuickPick is the entry (2 actions from the palette); nothing is sent
+  // until the user picks a destination (F4).
+  cmd("dualtran.reportProblem", async () => {
+    const choices = feedbackChoices(t, {
+      version: pkg.version,
+      hostVersion: vscode.version,
+      platform: detectPlatform(),
+    });
+    const picked = await vscode.window.showQuickPick(choices, {
+      title: t("btnFeedback"),
+      placeHolder: t("feedbackIntro"),
+      ignoreFocusOut: true,
+    });
+    if (picked && picked.target && typeof vscode.env.openExternal === "function") {
+      await vscode.env.openExternal(vscode.Uri.parse(picked.target));
+    }
+  });
 
   cmd("dualtran.pickProvider", async () => {
     const state = await ensureCatalogue(context);

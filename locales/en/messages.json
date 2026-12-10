@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate is rate-limiting this network (HTTP 429). Try again later or switch to the AI engine."
-  }
+  },
+  "btnFeedback": { "message": "Report a problem" },
+  "feedbackIntro": { "message": "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead." },
+  "feedbackOpenIssue": { "message": "Open a GitHub issue" },
+  "feedbackSendEmail": { "message": "Send an email" },
+  "cmdReportProblem": { "message": "DualTran: Report a Problem" }
 }

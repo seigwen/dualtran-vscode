@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate این شبکه را محدود کرده است (HTTP 429). بعداً دوباره تلاش کنید یا به موتور AI تغییر دهید."
-  }
+  },
+  "btnFeedback": { "message": "یک مشکل را گزارش کنید" },
+  "feedbackIntro": { "message": "باگ پیدا کردید؟ یک ایشو در GitHub باز کنید که نسخه و سیستم شما از قبل در آن پر شده باشد — یا به‌جایش به ما ایمیل بزنید" },
+  "feedbackOpenIssue": { "message": "باز کردن یک مورد در GitHub" },
+  "feedbackSendEmail": { "message": "ارسال ایمیل" },
+  "cmdReportProblem": { "message": "DualTran: گزارش یک مشکل" }
 }

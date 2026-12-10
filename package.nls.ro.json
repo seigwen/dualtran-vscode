@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Configurați mai întâi furnizorul AI, modelul și cheia API în setările DualTran.",
   "actionOpenSettings": "Deschideți setările",
   "errorGoogleNetwork": "Google Translate este inaccesibil — verificați rețeaua acestei mașini sau proxy-ul VS Code (http.proxy), ori treceți la motorul AI.",
-  "errorGoogleRateLimited": "Google Translate limitează rata pentru această rețea (HTTP 429). Încercați din nou mai târziu sau treceți la motorul AI."
+  "errorGoogleRateLimited": "Google Translate limitează rata pentru această rețea (HTTP 429). Încercați din nou mai târziu sau treceți la motorul AI.",
+  "btnFeedback": "Raportează o problemă",
+  "feedbackIntro": "Ai găsit o eroare? Deschide un tichet pe GitHub cu versiunea și sistemul deja completate — sau trimite-ne un e-mail",
+  "feedbackOpenIssue": "Deschideți un tichet pe GitHub",
+  "feedbackSendEmail": "Trimiteți un e-mail",
+  "cmdReportProblem": "DualTran: Raportează o problemă"
 }

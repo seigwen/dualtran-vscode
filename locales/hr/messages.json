@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate ograničava brzinu zahtjeva s ove mreže (HTTP 429). Pokušajte kasnije ili se prebacite na AI engine."
-  }
+  },
+  "btnFeedback": { "message": "Prijavi problem" },
+  "feedbackIntro": { "message": "Pronašli ste grešku? Otvorite GitHub issue s već ispunjenom verzijom i sustavom — ili nam radije pošaljite e-mail" },
+  "feedbackOpenIssue": { "message": "Otvori GitHub issue" },
+  "feedbackSendEmail": { "message": "Pošalji e-mail" },
+  "cmdReportProblem": { "message": "DualTran: Prijavi problem" }
 }

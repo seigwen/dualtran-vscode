@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Το Google Translate περιορίζει τον ρυθμό σε αυτό το δίκτυο (HTTP 429). Δοκιμάστε ξανά αργότερα ή αλλάξτε στη μηχανή AI."
-  }
+  },
+  "btnFeedback": { "message": "Αναφορά προβλήματος" },
+  "feedbackIntro": { "message": "Βρήκατε κάποιο σφάλμα; Ανοίξτε ένα ζήτημα στο GitHub με την έκδοση και το σύστημά σας ήδη συμπληρωμένα — ή στείλτε μας email." },
+  "feedbackOpenIssue": { "message": "Άνοιγμα ζητήματος στο GitHub" },
+  "feedbackSendEmail": { "message": "Αποστολή email" },
+  "cmdReportProblem": { "message": "DualTran: Αναφορά προβλήματος" }
 }

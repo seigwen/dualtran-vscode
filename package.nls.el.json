@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Ρυθμίστε πρώτα τον πάροχο AI, το μοντέλο και το κλειδί API στις Ρυθμίσεις του DualTran.",
   "actionOpenSettings": "Άνοιγμα Ρυθμίσεων",
   "errorGoogleNetwork": "Το Google Translate δεν είναι προσβάσιμο — ελέγξτε το δίκτυο αυτού του μηχανήματος ή τον διακομιστή μεσολάβησης του VS Code (http.proxy), ή αλλάξτε στη μηχανή AI.",
-  "errorGoogleRateLimited": "Το Google Translate περιορίζει τον ρυθμό σε αυτό το δίκτυο (HTTP 429). Δοκιμάστε ξανά αργότερα ή αλλάξτε στη μηχανή AI."
+  "errorGoogleRateLimited": "Το Google Translate περιορίζει τον ρυθμό σε αυτό το δίκτυο (HTTP 429). Δοκιμάστε ξανά αργότερα ή αλλάξτε στη μηχανή AI.",
+  "btnFeedback": "Αναφορά προβλήματος",
+  "feedbackIntro": "Βρήκατε κάποιο σφάλμα; Ανοίξτε ένα ζήτημα στο GitHub με την έκδοση και το σύστημά σας ήδη συμπληρωμένα — ή στείλτε μας email.",
+  "feedbackOpenIssue": "Άνοιγμα ζητήματος στο GitHub",
+  "feedbackSendEmail": "Αποστολή email",
+  "cmdReportProblem": "DualTran: Αναφορά προβλήματος"
 }

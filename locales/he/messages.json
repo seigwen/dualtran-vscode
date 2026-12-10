@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate מגביל את הקצב ברשת הזו (HTTP 429). נסה שוב מאוחר יותר או עבור למנוע ה-AI."
-  }
+  },
+  "btnFeedback": { "message": "לדווח על בעיה" },
+  "feedbackIntro": { "message": "מצאתם באג? פתחו issue ב-GitHub כשהגרסה והמערכת שלכם כבר ממולאות — או שלחו לנו אימייל במקום" },
+  "feedbackOpenIssue": { "message": "פתיחת בעיה ב-GitHub" },
+  "feedbackSendEmail": { "message": "שליחת אימייל" },
+  "cmdReportProblem": { "message": "DualTran: דיווח על בעיה" }
 }

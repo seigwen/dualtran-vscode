@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Määritä AI-palveluntarjoaja, malli ja API-avain ensin DualTran-asetuksissa.",
   "actionOpenSettings": "Avaa asetukset",
   "errorGoogleNetwork": "Google Translate ei ole tavoitettavissa — tarkista tämän koneen verkko tai VS Code -välityspalvelin (http.proxy) tai vaihda AI-moottoriin.",
-  "errorGoogleRateLimited": "Google Translate rajoittaa tämän verkon pyyntöjä (HTTP 429). Yritä myöhemmin uudelleen tai vaihda AI-moottoriin."
+  "errorGoogleRateLimited": "Google Translate rajoittaa tämän verkon pyyntöjä (HTTP 429). Yritä myöhemmin uudelleen tai vaihda AI-moottoriin.",
+  "btnFeedback": "Ilmoita ongelmasta",
+  "feedbackIntro": "Löysitkö virheen? Avaa GitHub-issue, johon versionsi ja järjestelmäsi on jo täytetty — tai lähetä meille sähköpostia.",
+  "feedbackOpenIssue": "Avaa GitHub-ongelma",
+  "feedbackSendEmail": "Lähetä sähköpostia",
+  "cmdReportProblem": "DualTran: Ilmoita ongelmasta"
 }

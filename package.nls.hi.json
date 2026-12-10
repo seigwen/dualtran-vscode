@@ -75,5 +75,10 @@
   "aiNeedsSetup": "पहले DualTran सेटिंग्स में अपना AI प्रदाता, मॉडल और API कुंजी सेट करें।",
   "actionOpenSettings": "सेटिंग्स खोलें",
   "errorGoogleNetwork": "Google Translate तक नहीं पहुँचा जा सकता — इस मशीन का नेटवर्क या VS Code प्रॉक्सी (http.proxy) जाँचें, या AI इंजन पर स्विच करें।",
-  "errorGoogleRateLimited": "Google Translate इस नेटवर्क को दर-सीमित कर रहा है (HTTP 429)। बाद में पुनः प्रयास करें या AI इंजन पर स्विच करें।"
+  "errorGoogleRateLimited": "Google Translate इस नेटवर्क को दर-सीमित कर रहा है (HTTP 429)। बाद में पुनः प्रयास करें या AI इंजन पर स्विच करें।",
+  "btnFeedback": "समस्या के बारे में बताएं",
+  "feedbackIntro": "बग मिला? अपना संस्करण और सिस्टम पहले से भरकर GitHub पर issue खोलें — या हमें ईमेल करें।",
+  "feedbackOpenIssue": "GitHub issue खोलें",
+  "feedbackSendEmail": "ईमेल भेजें",
+  "cmdReportProblem": "DualTran: समस्या की रिपोर्ट करें"
 }

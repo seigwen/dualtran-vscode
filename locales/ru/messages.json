@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate ограничивает частоту запросов из этой сети (HTTP 429). Повторите попытку позже или переключитесь на движок AI."
-  }
+  },
+  "btnFeedback": { "message": "Сообщить о проблеме" },
+  "feedbackIntro": { "message": "Нашли ошибку? Создайте issue на GitHub — версия и система уже заполнены — или напишите нам на почту" },
+  "feedbackOpenIssue": { "message": "Открыть задачу на GitHub" },
+  "feedbackSendEmail": { "message": "Отправить письмо" },
+  "cmdReportProblem": { "message": "DualTran: Сообщить о проблеме" }
 }

@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Settu upp AI-veituna þína, líkan og API-lykil í DualTran-stillingum fyrst.",
   "actionOpenSettings": "Opna stillingar",
   "errorGoogleNetwork": "Ekki næst samband við Google Translate — athugaðu netkerfi þessarar vélar eða VS Code proxy (http.proxy), eða skiptu yfir í AI-vélina.",
-  "errorGoogleRateLimited": "Google Translate er að takmarka hraða á þessu netkerfi (HTTP 429). Reyndu aftur síðar eða skiptu yfir í AI-vélina."
+  "errorGoogleRateLimited": "Google Translate er að takmarka hraða á þessu netkerfi (HTTP 429). Reyndu aftur síðar eða skiptu yfir í AI-vélina.",
+  "btnFeedback": "Tilkynna vandamál",
+  "feedbackIntro": "Fannstu villu? Opnaðu GitHub-issue með útgáfunni þinni og kerfinu þegar fyllt út — eða sendu okkur tölvupóst í staðinn.",
+  "feedbackOpenIssue": "Opna GitHub-mál",
+  "feedbackSendEmail": "Senda tölvupóst",
+  "cmdReportProblem": "DualTran: Tilkynna vandamál"
 }

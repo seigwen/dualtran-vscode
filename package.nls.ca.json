@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Configura primer el proveïdor d'IA, el model i la clau API a la configuració de DualTran.",
   "actionOpenSettings": "Obre la configuració",
   "errorGoogleNetwork": "No es pot accedir a Google Translate: comprova la xarxa d'aquest equip o el proxy del VS Code (http.proxy), o canvia al motor d'IA.",
-  "errorGoogleRateLimited": "Google Translate està limitant la taxa d'aquesta xarxa (HTTP 429). Torna-ho a provar més tard o canvia al motor d'IA."
+  "errorGoogleRateLimited": "Google Translate està limitant la taxa d'aquesta xarxa (HTTP 429). Torna-ho a provar més tard o canvia al motor d'IA.",
+  "btnFeedback": "Informa d'un problema",
+  "feedbackIntro": "Has trobat un error? Obre una incidència a GitHub amb la teva versió i sistema ja emplenats, o envia'ns un correu electrònic",
+  "feedbackOpenIssue": "Obre una incidència a GitHub",
+  "feedbackSendEmail": "Envia un correu electrònic",
+  "cmdReportProblem": "DualTran: Informa d'un problema"
 }

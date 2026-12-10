@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate इस नेटवर्क को दर-सीमित कर रहा है (HTTP 429)। बाद में पुनः प्रयास करें या AI इंजन पर स्विच करें।"
-  }
+  },
+  "btnFeedback": { "message": "समस्या के बारे में बताएं" },
+  "feedbackIntro": { "message": "बग मिला? अपना संस्करण और सिस्टम पहले से भरकर GitHub पर issue खोलें — या हमें ईमेल करें।" },
+  "feedbackOpenIssue": { "message": "GitHub issue खोलें" },
+  "feedbackSendEmail": { "message": "ईमेल भेजें" },
+  "cmdReportProblem": { "message": "DualTran: समस्या की रिपोर्ट करें" }
 }

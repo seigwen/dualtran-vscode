@@ -75,5 +75,10 @@
   "aiNeedsSetup": "Nejprve v nastavení DualTran nastavte poskytovatele AI, model a API klíč.",
   "actionOpenSettings": "Otevřít nastavení",
   "errorGoogleNetwork": "Google Translate je nedostupný — zkontrolujte síť tohoto počítače nebo proxy server VS Code (http.proxy), případně přepněte na AI engine.",
-  "errorGoogleRateLimited": "Google Translate omezuje počet požadavků z této sítě (HTTP 429). Zkuste to později nebo přepněte na AI engine."
+  "errorGoogleRateLimited": "Google Translate omezuje počet požadavků z této sítě (HTTP 429). Zkuste to později nebo přepněte na AI engine.",
+  "btnFeedback": "Nahlásit problém",
+  "feedbackIntro": "Našli jste chybu? Otevřete issue na GitHubu s již vyplněnou verzí a systémem — nebo nám napište e-mailem.",
+  "feedbackOpenIssue": "Otevřít issue na GitHubu",
+  "feedbackSendEmail": "Poslat e-mail",
+  "cmdReportProblem": "DualTran: Nahlásit problém"
 }

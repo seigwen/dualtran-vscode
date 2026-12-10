@@ -74,5 +74,10 @@
   "Set up your AI provider, model and API key in DualTran Settings first.": "ابتدا ارائه‌دهندهٔ AI، مدل و کلید API خود را در تنظیمات DualTran پیکربندی کنید.",
   "Open Settings": "باز کردن تنظیمات",
   "Google Translate is unreachable — check this machine's network or the VS Code proxy (http.proxy), or switch to the AI engine.": "Google Translate در دسترس نیست — شبکهٔ این دستگاه یا پروکسی VS Code (http.proxy) را بررسی کنید، یا به موتور AI تغییر دهید.",
-  "Google Translate is rate-limiting this network (HTTP 429). Try again later or switch to the AI engine.": "Google Translate این شبکه را محدود کرده است (HTTP 429). بعداً دوباره تلاش کنید یا به موتور AI تغییر دهید."
+  "Google Translate is rate-limiting this network (HTTP 429). Try again later or switch to the AI engine.": "Google Translate این شبکه را محدود کرده است (HTTP 429). بعداً دوباره تلاش کنید یا به موتور AI تغییر دهید.",
+  "Report a problem": "یک مشکل را گزارش کنید",
+  "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead.": "باگ پیدا کردید؟ یک ایشو در GitHub باز کنید که نسخه و سیستم شما از قبل در آن پر شده باشد — یا به‌جایش به ما ایمیل بزنید",
+  "Open a GitHub issue": "باز کردن یک مورد در GitHub",
+  "Send an email": "ارسال ایمیل",
+  "DualTran: Report a Problem": "DualTran: گزارش یک مشکل"
 }

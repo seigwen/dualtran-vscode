@@ -1,7 +1,7 @@
 {
   "name": "dualtran",
-  "displayName": "DualTran — Translate in Place",
-  "description": "Open-source (MPL-2.0) translation for VS Code: translate the selection and keep it next to the code — Google or your own AI model (BYOK).",
+  "displayName": "DualTran \u2014 Translate in Place",
+  "description": "Open-source (MPL-2.0) translation for VS Code: translate the selection and keep it next to the code \u2014 Google or your own AI model (BYOK).",
   "version": "0.2.5",
   "publisher": "seigwenlee",
   "license": "MIT",
@@ -55,6 +55,10 @@
       {
         "command": "dualtran.openSettings",
         "title": "%cmdOpenSettings%"
+      },
+      {
+        "command": "dualtran.reportProblem",
+        "title": "%cmdReportProblem%"
       },
       {
         "command": "dualtran.setApiKey",
@@ -207,7 +211,7 @@
     "test": "npm run build && node --test tests/*.test.js",
     "package": "npm run build && vsce package",
     "e2e": "npm run build && node e2e/run-tests.mjs",
-    "verify": "npm test && npm run i18n:check && npm run catalog:check && npm run build && npm run e2e && npm run e2e:locale && npm run conformance",
+    "verify": "npm test && npm run i18n:check && npm run catalog:check && npm run build && npm run e2e && npm run e2e:locale && npm run feedback && npm run conformance",
     "i18n:build": "node scripts/build-nls.mjs",
     "i18n:sync": "node scripts/locale-kit.mjs",
     "i18n:check": "node scripts/locale-kit.mjs --check",
@@ -216,7 +220,8 @@
     "i18n:merge": "node scripts/merge-i18n-keys.mjs",
     "build": "node scripts/build.mjs",
     "catalog:sync": "node scripts/catalog-snapshot.mjs",
-    "catalog:check": "node scripts/catalog-snapshot.mjs --check"
+    "catalog:check": "node scripts/catalog-snapshot.mjs --check",
+    "feedback": "node --test tests/feedback.test.js"
   },
   "devDependencies": {
     "@ai-sdk/anthropic": "^3.0.82",

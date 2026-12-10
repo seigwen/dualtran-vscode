@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate limitează rata pentru această rețea (HTTP 429). Încercați din nou mai târziu sau treceți la motorul AI."
-  }
+  },
+  "btnFeedback": { "message": "Raportează o problemă" },
+  "feedbackIntro": { "message": "Ai găsit o eroare? Deschide un tichet pe GitHub cu versiunea și sistemul deja completate — sau trimite-ne un e-mail" },
+  "feedbackOpenIssue": { "message": "Deschideți un tichet pe GitHub" },
+  "feedbackSendEmail": { "message": "Trimiteți un e-mail" },
+  "cmdReportProblem": { "message": "DualTran: Raportează o problemă" }
 }

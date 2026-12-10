@@ -75,5 +75,10 @@
   "aiNeedsSetup": "ئالدى بىلەن DualTran تەڭشەكلىرىدە AI تەمىنلىگۈچىڭىزنى، مودېلىڭىزنى ۋە API ئاچقۇچىڭىزنى تەڭشەڭ.",
   "actionOpenSettings": "تەڭشەكلەرنى ئېچىش",
   "errorGoogleNetwork": "Google Translate غا ئۇلىنىش مۇمكىن ئەمەس — بۇ كومپيۇتېرنىڭ تورىنى ياكى VS Code ۋاكالەتچىسىنى (http.proxy) تەكشۈرۈڭ، ياكى AI ماتورىغا ئالماشتۇرۇڭ.",
-  "errorGoogleRateLimited": "Google Translate بۇ تورنى چەكلەۋاتىدۇ (HTTP 429). كېيىنرەك قايتا سىناڭ ياكى AI ماتورىغا ئالماشتۇرۇڭ."
+  "errorGoogleRateLimited": "Google Translate بۇ تورنى چەكلەۋاتىدۇ (HTTP 429). كېيىنرەك قايتا سىناڭ ياكى AI ماتورىغا ئالماشتۇرۇڭ.",
+  "btnFeedback": "بىر مەسىلىنى دوكلات قىلىڭ",
+  "feedbackIntro": "خاتالىق بايقىدىڭىزمۇ؟ GitHub تە نەشرىڭىز ۋە سىستېمىڭىز تولدۇرۇلغان ھالدا مەسىلە ئېچىڭ — ياكى بىزگە ئېلخەت ئەۋەتسىڭىزمۇ بولىدۇ.",
+  "feedbackOpenIssue": "GitHub مەسىلىسى ئېچىش",
+  "feedbackSendEmail": "ئېلخەت ئەۋەتىش",
+  "cmdReportProblem": "DualTran: مەسىلە دوكلات قىلىش"
 }

@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate begrenser hastigheten for dette nettverket (HTTP 429). Prøv igjen senere eller bytt til AI-motoren."
-  }
+  },
+  "btnFeedback": { "message": "Rapporter et problem" },
+  "feedbackIntro": { "message": "Funnet en feil? Åpne en GitHub-sak med versjonen og systemet ditt allerede fylt ut – eller send oss en e-post i stedet." },
+  "feedbackOpenIssue": { "message": "Åpne en GitHub-sak" },
+  "feedbackSendEmail": { "message": "Send en e-post" },
+  "cmdReportProblem": { "message": "DualTran: Rapporter et problem" }
 }

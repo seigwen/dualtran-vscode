@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate ierobežo pieprasījumu skaitu šajā tīklā (HTTP 429). Mēģiniet vēlāk vai pārslēdzieties uz AI dzinēju."
-  }
+  },
+  "btnFeedback": { "message": "Ziņot par problēmu" },
+  "feedbackIntro": { "message": "Atradāt kļūdu? Atveriet GitHub problēmu ar jau aizpildītu versiju un sistēmu — vai arī rakstiet mums pa e-pastu." },
+  "feedbackOpenIssue": { "message": "Atvērt GitHub problēmu" },
+  "feedbackSendEmail": { "message": "Sūtīt e-pastu" },
+  "cmdReportProblem": { "message": "DualTran: Ziņot par problēmu" }
 }

@@ -235,5 +235,10 @@
   },
   "errorGoogleRateLimited": {
     "message": "Google Translate rajoittaa tämän verkon pyyntöjä (HTTP 429). Yritä myöhemmin uudelleen tai vaihda AI-moottoriin."
-  }
+  },
+  "btnFeedback": { "message": "Ilmoita ongelmasta" },
+  "feedbackIntro": { "message": "Löysitkö virheen? Avaa GitHub-issue, johon versionsi ja järjestelmäsi on jo täytetty — tai lähetä meille sähköpostia." },
+  "feedbackOpenIssue": { "message": "Avaa GitHub-ongelma" },
+  "feedbackSendEmail": { "message": "Lähetä sähköpostia" },
+  "cmdReportProblem": { "message": "DualTran: Ilmoita ongelmasta" }
 }
